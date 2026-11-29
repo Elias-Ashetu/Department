@@ -1,4 +1,3 @@
-
 import { Routes, Route } from "react-router-dom";
 
 // Public Layout
@@ -31,9 +30,13 @@ import UserManagement from "./Pages/admin/userManagement/UserManagement.jsx";
 import DeanDashboard from "./Pages/dean/Dashboard/DeanDashboard.jsx";
 import Department from "./Pages/dean/department/department.jsx";
 
+import DepartmentHeads from "./Pages/dean/departmentHeads/departmentHead.jsx";
+import AssignHead from "./Pages/dean/departmentHeads/assignHead/AssignHead.jsx";
+import CreateHead from "./Pages/dean/departmentHeads/createHead/CreateHead.jsx";
+import HeadDetails from "./Pages/dean/departmentHeads/headDetails/HeadDetails.jsx";
 export function App() {
   return (
-<Routes>
+    <Routes>
       {/* ======================================
            AUTHENTICATION ROUTES
       ====================================== */}
@@ -62,6 +65,15 @@ export function App() {
         <Route path="/dean" element={<DeanLayout />}>
           <Route path="dashboard" element={<DeanDashboard />} />
           <Route path="department" element={<Department />} />
+
+          {/* Department Heads */}
+          <Route path="department-heads" element={<DepartmentHeads />} />
+
+          <Route path="department-heads/create" element={<CreateHead />} />
+
+          <Route path="department-heads/assign" element={<AssignHead />} />
+
+          <Route path="department-heads/:id" element={<HeadDetails />} />
         </Route>
       </Route>
 

@@ -31,7 +31,7 @@ function DeanLayout() {
   const navigationItems = [
     { path: "/dean/dashboard", icon: "▦", label: "Dashboard" },
     { path: "/dean/department", icon: "♙", label: "Departments" },
-    { path: "/dean/departmentHead", icon: "▤", label: "Departments Head" },
+    { path: "/dean/department-heads", icon: "▤", label: "Departments-head" },
     { path: "/dean/students", icon: "♟", label: "Students" },
     { path: "/dean/announcements", icon: "▣", label: "Announcements" },
     { path: "/dean/settings", icon: "⚙", label: "Settings" },
