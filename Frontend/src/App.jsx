@@ -30,6 +30,7 @@ import { ROLES } from "./roles/roles.js";
 // ==========================================
 import AdminLayout from "./component/layout/admin/AdminLayout.jsx";
 import DeanLayout from "./component/layout/dean/DeanLayout.jsx";
+import CoordinatorLayout from "./component/layout/coordinator/CoordinatorLayout.jsx";
 
 // ==========================================
 // ADMIN PAGES
@@ -41,6 +42,16 @@ import UserManagement from "./Pages/admin/userManagement/UserManagement.jsx";
 // DEAN PAGES
 // ==========================================
 import DeanDashboard from "./Pages/dean/Dashboard/DeanDashboard.jsx";
+
+// ==========================================
+// COORDINATOR PAGES
+// ==========================================
+
+import StudentsPage from "./Pages/coordinator/students/StudentsPage.jsx";
+import CoordinatorDashboard from "./Pages/coordinator/dashboard/CoordinatorDashboard.jsx";
+import CreateStudentPage from "./Pages/coordinator/students/create/CreateStudentPage.jsx";
+import StudentDetailsPage from "./Pages/coordinator/students/student-detail/StudentDetailsPage.jsx";
+import StudentEditPage from "./Pages/coordinator/students/edit/StudentEditPage.jsx";
 
 export function App() {
   return (
@@ -71,6 +82,19 @@ export function App() {
         <Route path="/dean" element={<DeanLayout />}>
           {/* Dean Dashboard */}
           <Route path="dashboard" element={<DeanDashboard />} />
+        </Route>
+      </Route>
+       
+       {/* ======================================
+          PROTECTED COORDINATOR ROUTES
+      ====================================== */}
+      <Route element={<ProtectedRoute allowedRoles={[ROLES.COORDINATOR]} />} >
+        <Route path="/coordinator" element={<CoordinatorLayout />}>
+          <Route path="dashboard" element={<CoordinatorDashboard />} />
+          <Route path="students" element={<StudentsPage />} />
+          <Route path="students/new" element={<CreateStudentPage />} />
+          <Route path="students/:universityStudentId" element={<StudentDetailsPage />} />
+          <Route path="students/:universityStudentId/edit" element={<StudentEditPage />} />
         </Route>
       </Route>
 
