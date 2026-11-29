@@ -1,0 +1,347 @@
+
+/* =========================================
+   STUDENT EDIT PAGE
+========================================= */
+
+.student-edit-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  color: var(--text-primary);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.student-edit-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+
+.student-edit-header h1 {
+  margin: 1rem 0 0.35rem;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.student-edit-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.student-edit-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.student-edit-back:hover {
+  color: var(--secondary-color);
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+.student-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.student-edit-section {
+  padding: 1.5rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.student-edit-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.student-edit-section-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  color: var(--secondary-color);
+  background: color-mix(
+    in srgb,
+    var(--secondary-color) 10%,
+    transparent
+  );
+}
+
+.student-edit-section-heading h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.student-edit-section-heading p {
+  margin: 0;
+  font-size: 0.825rem;
+  color: var(--text-secondary);
+}
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.student-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+}
+
+.student-edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.student-edit-field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.student-edit-field input,
+.student-edit-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  outline: none;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.875rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.student-edit-field input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.student-edit-field input:focus,
+.student-edit-field select:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--secondary-color) 14%, transparent);
+}
+
+.student-edit-field input:disabled,
+.student-edit-field select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.student-edit-field input[readonly] {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.student-edit-field small {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* =========================================
+   NOTIFICATIONS
+========================================= */
+
+.student-edit-error,
+.student-edit-success {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.student-edit-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.student-edit-success {
+  color: #15803d;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.student-edit-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1.25rem 0;
+}
+
+.student-edit-cancel-btn,
+.student-edit-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 43px;
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.student-edit-cancel-btn {
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.student-edit-cancel-btn:hover {
+  background: var(--border-color);
+}
+
+.student-edit-save-btn {
+  color: #ffffff;
+  background: var(--secondary-color);
+  border: 1px solid var(--secondary-color);
+}
+
+.student-edit-save-btn:hover:not(:disabled) {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+
+.student-edit-save-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.student-edit-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+  gap: 1rem;
+  color: var(--text-secondary);
+}
+
+.student-edit-loading p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.loading-spinner {
+  animation: student-edit-spin 1s linear infinite;
+}
+
+@keyframes student-edit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .student-edit-page {
+    padding: 1rem;
+  }
+
+  .student-edit-section {
+    padding: 1.25rem;
+  }
+
+  .student-edit-grid {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .student-edit-page {
+    padding: 0.75rem;
+  }
+
+  .student-edit-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .student-edit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-edit-section {
+    padding: 1rem;
+    border-radius: 10px;
+  }
+
+  .student-edit-section-heading {
+    gap: 0.65rem;
+  }
+
+  .student-edit-section-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .student-edit-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .student-edit-cancel-btn,
+  .student-edit-save-btn {
+    width: 100%;
+  }
+}

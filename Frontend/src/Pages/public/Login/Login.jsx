@@ -27,6 +27,7 @@ function Login() {
   const DASHBOARD_ROUTES = {
     [ROLES.ADMIN]: "/admin/dashboard",
     [ROLES.DEAN]: "/dean/dashboard",
+    [ROLES.COORDINATOR]: "/coordinator/dashboard"
   };
 
   // ==========================================

@@ -1,0 +1,233 @@
+
+.students-list-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.students-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.students-list-header h2 {
+  margin: 0 0 0.35rem;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.students-list-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.refresh-students-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.refresh-students-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.students-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.students-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.students-table th {
+  padding: 0.9rem 1.25rem;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.students-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+
+.students-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.students-table tbody tr:hover {
+  background: var(--bg-secondary);
+}
+
+.student-id-cell {
+  font-weight: 600;
+  color: var(--secondary-color) !important;
+}
+
+.student-name-cell {
+  font-weight: 500;
+}
+
+.student-status {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.student-status.active {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.student-status.inactive {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.student-status.unknown {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.student-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.student-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.student-action-btn.view:hover {
+  color: #2563eb;
+  background: #eff6ff;
+  border-color: #2563eb;
+}
+
+.student-action-btn.edit:hover {
+  color: #15803d;
+  background: #f0fdf4;
+  border-color: #15803d;
+}
+
+.students-table-message {
+  height: 180px;
+  text-align: center !important;
+  color: var(--text-secondary) !important;
+}
+
+.students-table-message svg {
+  display: block;
+  margin: 0 auto 0.5rem;
+}
+
+.students-table-message strong,
+.students-table-message span {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+.students-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.pagination-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pagination-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.pagination-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.students-list-error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  color: #b91c1c;
+  background: #fef2f2;
+}
+
+.students-list-error button {
+  border: none;
+  background: transparent;
+  color: #b91c1c;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .students-list-header,
+  .students-pagination {
+    padding: 1rem;
+  }
+
+  .students-list-header {
+    align-items: flex-start;
+  }
+
+  .refresh-students-btn {
+    padding: 0.55rem;
+    font-size: 0.8rem;
+  }
+
+  .students-table th,
+  .students-table td {
+    padding: 0.85rem;
+  }
+}
