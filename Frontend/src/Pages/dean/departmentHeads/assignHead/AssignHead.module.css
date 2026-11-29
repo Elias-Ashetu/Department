@@ -1,0 +1,301 @@
+
+.assignHeadPage {
+  width: 100%;
+  padding: 10px 0;
+}
+
+/* Page Header */
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.pageHeader h1 {
+  color: var(--primary-color);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.pageHeader p {
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.backButton {
+  padding: 10px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--primary-color);
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.backButton:hover {
+  background: var(--bg-secondary);
+}
+
+/* Form Card */
+.formCard {
+  width: 100%;
+  max-width: 750px;
+  padding: 25px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.formHeader {
+  margin-bottom: 25px;
+}
+
+.formHeader h2 {
+  color: var(--primary-color);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.formHeader p {
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* Form Fields */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.formGroup label {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.formGroup input,
+.formGroup select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+  border-color: var(--secondary-color);
+}
+
+.formGroup small {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Form Messages */
+.errorMessage,
+.successMessage {
+  margin-bottom: 20px;
+  padding: 12px 15px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+.errorMessage {
+  background: #fef2f2;
+  color: var(--danger-color);
+}
+
+.successMessage {
+  background: #f0fdf4;
+  color: var(--success-color);
+}
+
+/* Actions */
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.cancelButton,
+.submitButton {
+  padding: 11px 22px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.cancelButton {
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.cancelButton:hover {
+  background: var(--bg-secondary);
+}
+
+.submitButton {
+  background: var(--secondary-color);
+  color: var(--text-white);
+}
+
+.submitButton:hover {
+  background: var(--primary-color);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Loading */
+.message {
+  padding: 25px 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* Success Modal Overlay */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 43, 58, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+/* Success Modal */
+.successModal {
+  width: 100%;
+  max-width: 430px;
+  padding: 35px 30px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  animation: modalAppear 0.25s ease;
+}
+
+.successIcon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #16a34a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.successModal h2 {
+  color: var(--primary-color);
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.successModal p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.modalActions {
+  display: flex;
+  gap: 12px;
+}
+
+.viewDetailsButton,
+.closeButton {
+  flex: 1;
+  padding: 12px 15px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.viewDetailsButton {
+  background: var(--primary-color);
+  color: white;
+}
+
+.viewDetailsButton:hover {
+  background: var(--secondary-color);
+}
+
+.closeButton {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.closeButton:hover {
+  background: #e2e8f0;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .successModal {
+    padding: 28px 20px;
+  }
+
+  .modalActions {
+    flex-direction: column;
+  }
+}
+/* Responsive */
+@media (max-width: 600px) {
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pageHeader h1 {
+    font-size: 22px;
+  }
+
+  .formCard {
+    padding: 18px;
+  }
+
+  .formActions {
+    flex-direction: column-reverse;
+  }
+
+  .formActions button {
+    width: 100%;
+  }
+}
