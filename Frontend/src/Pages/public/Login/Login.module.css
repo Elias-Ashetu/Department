@@ -1,0 +1,471 @@
+
+/* ==============================
+   GENERAL LOGIN PAGE
+================================ */
+
+.loginPage {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(rgba(4, 39, 30, 0.88), rgba(4, 39, 30, 0.88)),
+    url("/Logo.jpeg") center/cover no-repeat;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.loginOverlay {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(7px);
+  background: rgba(3, 35, 47, 0.25);
+}
+
+/* ==============================
+   LOGIN MODAL
+================================ */
+
+.loginModal {
+  width: 100%;
+  max-width: 690px;
+  min-height: 435px;
+  display: grid;
+  grid-template-columns: 45% 55%;
+  position: relative;
+  z-index: 1;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* ==============================
+   LEFT BRANDING PANEL
+================================ */
+
+.loginBrand {
+  background: #12394a;
+  color: white;
+  padding: 27px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.loginBrand::before,
+.loginBrand::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.loginBrand::before {
+  width: 320px;
+  height: 320px;
+  right: -205px;
+  top: 115px;
+}
+
+.loginBrand::after {
+  width: 210px;
+  height: 210px;
+  right: -150px;
+  top: 160px;
+}
+
+/* University branding */
+
+.universityBrand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  position: relative;
+  z-index: 1;
+}
+
+.universityLogo {
+  width: 39px;
+  height: 39px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.universityInfoCard h3 {
+  font-size: 12px;
+  margin: 0 0 3px;
+  font-weight: 700;
+}
+
+.universityInfoCard span {
+  display: block;
+  font-size: 7px;
+  color: #9db2bd;
+  font-weight: 600;
+}
+
+/* Branding message */
+
+.brandMessage {
+  position: relative;
+  z-index: 1;
+  margin-top: 40px;
+}
+
+.brandTagline {
+  color: #58c6d9;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.brandMessage h1 {
+  font-size: 26px;
+  line-height: 1.18;
+  font-weight: 500;
+  margin: 13px 0;
+  letter-spacing: -0.8px;
+}
+
+.brandMessage p {
+  font-size: 10px;
+  line-height: 1.7;
+  color: #c0d0d7;
+  max-width: 260px;
+}
+
+/* Branding footer */
+
+.brandFooter {
+  position: relative;
+  z-index: 1;
+}
+
+.brandFooter p {
+  color: #d0dce1;
+  font-size: 10px;
+  line-height: 1.5;
+  max-width: 220px;
+  margin-bottom: 7px;
+}
+
+.brandFooter strong {
+  color: #59c5d7;
+  font-size: 10px;
+}
+
+/* ==============================
+   RIGHT LOGIN PANEL
+================================ */
+
+.loginFormPanel {
+  background: #fff;
+  padding: 40px 48px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Close button */
+
+.loginClose {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 27px;
+  height: 27px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f4f8;
+  color: #64748b;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+/* Form content */
+
+.loginContent {
+  width: 100%;
+  max-width: 285px;
+  min-width: 0;
+}
+
+.loginIcon {
+  width: 34px;
+  height: 34px;
+  background: #e6f7fa;
+  color: #009cbd;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.loginContent h2 {
+  font-size: 21px;
+  font-weight: 500;
+  color: #183d50;
+  margin: 0 0 7px;
+}
+
+.loginSubtitle {
+  color: #73839a;
+  font-size: 9px;
+  margin: 0 0 29px;
+}
+
+/* ==============================
+   INPUT FIELDS
+================================ */
+
+.formGroup {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.formGroup label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  color: #263849;
+  margin-bottom: 7px;
+}
+
+.inputWrapper {
+  height: 44px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dce2e9;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.inputWrapper:focus-within {
+  border-color: #00a1c0;
+  box-shadow: 0 0 0 2px rgba(0, 161, 192, 0.08);
+}
+
+.inputWrapper svg {
+  width: 14px;
+  height: 14px;
+  stroke: #8ca1ba;
+  stroke-width: 1.5;
+  fill: none;
+  flex-shrink: 0;
+}
+
+.inputWrapper input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  height: 100%;
+  padding: 0 4px;
+  margin: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 12px;
+  color: #263849;
+  background: transparent;
+}
+
+.inputWrapper input:focus {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.inputWrapper input::placeholder {
+  color: #a0a8b3;
+}
+
+/* Show password */
+
+.showPassword {
+  flex-shrink: 0;
+  padding: 0 5px;
+  background: transparent;
+  border: none;
+  color: #009cbd;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ==============================
+   LOGIN OPTIONS
+================================ */
+
+.loginOptions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 11px 0 17px;
+  font-size: 8px;
+}
+
+.rememberOption {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #718096;
+  cursor: pointer;
+}
+
+.rememberOption input {
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  accent-color: #009fbe;
+}
+
+.loginOptions a {
+  color: #009cbd;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.loginOptions a:hover {
+  text-decoration: underline;
+}
+
+/* Error message */
+
+.loginError {
+  color: #d93025;
+  font-size: 10px;
+  margin: -7px 0 10px;
+}
+
+/* ==============================
+   LOGIN BUTTON
+================================ */
+
+.loginSubmit {
+  width: 100%;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: #009fbe;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0, 159, 190, 0.18);
+  transition: background 0.2s, transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.loginSubmit:hover {
+  background: #0089a6;
+  transform: translateY(-1px);
+}
+
+.loginSubmit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.loginSubmit span {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* ==============================
+   SECURITY MESSAGE
+================================ */
+
+.loginSecurity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 14px;
+  color: #9aa9bc;
+  font-size: 8px;
+}
+
+.loginSecurity svg {
+  width: 12px;
+  height: 12px;
+  stroke: #9aa9bc;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 650px) {
+  .loginModal {
+    max-width: 420px;
+    grid-template-columns: 1fr;
+    border-radius: 14px;
+  }
+
+  .loginBrand {
+    display: none;
+  }
+
+  .loginFormPanel {
+    padding: 30px 25px;
+  }
+
+  .loginContent {
+    max-width: 100%;
+  }
+
+  .loginSubtitle {
+    margin-bottom: 23px;
+  }
+
+  .inputWrapper {
+    height: 44px;
+  }
+
+  .inputWrapper input {
+    font-size: 13px;
+  }
+
+  .loginSubmit {
+    height: 42px;
+  }
+}
+
+@media (max-width: 380px) {
+  .loginBrand {
+    min-height: 170px;
+  }
+
+  .brandMessage h1 {
+    font-size: 19px;
+  }
+
+  .loginFormPanel {
+    padding: 27px 19px;
+  }
+}
