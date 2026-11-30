@@ -5,15 +5,12 @@ import { Link, useNavigate } from "react-router-dom";
 import { authClient } from "../../../lib/auth-client.js";
 import { ROLES } from "../../../roles/roles.js";
 
-import "./Login.css";
+import styles from "./Login.module.css";
 import Logo from "../../../assets/images/Logo.jpeg";
 
 function Login() {
   const navigate = useNavigate();
 
-  // ==========================================
-  // FORM STATES
-  // ==========================================
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -21,18 +18,12 @@ function Login() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // ==========================================
-  // ROLE-BASED DASHBOARD ROUTES
-  // ==========================================
   const DASHBOARD_ROUTES = {
     [ROLES.ADMIN]: "/admin/dashboard",
     [ROLES.DEAN]: "/dean/dashboard",
-    [ROLES.COORDINATOR]: "/coordinator/dashboard"
+    [ROLES.COORDINATOR]: "/coordinator/dashboard",
   };
 
-  // ==========================================
-  // HANDLE LOGIN
-  // ==========================================
   const handleLogin = async (e) => {
     e.preventDefault();
 
@@ -40,7 +31,6 @@ function Login() {
     setLoading(true);
 
     try {
-      //  Authenticate using Better Auth
       const result = await authClient.signIn.email({
         email: email.trim(),
         password,
@@ -53,21 +43,16 @@ function Login() {
         );
       }
 
-      // Retrieve authenticated session
       const sessionResult = await authClient.getSession();
 
       if (sessionResult.error || !sessionResult.data?.user) {
         throw new Error("Unable to retrieve your session.");
       }
 
-      // Get authenticated user's information
       const user = sessionResult.data.user;
       const role = user.role;
-
-      //  Find dashboard based on user role
       const dashboardPath = DASHBOARD_ROUTES[role];
 
-      // Check whether the user's role has an assigned dashboard
       if (!dashboardPath) {
         await authClient.signOut();
 
@@ -76,9 +61,7 @@ function Login() {
         );
       }
 
-      //  Redirect user to the appropriate dashboard
       navigate(dashboardPath, { replace: true });
-
     } catch (err) {
       setError(
         err.message || "Something went wrong. Please try again."
@@ -88,39 +71,28 @@ function Login() {
     }
   };
 
-  // ==========================================
-  // LOGIN UI
-  // ==========================================
   return (
-    <div className="login-page">
+    <div className={styles.loginPage}>
+      <div className={styles.loginOverlay}></div>
 
-      <div className="login-overlay"></div>
-
-      <div className="login-modal">
-
-        {/* ======================================
-            LEFT BRANDING SECTION
-        ====================================== */}
-        <section className="login-brand">
-
-          <div className="university-brand">
-
+      <div className={styles.loginModal}>
+        {/* LEFT BRANDING SECTION */}
+        <section className={styles.loginBrand}>
+          <div className={styles.universityBrand}>
             <img
               src={Logo}
               alt="Wollega University Logo"
-              className="university-logo"
+              className={styles.universityLogo}
             />
 
-            <div className="university-info-card">
+            <div className={styles.universityInfoCard}>
               <h3>Wollega University</h3>
               <span>DEPARTMENT SELECTION SYSTEM</span>
             </div>
-
           </div>
 
-          <div className="brand-message">
-
-            <span className="brand-tagline">
+          <div className={styles.brandMessage}>
+            <span className={styles.brandTagline}>
               STUDENT SUCCESS STARTS HERE
             </span>
 
@@ -136,39 +108,31 @@ function Login() {
               Access your personalized selection workspace
               and take the next step in your engineering journey.
             </p>
-
           </div>
 
-          <div className="brand-footer">
-
+          <div className={styles.brandFooter}>
             <p>
               "Education is the foundation on which we build
               our future."
             </p>
 
             <strong>Wollega University</strong>
-
           </div>
-
         </section>
 
-        {/* ======================================
-            RIGHT LOGIN SECTION
-        ====================================== */}
-        <section className="login-form-panel">
-
+        {/* RIGHT LOGIN SECTION */}
+        <section className={styles.loginFormPanel}>
           <button
             type="button"
-            className="login-close"
+            className={styles.loginClose}
             onClick={() => navigate("/")}
             aria-label="Close login"
           >
             ×
           </button>
 
-          <div className="login-content">
-
-            <div className="login-icon">
+          <div className={styles.loginContent}>
+            <div className={styles.loginIcon}>
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -184,21 +148,16 @@ function Login() {
 
             <h2>Welcome back</h2>
 
-            <p className="login-subtitle">
+            <p className={styles.loginSubtitle}>
               Sign in to continue to your university portal.
             </p>
 
             <form onSubmit={handleLogin}>
-
               {/* EMAIL FIELD */}
-              <div className="form-group">
+              <div className={styles.formGroup}>
+                <label htmlFor="email">University email</label>
 
-                <label htmlFor="email">
-                  University email
-                </label>
-
-                <div className="input-wrapper">
-
+                <div className={styles.inputWrapper}>
                   <svg viewBox="0 0 24 24">
                     <rect x="3" y="5" width="18" height="14" rx="2" />
                     <path d="m3 7 9 6 9-6" />
@@ -213,19 +172,14 @@ function Login() {
                     autoComplete="username"
                     required
                   />
-
                 </div>
               </div>
 
               {/* PASSWORD FIELD */}
-              <div className="form-group">
+              <div className={styles.formGroup}>
+                <label htmlFor="password">Password</label>
 
-                <label htmlFor="password">
-                  Password
-                </label>
-
-                <div className="input-wrapper">
-
+                <div className={styles.inputWrapper}>
                   <svg viewBox="0 0 24 24">
                     <rect x="4" y="10" width="16" height="11" rx="2" />
                     <path d="M8 10V7a4 4 0 0 1 8 0v3" />
@@ -243,20 +197,17 @@ function Login() {
 
                   <button
                     type="button"
-                    className="show-password"
+                    className={styles.showPassword}
                     onClick={() => setShowPassword(!showPassword)}
                   >
                     {showPassword ? "Hide" : "Show"}
                   </button>
-
                 </div>
               </div>
 
               {/* REMEMBER ME AND FORGOT PASSWORD */}
-              <div className="login-options">
-
-                <label className="remember-option">
-
+              <div className={styles.loginOptions}>
+                <label className={styles.rememberOption}>
                   <input
                     type="checkbox"
                     checked={rememberMe}
@@ -266,18 +217,16 @@ function Login() {
                   />
 
                   <span>Remember me</span>
-
                 </label>
 
                 <Link to="/forgot-password">
                   Forgot password?
                 </Link>
-
               </div>
 
               {/* ERROR MESSAGE */}
               {error && (
-                <p className="login-error" role="alert">
+                <p className={styles.loginError} role="alert">
                   {error}
                 </p>
               )}
@@ -285,33 +234,26 @@ function Login() {
               {/* LOGIN BUTTON */}
               <button
                 type="submit"
-                className="login-submit"
+                className={styles.loginSubmit}
                 disabled={loading}
               >
                 {loading ? "Signing in..." : "Sign in to portal"}
 
                 {!loading && <span>→</span>}
               </button>
-
             </form>
 
             {/* SECURITY MESSAGE */}
-            <div className="login-security">
-
+            <div className={styles.loginSecurity}>
               <svg viewBox="0 0 24 24">
                 <path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z" />
                 <path d="m9 12 2 2 4-4" />
               </svg>
 
-              <span>
-                Secure university authentication
-              </span>
-
+              <span>Secure university authentication</span>
             </div>
-
           </div>
         </section>
-
       </div>
     </div>
   );
