@@ -224,8 +224,6 @@ export async function updateStudent(universityStudentId, data) {
 }
 
 
-
-
 export async function getStudentTemporaryPassword(userId) {
   const url = `${API_URL}/api/students/${encodeURIComponent(userId)}/temporary-password`;
 

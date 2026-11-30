@@ -20,7 +20,6 @@ import { ROLES } from "./roles/roles.js";
 import AdminLayout from "./component/layout/admin/AdminLayout.jsx";
 import DeanLayout from "./component/layout/dean/DeanLayout.jsx";
 import CoordinatorLayout from "./component/layout/coordinator/CoordinatorLayout.jsx";
-import DeanLayout from "./component/layout/Dean/DeanLayout.jsx";
 
 // ==========================================
 // ADMIN PAGES
@@ -31,6 +30,10 @@ import UserManagement from "./Pages/admin/userManagement/UserManagement.jsx";
 // Dean Layout and Pages
 import DeanDashboard from "./Pages/dean/Dashboard/DeanDashboard.jsx";
 import Department from "./Pages/dean/department/department.jsx";
+import DepartmentHeads from "./Pages/dean/departmentHeads/departmentHead.jsx";
+import AssignHead from "./Pages/dean/departmentHeads/assignHead/AssignHead.jsx";
+import CreateHead from "./Pages/dean/departmentHeads/createHead/CreateHead.jsx";
+import HeadDetails from "./Pages/dean/departmentHeads/headDetails/HeadDetails.jsx";
 
 // ==========================================
 // COORDINATOR PAGES
@@ -42,10 +45,7 @@ import CreateStudentPage from "./Pages/coordinator/students/create/CreateStudent
 import StudentDetailsPage from "./Pages/coordinator/students/student-detail/StudentDetailsPage.jsx";
 import StudentEditPage from "./Pages/coordinator/students/edit/StudentEditPage.jsx";
 
-import DepartmentHeads from "./Pages/dean/departmentHeads/departmentHead.jsx";
-import AssignHead from "./Pages/dean/departmentHeads/assignHead/AssignHead.jsx";
-import CreateHead from "./Pages/dean/departmentHeads/createHead/CreateHead.jsx";
-import HeadDetails from "./Pages/dean/departmentHeads/headDetails/HeadDetails.jsx";
+
 export function App() {
   return (
     <Routes>

@@ -33,6 +33,12 @@
   margin-top: 20px;
 }
 
+.paginationInfo {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
 @media (max-width: 650px) {
   .assignmentCard {
     padding: 15px;
