@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
 import { authClient } from "../../../lib/auth-client";
-import Logo from "../../../assets/images/logo.jpeg";
+import Logo from "../../../assets/images/Logo.jpeg";
 import styles from "./CoordinatorLayout.module.css";
 
 function CoordinatorLayout() {

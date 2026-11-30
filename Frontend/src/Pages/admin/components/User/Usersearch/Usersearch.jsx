@@ -1,4 +1,4 @@
-import styles from "./UserSearch.module.css";
+import styles from "./Usersearch.module.css";
 
 export default function UserSearch({ search, setSearch }) {
   return (

@@ -18,7 +18,7 @@
       rgba(4, 39, 30, 0.88),
       rgba(4, 39, 30, 0.88)
     ),
-    url("/public/logo.jpeg") center/cover no-repeat;
+    url("/public/Logo.jpeg") center/cover no-repeat;
 
   font-family: Arial, Helvetica, sans-serif;
 }

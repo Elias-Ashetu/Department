@@ -1,4 +1,4 @@
-import styles from "./UserHeader.module.css";
+import styles from "./userHeader.module.css";
 
 export default function UserHeader({ onCreateUser }) {
   return (
