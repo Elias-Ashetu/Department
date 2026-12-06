@@ -40,14 +40,6 @@ import SchoolManagement from "./Pages/admin/school/SchoolManagement.jsx";
 // Dean Layout and Pages
 import DeanDashboard from "./Pages/dean/Dashboard/DeanDashboard.jsx";
 import DepartmentManagement from "./Pages/admin/departmentManagement/DepartmentManagement.jsx";
-{
-  /*import Department from "./Pages/dean/department/department.jsx";
-import DepartmentHeads from "./Pages/dean/departmentHeads/departmentHead.jsx";
-import AssignHead from "./Pages/dean/departmentHeads/assignHead/AssignHead.jsx";
-import CreateHead from "./Pages/dean/departmentHeads/createHead/CreateHead.jsx";
-import HeadDetails from "./Pages/dean/departmentHeads/headDetails/HeadDetails.jsx";
-*/
-}
 // ==========================================
 // COORDINATOR PAGES
 // ==========================================
@@ -96,12 +88,6 @@ export function App() {
       <Route element={<ProtectedRoute allowedRoles={[ROLES.DEAN]} />}>
         <Route path="/dean" element={<DeanLayout />}>
           <Route path="dashboard" element={<DeanDashboard />} />
-          {/*<Route path="department" element={<Department />} />
-          <Route path="department-heads" element={<DepartmentHeads />} />
-          <Route path="department-heads/create" element={<CreateHead />} />
-          <Route path="department-heads/assign" element={<AssignHead />} />
-          <Route path="department-heads/:id" element={<HeadDetails />} />
-          */}
         </Route>
       </Route>
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
-import BasicInformation from "../../../components/departments/basicInformation/BasicInformation.jsx";
-import AdditionalInformation from "../../../components/departments/additionalInfo/AdditionalInformation.jsx";
+import BasicInformation from "../basicInformation/BasicInformation.jsx";
+import AdditionalInformation from "../additionalInfo/AdditionalInformation.jsx";
 
 import { updateDepartment } from "../../../../../services/admin/departmentService.js";
 
