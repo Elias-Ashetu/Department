@@ -1,5 +1,5 @@
 
-import styles from "./DepartmentDetails.module.css";
+import styles from "./departmentDetails.module.css";
 
 function DepartmentDetails({
   department,

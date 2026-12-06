@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   Search,
@@ -8,6 +8,8 @@ import {
   Building2,
   Eye,
 } from "lucide-react";
+
+import { getSchools } from "../../../../../services/admin/schoolService.js";
 
 import styles from "./DepartmentList.module.css";
 
@@ -21,6 +23,52 @@ function DepartmentList({
   const [selectedCampus, setSelectedCampus] = useState("all");
   const [selectedSchool, setSelectedSchool] = useState("all");
 
+  const [schools, setSchools] = useState([]);
+  const [loadingSchools, setLoadingSchools] = useState(false);
+  const [schoolError, setSchoolError] = useState("");
+
+  // ============================================
+  // FETCH ALL SCHOOLS
+  // ============================================
+
+  useEffect(() => {
+    let active = true;
+
+    const fetchSchools = async () => {
+      try {
+        setLoadingSchools(true);
+        setSchoolError("");
+
+        const result = await getSchools({
+          page: 1,
+          limit: 100,
+        });
+
+        if (active) {
+          setSchools(
+            Array.isArray(result.data) ? result.data : []
+          );
+        }
+      } catch (error) {
+        if (active) {
+          setSchoolError(
+            error.message || "Unable to load schools."
+          );
+        }
+      } finally {
+        if (active) {
+          setLoadingSchools(false);
+        }
+      }
+    };
+
+    fetchSchools();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // ============================================
   // GET UNIQUE CAMPUSES
   // ============================================
@@ -32,33 +80,6 @@ function DepartmentList({
           const id = department.campusId || department.campus?.id;
           const name =
             department.campus?.name || department.campusName;
-
-          return id && name ? [id, { id, name }] : null;
-        })
-        .filter(Boolean)
-    ).values(),
-  ];
-
-  // ============================================
-  // GET UNIQUE SCHOOLS
-  // ============================================
-
-  const schools = [
-    ...new Map(
-      departments
-        .filter((department) => {
-          const campusId =
-            department.campusId || department.campus?.id;
-
-          return (
-            selectedCampus === "all" ||
-            campusId === selectedCampus
-          );
-        })
-        .map((department) => {
-          const id = department.schoolId || department.school?.id;
-          const name =
-            department.school?.name || department.schoolName;
 
           return id && name ? [id, { id, name }] : null;
         })
@@ -152,10 +173,7 @@ function DepartmentList({
 
   return (
     <div className={styles.departmentList}>
-
-      {/* ========================================
-          SEARCH AND FILTER SECTION
-      ======================================== */}
+      {/* SEARCH AND FILTER SECTION */}
 
       <div className={styles.filterCard}>
         <div className={styles.filterHeader}>
@@ -170,8 +188,8 @@ function DepartmentList({
         </div>
 
         <div className={styles.filterContainer}>
-
           {/* Search Input */}
+
           <div className={styles.searchGroup}>
             <label htmlFor="department-search">
               Search Departments
@@ -192,6 +210,7 @@ function DepartmentList({
           </div>
 
           {/* Campus Filter */}
+
           <div className={styles.filterGroup}>
             <label htmlFor="campus-filter">
               <MapPin size={15} />
@@ -215,6 +234,7 @@ function DepartmentList({
           </div>
 
           {/* School Filter */}
+
           <div className={styles.filterGroup}>
             <label htmlFor="school-filter">
               <GraduationCap size={16} />
@@ -226,8 +246,15 @@ function DepartmentList({
               value={selectedSchool}
               onChange={(e) => setSelectedSchool(e.target.value)}
               className={styles.filterSelect}
+              disabled={loadingSchools || schools.length === 0}
             >
-              <option value="all">All Schools</option>
+              <option value="all">
+                {loadingSchools
+                  ? "Loading schools..."
+                  : schools.length === 0
+                    ? "No schools available"
+                    : "All Schools"}
+              </option>
 
               {schools.map((school) => (
                 <option key={school.id} value={school.id}>
@@ -235,14 +262,17 @@ function DepartmentList({
                 </option>
               ))}
             </select>
-          </div>
 
+            {schoolError && (
+              <p className={styles.error} role="alert">
+                {schoolError}
+              </p>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* ========================================
-          RESULT COUNT
-      ======================================== */}
+      {/* RESULT COUNT */}
 
       <div className={styles.resultCount}>
         <span>
@@ -251,9 +281,7 @@ function DepartmentList({
         </span>
       </div>
 
-      {/* ========================================
-          DEPARTMENT TABLE
-      ======================================== */}
+      {/* DEPARTMENT TABLE */}
 
       {filteredDepartments.length === 0 ? (
         <div className={styles.emptyState}>
@@ -305,9 +333,9 @@ function DepartmentList({
                         type="button"
                         className={styles.viewButton}
                         onClick={() => onViewDetails(department.id)}
+                        aria-label={`View ${department.name} details`}
                       >
                         <Eye size={20} />
-                        <span></span>
                       </button>
                     </td>
                   </tr>
@@ -317,7 +345,6 @@ function DepartmentList({
           </div>
         </div>
       )}
-
     </div>
   );
 }

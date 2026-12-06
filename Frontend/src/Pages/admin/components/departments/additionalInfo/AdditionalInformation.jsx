@@ -34,10 +34,7 @@ export default function AdditionalInformation({ formData, onChange }) {
       {/* Section heading */}
       <div className={styles.sectionHeader}>
         <h3>Additional Information</h3>
-        <p>
-          Provide additional details about the department.
-          All fields in this section are optional.
-        </p>
+       
       </div>
 
       {/* Additional information fields */}

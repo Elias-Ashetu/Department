@@ -1,21 +1,45 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./SchoolForm.module.css";
 
-function SchoolForm({ onSubmit, onCancel }) {
-  const [formData, setFormData] = useState({
-    code: "",
-    name: "",
-    description: "",
-    vision: "",
-    mission: "",
-    objectives: "",
-    isActive: true,
-  });
+const initialFormData = {
+  code: "",
+  name: "",
+  description: "",
+  vision: "",
+  mission: "",
+  objectives: "",
+  isActive: true,
+};
+
+function SchoolForm({ initialData, onSubmit, onCancel }) {
+  const [formData, setFormData] = useState(initialFormData);
 
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+
+  const isEditMode = Boolean(initialData);
+
+  // Populate form when editing
+  useEffect(() => {
+    if (initialData) {
+      setFormData({
+        code: initialData.code || "",
+        name: initialData.name || "",
+        description: initialData.description || "",
+        vision: initialData.vision || "",
+        mission: initialData.mission || "",
+        objectives: initialData.objectives || "",
+        isActive: initialData.isActive ?? true,
+      });
+    } else {
+      setFormData(initialFormData);
+    }
+
+    setErrors({});
+    setErrorMessage("");
+  }, [initialData]);
 
   // Handle input changes
   const handleChange = (e) => {
@@ -70,7 +94,9 @@ function SchoolForm({ onSubmit, onCancel }) {
         name: formData.name.trim(),
       });
     } catch (error) {
-      setErrorMessage(error.message || "Failed to create school.");
+      setErrorMessage(
+        error.message || "Failed to save school."
+      );
     } finally {
       setLoading(false);
     }
@@ -79,8 +105,12 @@ function SchoolForm({ onSubmit, onCancel }) {
   return (
     <form className={styles.schoolForm} onSubmit={handleSubmit}>
       <div className={styles.formHeader}>
-        <h2>Create New School</h2>
-        <p>Enter the school information below.</p>
+        <h2>{isEditMode ? "Edit School" : "Create New School"}</h2>
+        <p>
+          {isEditMode
+            ? "Update the school information below."
+            : "Enter the school information below."}
+        </p>
       </div>
 
       {errorMessage && (
@@ -104,7 +134,9 @@ function SchoolForm({ onSubmit, onCancel }) {
             placeholder="e.g. SCS"
           />
           {errors.code && (
-            <span className={styles.fieldError}>{errors.code}</span>
+            <span className={styles.fieldError}>
+              {errors.code}
+            </span>
           )}
         </div>
 
@@ -119,7 +151,9 @@ function SchoolForm({ onSubmit, onCancel }) {
             placeholder="Enter school name"
           />
           {errors.name && (
-            <span className={styles.fieldError}>{errors.name}</span>
+            <span className={styles.fieldError}>
+              {errors.name}
+            </span>
           )}
         </div>
       </div>
@@ -128,53 +162,24 @@ function SchoolForm({ onSubmit, onCancel }) {
       <div className={styles.formSection}>
         <h3>Additional Information</h3>
 
-        <div className={styles.formGroup}>
-          <label htmlFor="description">Description</label>
-          <textarea
-            id="description"
-            name="description"
-            value={formData.description}
-            onChange={handleChange}
-            placeholder="Enter school description"
-            rows={3}
-          />
-        </div>
+        {["description", "vision", "mission", "objectives"].map(
+          (field) => (
+            <div className={styles.formGroup} key={field}>
+              <label htmlFor={field}>
+                {field.charAt(0).toUpperCase() + field.slice(1)}
+              </label>
 
-        <div className={styles.formGroup}>
-          <label htmlFor="vision">Vision</label>
-          <textarea
-            id="vision"
-            name="vision"
-            value={formData.vision}
-            onChange={handleChange}
-            placeholder="Enter school vision"
-            rows={3}
-          />
-        </div>
-
-        <div className={styles.formGroup}>
-          <label htmlFor="mission">Mission</label>
-          <textarea
-            id="mission"
-            name="mission"
-            value={formData.mission}
-            onChange={handleChange}
-            placeholder="Enter school mission"
-            rows={3}
-          />
-        </div>
-
-        <div className={styles.formGroup}>
-          <label htmlFor="objectives">Objectives</label>
-          <textarea
-            id="objectives"
-            name="objectives"
-            value={formData.objectives}
-            onChange={handleChange}
-            placeholder="Enter school objectives"
-            rows={3}
-          />
-        </div>
+              <textarea
+                id={field}
+                name={field}
+                value={formData[field]}
+                onChange={handleChange}
+                placeholder={`Enter school ${field}`}
+                rows={3}
+              />
+            </div>
+          )
+        )}
       </div>
 
       {/* School Status */}
@@ -209,7 +214,13 @@ function SchoolForm({ onSubmit, onCancel }) {
           className={styles.submitButton}
           disabled={loading}
         >
-          {loading ? "Creating..." : "Create School"}
+          {loading
+            ? isEditMode
+              ? "Updating..."
+              : "Creating..."
+            : isEditMode
+              ? "Update School"
+              : "Create School"}
         </button>
       </div>
     </form>

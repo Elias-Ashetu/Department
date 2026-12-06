@@ -14,7 +14,6 @@ function SchoolList({
   onPageChange,
   onView,
   onEdit,
-  onDelete,
   onToggleStatus,
 }) {
   return (
@@ -24,6 +23,7 @@ function SchoolList({
           <h2>Schools</h2>
           <p>Manage all schools in Wollega University.</p>
         </div>
+
         <span className={styles.schoolCount}>
           {schools.length} schools
         </span>
@@ -100,14 +100,6 @@ function SchoolList({
                         }
                       >
                         {school.isActive ? "Deactivate" : "Activate"}
-                      </button>
-
-                      <button
-                        type="button"
-                        className={styles.deleteButton}
-                        onClick={() => onDelete(school.id)}
-                      >
-                        Delete
                       </button>
                     </div>
                   </td>

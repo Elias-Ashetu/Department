@@ -56,6 +56,20 @@ export async function getCampusById(campusId) {
 }
 
 // ============================================
+// GET ALL ACTIVE SCHOOLS
+// ============================================
+
+export async function getSchools() {
+  const result = await apiRequest("/api/schools?page=1&limit=100");
+
+  if (!Array.isArray(result.data)) {
+    throw new Error("Unable to retrieve schools.");
+  }
+
+  return result.data;
+}
+
+// ============================================
 // GET ALL ACTIVE DEPARTMENTS
 // ============================================
 

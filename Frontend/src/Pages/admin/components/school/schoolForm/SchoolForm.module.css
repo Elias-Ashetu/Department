@@ -1,46 +1,64 @@
 
 .schoolForm {
   width: 100%;
-  padding: 25px;
-  margin-bottom: 25px;
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 32px;
   background: var(--bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(13, 43, 58, 0.06);
   box-sizing: border-box;
 }
 
+/* ============================================
+   FORM HEADER
+============================================ */
+
 .formHeader {
-  margin-bottom: 25px;
+  text-align: center;
+  margin-bottom: 32px;
 }
 
 .formHeader h2 {
   color: var(--primary-color);
-  font-size: 21px;
-  margin-bottom: 8px;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 9px;
 }
 
 .formHeader p {
   color: var(--text-secondary);
   font-size: 14px;
+  line-height: 1.6;
 }
 
+/* ============================================
+   FORM SECTIONS
+============================================ */
+
 .formSection {
-  margin-bottom: 25px;
+  margin-bottom: 30px;
 }
 
 .formSection h3 {
   color: var(--primary-color);
   font-size: 17px;
-  padding-bottom: 10px;
-  margin-bottom: 18px;
+  font-weight: 700;
+  padding-bottom: 12px;
+  margin-bottom: 22px;
   border-bottom: 1px solid var(--border-color);
 }
+
+/* ============================================
+   FORM GROUPS
+============================================ */
 
 .formGroup {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  margin-bottom: 18px;
+  gap: 8px;
+  margin-bottom: 20px;
 }
 
 .formGroup label,
@@ -53,77 +71,121 @@
 .formGroup input,
 .formGroup textarea {
   width: 100%;
-  padding: 11px 12px;
+  min-height: 44px;
+  padding: 11px 14px;
   border: 1px solid var(--border-color);
-  border-radius: 5px;
+  border-radius: 7px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
   font-size: 14px;
   font-family: Arial, sans-serif;
   outline: none;
   box-sizing: border-box;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .formGroup textarea {
+  min-height: 110px;
   resize: vertical;
+  line-height: 1.6;
+}
+
+.formGroup input::placeholder,
+.formGroup textarea::placeholder {
+  color: #94a3b8;
 }
 
 .formGroup input:focus,
 .formGroup textarea:focus {
   border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(0, 159, 189, 0.12);
 }
+
+/* ============================================
+   VALIDATION AND ERROR
+============================================ */
 
 .fieldError {
   color: var(--danger-color);
   font-size: 12px;
+  margin-top: 2px;
 }
 
 .errorMessage {
-  padding: 12px 15px;
-  margin-bottom: 18px;
+  padding: 13px 16px;
+  margin-bottom: 20px;
   background: #fee2e2;
   color: #991b1b;
-  border-radius: 5px;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
   font-size: 14px;
+  line-height: 1.5;
 }
+
+/* ============================================
+   STATUS
+============================================ */
 
 .statusGroup {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 25px;
+  gap: 12px;
+  margin-bottom: 28px;
 }
 
 .checkboxLabel {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   color: var(--text-primary);
   font-size: 14px;
+  cursor: pointer;
 }
 
 .checkboxLabel input {
+  width: 16px;
+  height: 16px;
   accent-color: var(--secondary-color);
+  cursor: pointer;
 }
+
+/* ============================================
+   FORM ACTIONS
+============================================ */
 
 .formActions {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
   gap: 12px;
-  padding-top: 18px;
+  padding-top: 24px;
+  margin-top: 28px;
   border-top: 1px solid var(--border-color);
 }
 
 .formActions button {
-  padding: 11px 20px;
+  min-width: 120px;
+  padding: 12px 22px;
   border: none;
-  border-radius: 5px;
+  border-radius: 7px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .cancelButton {
   background: var(--bg-secondary);
   color: var(--text-primary);
+}
+
+.cancelButton:hover {
+  background: var(--border-color);
 }
 
 .submitButton {
@@ -133,20 +195,44 @@
 
 .submitButton:hover {
   background: var(--primary-color);
+  transform: translateY(-1px);
 }
 
 .formActions button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+  transform: none;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+============================================ */
+
+@media (max-width: 768px) {
+  .schoolForm {
+    max-width: 100%;
+    padding: 24px;
+    margin: 20px auto;
+  }
+
+  .formHeader h2 {
+    font-size: 21px;
+  }
 }
 
 @media (max-width: 600px) {
   .schoolForm {
-    padding: 16px;
+    padding: 18px;
+    border-radius: 9px;
+  }
+
+  .formHeader {
+    margin-bottom: 25px;
   }
 
   .formActions {
     flex-direction: column-reverse;
+    align-items: stretch;
   }
 
   .formActions button {

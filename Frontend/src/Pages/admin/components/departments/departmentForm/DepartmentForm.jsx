@@ -133,9 +133,6 @@ export default function DepartmentForm({ onSuccess }) {
       {/* Form heading */}
       <div className={styles.formHeader}>
         <h2>Create Department</h2>
-        <p>
-          Enter the department information below.
-        </p>
       </div>
 
       {/* Success and error messages */}

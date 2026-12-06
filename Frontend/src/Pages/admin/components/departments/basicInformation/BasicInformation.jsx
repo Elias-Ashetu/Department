@@ -3,32 +3,22 @@ import { useEffect, useState } from "react";
 
 import {
   getCampuses,
-  getCampusById,
+  getSchools,
 } from "../../../../../services/admin/departmentService.js";
 
 import styles from "./BasicInformation.module.css";
 
 export default function BasicInformation({ formData, onChange }) {
-  // ============================================
-  // CAMPUS STATE
-  // ============================================
-
   const [campuses, setCampuses] = useState([]);
-  const [loadingCampuses, setLoadingCampuses] = useState(false);
-  const [campusError, setCampusError] = useState("");
-
-  // ============================================
-  // SCHOOL STATE
-  // ============================================
-
   const [schools, setSchools] = useState([]);
+
+  const [loadingCampuses, setLoadingCampuses] = useState(false);
   const [loadingSchools, setLoadingSchools] = useState(false);
+
+  const [campusError, setCampusError] = useState("");
   const [schoolError, setSchoolError] = useState("");
 
-  // ============================================
-  // FETCH CAMPUSES
-  // ============================================
-
+  // Fetch all campuses
   useEffect(() => {
     let active = true;
 
@@ -44,14 +34,10 @@ export default function BasicInformation({ formData, onChange }) {
         }
       } catch (error) {
         if (active) {
-          setCampusError(
-            error.message || "Unable to load campuses."
-          );
+          setCampusError(error.message || "Unable to load campuses.");
         }
       } finally {
-        if (active) {
-          setLoadingCampuses(false);
-        }
+        if (active) setLoadingCampuses(false);
       }
     };
 
@@ -62,44 +48,26 @@ export default function BasicInformation({ formData, onChange }) {
     };
   }, []);
 
-  // ============================================
-  // FETCH SCHOOLS WHEN CAMPUS CHANGES
-  // ============================================
-
+  // Fetch all schools independently of campus selection
   useEffect(() => {
     let active = true;
 
     const fetchSchools = async () => {
-      if (!formData.campusId) {
-        setSchools([]);
-        setSchoolError("");
-        return;
-      }
-
       try {
         setLoadingSchools(true);
         setSchoolError("");
-        setSchools([]);
 
-        const campus = await getCampusById(formData.campusId);
+        const data = await getSchools();
 
         if (active) {
-          setSchools(
-            Array.isArray(campus?.schools)
-              ? campus.schools
-              : []
-          );
+          setSchools(Array.isArray(data) ? data : []);
         }
       } catch (error) {
         if (active) {
-          setSchoolError(
-            error.message || "Unable to load schools."
-          );
+          setSchoolError(error.message || "Unable to load schools.");
         }
       } finally {
-        if (active) {
-          setLoadingSchools(false);
-        }
+        if (active) setLoadingSchools(false);
       }
     };
 
@@ -108,49 +76,16 @@ export default function BasicInformation({ formData, onChange }) {
     return () => {
       active = false;
     };
-  }, [formData.campusId]);
-
-  // ============================================
-  // HANDLE CAMPUS CHANGE
-  // ============================================
-
-  const handleCampusChange = (e) => {
-    const { name, value } = e.target;
-
-    // Clear previously selected school
-    onChange({
-      target: {
-        name: "schoolId",
-        value: "",
-      },
-    });
-
-    // Update selected campus
-    onChange({
-      target: {
-        name,
-        value,
-      },
-    });
-  };
-
-  // ============================================
-  // RENDER
-  // ============================================
+  }, []);
 
   return (
     <section className={styles.formSection}>
-
-      {/* Section heading */}
       <div className={styles.sectionHeader}>
         <h3>Basic Information</h3>
-        <p>
-          Provide the department name, code, campus, and school.
-        </p>
+        
       </div>
 
       <div className={styles.formGrid}>
-
         {/* Department Code */}
         <div className={styles.formGroup}>
           <label htmlFor="code">
@@ -195,7 +130,7 @@ export default function BasicInformation({ formData, onChange }) {
             id="campusId"
             name="campusId"
             value={formData.campusId}
-            onChange={handleCampusChange}
+            onChange={onChange}
             required
             disabled={loadingCampuses || campuses.length === 0}
           >
@@ -233,20 +168,14 @@ export default function BasicInformation({ formData, onChange }) {
             value={formData.schoolId}
             onChange={onChange}
             required
-            disabled={
-              !formData.campusId ||
-              loadingSchools ||
-              schools.length === 0
-            }
+            disabled={loadingSchools || schools.length === 0}
           >
             <option value="">
-              {!formData.campusId
-                ? "Select campus first"
-                : loadingSchools
-                  ? "Loading schools..."
-                  : schools.length === 0
-                    ? "No schools available"
-                    : "Select School"}
+              {loadingSchools
+                ? "Loading schools..."
+                : schools.length === 0
+                  ? "No schools available"
+                  : "Select School"}
             </option>
 
             {schools.map((school) => (
@@ -262,7 +191,6 @@ export default function BasicInformation({ formData, onChange }) {
             </p>
           )}
         </div>
-
       </div>
     </section>
   );

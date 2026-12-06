@@ -5,7 +5,7 @@ import AdditionalInformation from "../../../components/departments/additionalInf
 
 import { updateDepartment } from "../../../../../services/admin/departmentService.js";
 
-import styles from "./DepartmentEdit.module.css";
+import styles from "./departmentEdit.module.css";
 
 function DepartmentEdit({ department, onSuccess, onCancel }) {
   const [formData, setFormData] = useState({

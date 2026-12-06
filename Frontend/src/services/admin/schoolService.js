@@ -74,6 +74,7 @@ export const getSchools = async (params = {}) => {
     }
   );
   return handleResponse(response, "Failed to fetch schools");
+  console
 };
 
 // 3. Get school by ID
