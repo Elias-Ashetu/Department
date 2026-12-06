@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { Filter, ChevronDown, ChevronUp, Check } from "lucide-react";
 import styles from "./UserFilter.module.css";
 
 export default function UserFilter({
@@ -21,9 +22,16 @@ export default function UserFilter({
         type="button"
         className={styles.filterButton}
         onClick={() => setShowFilters((prev) => !prev)}
+        aria-expanded={showFilters}
+        aria-haspopup="true"
       >
-        ☰ Filter
-        <span>{showFilters ? "▲" : "▼"}</span>
+        <Filter size={17} />
+        <span>Filter</span>
+        {showFilters ? (
+          <ChevronUp size={16} />
+        ) : (
+          <ChevronDown size={16} />
+        )}
       </button>
 
       {showFilters && (
@@ -33,7 +41,8 @@ export default function UserFilter({
             className={isActive === "" ? styles.active : ""}
             onClick={() => handleStatusChange("")}
           >
-            All Statuses
+            <span>All Statuses</span>
+            {isActive === "" && <Check size={16} />}
           </button>
 
           <button
@@ -41,7 +50,8 @@ export default function UserFilter({
             className={isActive === "true" ? styles.active : ""}
             onClick={() => handleStatusChange("true")}
           >
-            Active
+            <span>Active</span>
+            {isActive === "true" && <Check size={16} />}
           </button>
 
           <button
@@ -49,7 +59,8 @@ export default function UserFilter({
             className={isActive === "false" ? styles.active : ""}
             onClick={() => handleStatusChange("false")}
           >
-            Inactive
+            <span>Inactive</span>
+            {isActive === "false" && <Check size={16} />}
           </button>
         </div>
       )}

@@ -4,7 +4,6 @@
 // ==========================================
 
 // Backend base URL
-// Remove trailing slash to avoid double slashes in API URLs.
 const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 
 // Default request configuration
@@ -25,20 +24,20 @@ async function handleResponse(response, errorMessage) {
     result = {};
   }
 
-  console.log("API Status:", response.status);
-  console.log("API Response:", result);
-
   if (!response.ok || result.success === false) {
-    throw new Error(
-      result.message || errorMessage
-    );
+    throw new Error(result.message || errorMessage);
   }
 
   return result;
 }
 
 // ==========================================
-//  Create Dean or Coordinator
+// CREATE USER
+// Supports:
+// - DEAN
+// - COORDINATOR
+// - DEPARTMENT_HEAD
+// - SCIENTIFIC_DIRECTOR
 // ==========================================
 
 export async function createUser(userData) {
@@ -49,11 +48,9 @@ export async function createUser(userData) {
     role: userData.role,
   };
 
-  console.log("Creating user:", requestBody);
-
   const response = await fetch(`${API_URL}/api/admin/users`, {
+    ...REQUEST_OPTIONS,
     method: "POST",
-    credentials: "include",
     headers: {
       "Content-Type": "application/json",
     },
@@ -66,10 +63,10 @@ export async function createUser(userData) {
   );
 
   return result.data;
-};
+}
 
 // ==========================================
-//  Get All Users
+// GET ALL USERS
 // Supports:
 // - Search by name, email, or username
 // - Role filtering
@@ -84,33 +81,31 @@ export async function getAllUsers({
   role = "",
   isActive = "",
 } = {}) {
-  // Build query parameters
   const params = new URLSearchParams();
 
   params.set("page", String(page));
   params.set("limit", String(limit));
 
-  // Exclude student accounts from admin user management
+  // Exclude student accounts
   params.set("excludeRole", "STUDENT");
 
-  // Add search term only when provided
+  // Search filter
   const searchTerm = search.trim();
 
   if (searchTerm) {
     params.set("search", searchTerm);
   }
 
-  // Add role filter
+  // Role filter
   if (role) {
     params.set("role", role);
   }
 
-  // Add account status filter
+  // Account status filter
   if (isActive !== "") {
     params.set("isActive", String(isActive));
   }
 
-  // Send GET request
   const response = await fetch(
     `${API_URL}/api/admin/users?${params.toString()}`,
     {
@@ -126,51 +121,49 @@ export async function getAllUsers({
 }
 
 // ==========================================
-// Get One User by ID
+// GET ONE USER BY ID
 // ==========================================
 
 export async function getUserById(id) {
   const response = await fetch(
-    `${API_URL}/api/admin/users/${id}`,
+    `${API_URL}/api/admin/users/${encodeURIComponent(id)}`,
     {
+      ...REQUEST_OPTIONS,
       method: "GET",
-      credentials: "include",
     }
   );
 
-  const result = await response.json();
-
-  if (!response.ok) {
-    throw new Error(
-      result.message || "Failed to fetch user information."
-    );
-  }
-
-  return result;
+  return handleResponse(
+    response,
+    "Failed to fetch user information."
+  );
 }
 
 // ==========================================
-//  Update Dean or Coordinator
+// UPDATE USER
+// Supports all manageable staff accounts.
 // ==========================================
 
 export async function updateUser(id, userData) {
+  const requestBody = {
+    name: userData.name,
+    email: userData.email,
+    username: userData.username,
+    employeeId: userData.employeeId,
+    phone: userData.phone,
+    jobTitle: userData.jobTitle,
+    office: userData.office,
+  };
+
   const response = await fetch(
-    `${API_URL}/api/admin/users/${id}`,
+    `${API_URL}/api/admin/users/${encodeURIComponent(id)}`,
     {
       ...REQUEST_OPTIONS,
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        name: userData.name,
-        email: userData.email,
-        username: userData.username,
-        employeeId: userData.employeeId,
-        phone: userData.phone,
-        jobTitle: userData.jobTitle,
-        office: userData.office,
-      }),
+      body: JSON.stringify(requestBody),
     }
   );
 
@@ -183,12 +176,13 @@ export async function updateUser(id, userData) {
 }
 
 // ==========================================
-//  Deactivate Dean or Coordinator
+// DEACTIVATE USER
+// Supports all manageable staff accounts.
 // ==========================================
 
 export async function deleteUser(id) {
   const response = await fetch(
-    `${API_URL}/api/admin/users/${id}`,
+    `${API_URL}/api/admin/users/${encodeURIComponent(id)}`,
     {
       ...REQUEST_OPTIONS,
       method: "DELETE",

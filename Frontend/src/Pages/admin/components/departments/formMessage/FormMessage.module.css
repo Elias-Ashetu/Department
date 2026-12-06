@@ -1,0 +1,79 @@
+
+/* ============================================
+   MESSAGE CONTAINER
+============================================ */
+
+.messageContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* ============================================
+   SHARED MESSAGE STYLES
+============================================ */
+
+.successMessage,
+.errorMessage {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid;
+}
+
+.successMessage p,
+.errorMessage p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   SUCCESS MESSAGE
+============================================ */
+
+.successMessage {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+/* ============================================
+   ERROR MESSAGE
+============================================ */
+
+.errorMessage {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+/* ============================================
+   MESSAGE ICON
+============================================ */
+
+.messageIcon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+============================================ */
+
+@media (max-width: 480px) {
+  .successMessage,
+  .errorMessage {
+    padding: 0.8rem;
+    gap: 0.6rem;
+  }
+
+  .successMessage p,
+  .errorMessage p {
+    font-size: 0.8125rem;
+  }
+}

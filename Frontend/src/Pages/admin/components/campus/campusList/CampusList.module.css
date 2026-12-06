@@ -1,0 +1,92 @@
+
+.tableContainer {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.campusTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.campusTable th,
+.campusTable td {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.campusTable th {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.campusTable td {
+  color: var(--text-secondary);
+}
+
+.campusTable tbody tr:hover {
+  background: var(--bg-secondary);
+}
+
+.activeStatus,
+.inactiveStatus {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.activeStatus {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.inactiveStatus {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.viewButton {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.editButton {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.message,
+.emptyState {
+  padding: 35px 20px;
+  text-align: center;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.emptyState h3 {
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}

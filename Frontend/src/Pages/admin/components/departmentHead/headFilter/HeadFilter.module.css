@@ -1,0 +1,153 @@
+
+/* ============================================
+   MAIN FILTER WRAPPER
+============================================ */
+
+.filterWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  width: 100%;
+  padding: 22px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   ASSIGN HEAD ACTION
+============================================ */
+
+.actionSection {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.actionButton {
+  padding: 10px 18px;
+  border: 1px solid var(--secondary-color);
+  border-radius: 5px;
+  background: var(--secondary-color);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.actionButton:hover {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.actionButton:focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 3px;
+}
+
+/* ============================================
+   FILTER GROUPS SECTION
+============================================ */
+
+.filtersSection {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 35px;
+  width: 100%;
+}
+
+/* ============================================
+   INDIVIDUAL FILTER GROUP
+============================================ */
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.filterLabel {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ============================================
+   FILTER BUTTONS
+============================================ */
+
+.filterContainer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filterContainer button {
+  padding: 9px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filterContainer button:hover {
+  border-color: var(--secondary-color);
+  color: var(--secondary-color);
+}
+
+/* Active Filter */
+.filterContainer button.active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+/* Keyboard Focus */
+.filterContainer button:focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+============================================ */
+
+@media (max-width: 600px) {
+  .filterWrapper {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .filtersSection {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .filterGroup {
+    width: 100%;
+  }
+
+  .actionButton {
+    width: 100%;
+  }
+
+  .filterContainer {
+    gap: 7px;
+  }
+
+  .filterContainer button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

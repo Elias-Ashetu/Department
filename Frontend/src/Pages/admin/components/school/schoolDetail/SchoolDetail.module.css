@@ -1,0 +1,177 @@
+
+.schoolDetail {
+  width: 100%;
+  padding: 24px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+/* Header */
+.detailHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.detailHeader h2 {
+  margin: 0 0 6px;
+  color: var(--primary-color);
+  font-size: 21px;
+}
+
+.detailHeader p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.closeButton {
+  padding: 9px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background: var(--bg-primary);
+  color: var(--primary-color);
+  cursor: pointer;
+}
+
+/* School Overview */
+.schoolOverview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  margin-bottom: 20px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+}
+
+.schoolOverview span:first-child {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.schoolOverview h3 {
+  margin: 6px 0 0;
+  color: var(--primary-color);
+  font-size: 19px;
+}
+
+/* Status */
+.activeStatus,
+.inactiveStatus {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.activeStatus {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.inactiveStatus {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Basic Information */
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.detailItem {
+  padding: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.detailItem span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.detailItem p {
+  margin: 8px 0 0;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Detail Sections */
+.detailSection {
+  margin-bottom: 22px;
+}
+
+.detailSection h3 {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--primary-color);
+  font-size: 16px;
+}
+
+.detailSection p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+/* Actions */
+.detailActions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-color);
+}
+
+.editButton {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 5px;
+  background: var(--secondary-color);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.editButton:hover {
+  background: var(--primary-color);
+}
+
+/* Loading */
+.message {
+  padding: 25px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .schoolDetail {
+    padding: 16px;
+  }
+
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .schoolOverview {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .detailHeader {
+    align-items: flex-start;
+  }
+}

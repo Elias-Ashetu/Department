@@ -1,0 +1,70 @@
+
+.campusManagement {
+  width: 100%;
+  padding: 20px;
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.pageHeader h1 {
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.pageHeader p {
+  color: var(--text-secondary);
+}
+
+.createButton {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 5px;
+  background: var(--secondary-color);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.createButton:hover {
+  background: var(--primary-color);
+}
+
+.errorMessage {
+  padding: 15px;
+  margin-bottom: 20px;
+  background: #fee2e2;
+  color: var(--danger-color);
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.errorMessage button {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.successMessage {
+  padding: 14px;
+  margin-bottom: 20px;
+  color: var(--success-color);
+  background: #dcfce7;
+  border-radius: 5px;
+}
+
+@media (max-width: 600px) {
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

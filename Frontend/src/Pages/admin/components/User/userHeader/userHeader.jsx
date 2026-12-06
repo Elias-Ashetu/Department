@@ -1,9 +1,11 @@
+
+import { UserPlus } from "lucide-react";
 import styles from "./userHeader.module.css";
 
 export default function UserHeader({ onCreateUser }) {
   return (
     <div className={styles.header}>
-      <div>
+      <div className={styles.headerText}>
         <h1>User Management</h1>
         <p>Create, search, and manage university user accounts.</p>
       </div>
@@ -13,7 +15,8 @@ export default function UserHeader({ onCreateUser }) {
         onClick={onCreateUser}
         className={styles.addButton}
       >
-        + Create User
+        <UserPlus size={18} />
+        <span>Create User</span>
       </button>
     </div>
   );

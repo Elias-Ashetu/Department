@@ -1,27 +1,50 @@
 
+.success,
+.error {
+  padding: 0.8rem 1rem;
+  border-radius: 0.5rem;
+  margin: 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+}
 
 .success {
   background: #e7f6ec;
   color: #168344;
-  padding: 13px 16px;
-  border-radius: 7px;
-  margin: 15px 0;
-  display: flex;
   justify-content: space-between;
-  align-items: center;
-  font-size: 13px;
 }
 
-.success button {
+.message {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.message svg,
+.error svg {
+  flex-shrink: 0;
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
   border: none;
-  background: none;
-  color: #168344;
-  font-size: 22px;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
+  border-radius: 0.25rem;
+  transition: background 0.2s ease;
+}
+
+.closeButton:hover {
+  background: rgb(22 131 68 / 10%);
 }
 
 .error {
-  color: #c0392b;
-  font-size: 13px;
-  margin: 15px 0;
+  background: #fef2f2;
+  color: var(--danger-color, #c0392b);
 }

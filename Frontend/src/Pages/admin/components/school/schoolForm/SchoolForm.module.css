@@ -1,0 +1,155 @@
+
+.schoolForm {
+  width: 100%;
+  padding: 25px;
+  margin-bottom: 25px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.formHeader {
+  margin-bottom: 25px;
+}
+
+.formHeader h2 {
+  color: var(--primary-color);
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.formHeader p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.formSection {
+  margin-bottom: 25px;
+}
+
+.formSection h3 {
+  color: var(--primary-color);
+  font-size: 17px;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.formGroup label,
+.statusGroup > label:first-child {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.formGroup input,
+.formGroup textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.formGroup textarea {
+  resize: vertical;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+  border-color: var(--secondary-color);
+}
+
+.fieldError {
+  color: var(--danger-color);
+  font-size: 12px;
+}
+
+.errorMessage {
+  padding: 12px 15px;
+  margin-bottom: 18px;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.statusGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.checkboxLabel input {
+  accent-color: var(--secondary-color);
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-color);
+}
+
+.formActions button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancelButton {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.submitButton {
+  background: var(--secondary-color);
+  color: white;
+}
+
+.submitButton:hover {
+  background: var(--primary-color);
+}
+
+.formActions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .schoolForm {
+    padding: 16px;
+  }
+
+  .formActions {
+    flex-direction: column-reverse;
+  }
+
+  .formActions button {
+    width: 100%;
+  }
+}

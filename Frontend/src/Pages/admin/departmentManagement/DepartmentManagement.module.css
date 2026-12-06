@@ -1,0 +1,130 @@
+
+/* ============================================
+   MAIN CONTAINER
+============================================ */
+
+.departmentManagement {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ============================================
+   PAGE HEADER
+============================================ */
+
+.pageHeader {
+  margin-bottom: 22px;
+}
+
+.pageHeader h1 {
+  margin: 0 0 7px;
+  color: var(--primary-color);
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.pageHeader p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   NAVIGATION BUTTONS
+============================================ */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 12px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+/* Individual Navigation Button */
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 17px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navButton svg {
+  flex-shrink: 0;
+}
+
+/* Hover */
+.navButton:hover {
+  background: var(--bg-secondary);
+  color: var(--primary-color);
+}
+
+/* Active Navigation Button */
+.activeButton {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+.activeButton:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+/* Keyboard Focus */
+.navButton:focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 3px;
+}
+
+/* ============================================
+   TAB CONTENT
+============================================ */
+
+.tabContent {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+============================================ */
+
+@media (max-width: 600px) {
+  .pageHeader h1 {
+    font-size: 21px;
+  }
+
+  .navigation {
+    gap: 8px;
+    padding: 9px;
+  }
+
+  .navButton {
+    flex: 1;
+    gap: 7px;
+    padding: 10px 9px;
+    font-size: 12px;
+  }
+
+  .navButton svg {
+    width: 16px;
+    height: 16px;
+  }
+}

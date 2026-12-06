@@ -26,15 +26,28 @@ import CoordinatorLayout from "./component/layout/coordinator/CoordinatorLayout.
 // ==========================================
 import AdminDashboard from "./Pages/admin/AdminDashboard.jsx";
 import UserManagement from "./Pages/admin/userManagement/UserManagement.jsx";
-
+import CreateUser from "./Pages/admin/components/User/CreateUser/CreateUser.jsx";
+import GeneratedPassword from "./Pages/admin/components/User/GeneratedPassword/GeneratedPassword.jsx";
+ //department management pages
+import HeadDetails from "./Pages/admin/departmentManagement/departmentHead/headDetails/HeadDetails.jsx";
+import AssignHead from "./Pages/admin/departmentManagement/departmentHead/assignHead/AssignHead.jsx";
+// campus management pages
+import CampusManagement from "./Pages/admin/campusManagement/CampusManagement.jsx";
+// region management pages
+import RegionManagement from "./Pages/admin/region/RegionManagement.jsx";
+// school management pages
+import SchoolManagement from "./Pages/admin/school/SchoolManagement.jsx";
 // Dean Layout and Pages
 import DeanDashboard from "./Pages/dean/Dashboard/DeanDashboard.jsx";
-import Department from "./Pages/dean/department/department.jsx";
+import DepartmentManagement from "./Pages/admin/departmentManagement/DepartmentManagement.jsx";
+{
+  /*import Department from "./Pages/dean/department/department.jsx";
 import DepartmentHeads from "./Pages/dean/departmentHeads/departmentHead.jsx";
 import AssignHead from "./Pages/dean/departmentHeads/assignHead/AssignHead.jsx";
 import CreateHead from "./Pages/dean/departmentHeads/createHead/CreateHead.jsx";
 import HeadDetails from "./Pages/dean/departmentHeads/headDetails/HeadDetails.jsx";
-
+*/
+}
 // ==========================================
 // COORDINATOR PAGES
 // ==========================================
@@ -44,7 +57,6 @@ import CoordinatorDashboard from "./Pages/coordinator/dashboard/CoordinatorDashb
 import CreateStudentPage from "./Pages/coordinator/students/create/CreateStudentPage.jsx";
 import StudentDetailsPage from "./Pages/coordinator/students/student-detail/StudentDetailsPage.jsx";
 import StudentEditPage from "./Pages/coordinator/students/edit/StudentEditPage.jsx";
-
 
 export function App() {
   return (
@@ -69,36 +81,46 @@ export function App() {
         <Route path="/admin" element={<AdminLayout />}>
           <Route path="dashboard" element={<AdminDashboard />} />
           <Route path="users" element={<UserManagement />} />
+           <Route path="users/create" element={<CreateUser />} />
+           <Route path="users/created" element={<GeneratedPassword />} />
+          <Route path="departments" element={<DepartmentManagement />} />
+          <Route path="departments/heads/:userId" element={<HeadDetails />} />
+          <Route path="departments/heads/assign" element={<AssignHead />} />
+          <Route path="campuses" element={<CampusManagement />} />
+          <Route path="regions" element={<RegionManagement />} />
+          <Route path="schools" element={<SchoolManagement />} />
         </Route>
       </Route>
-
+      
       {/* Dean Routes */}
       <Route element={<ProtectedRoute allowedRoles={[ROLES.DEAN]} />}>
         <Route path="/dean" element={<DeanLayout />}>
           <Route path="dashboard" element={<DeanDashboard />} />
-          <Route path="department" element={<Department />} />
-
-          {/* Department Heads */}
+          {/*<Route path="department" element={<Department />} />
           <Route path="department-heads" element={<DepartmentHeads />} />
-
           <Route path="department-heads/create" element={<CreateHead />} />
-
           <Route path="department-heads/assign" element={<AssignHead />} />
-
           <Route path="department-heads/:id" element={<HeadDetails />} />
+          */}
         </Route>
       </Route>
-       
-       {/* ======================================
+
+      {/* ======================================
           PROTECTED COORDINATOR ROUTES
       ====================================== */}
-      <Route element={<ProtectedRoute allowedRoles={[ROLES.COORDINATOR]} />} >
+      <Route element={<ProtectedRoute allowedRoles={[ROLES.COORDINATOR]} />}>
         <Route path="/coordinator" element={<CoordinatorLayout />}>
           <Route path="dashboard" element={<CoordinatorDashboard />} />
           <Route path="students" element={<StudentsPage />} />
           <Route path="students/new" element={<CreateStudentPage />} />
-          <Route path="students/:universityStudentId" element={<StudentDetailsPage />} />
-          <Route path="students/:universityStudentId/edit" element={<StudentEditPage />} />
+          <Route
+            path="students/:universityStudentId"
+            element={<StudentDetailsPage />}
+          />
+          <Route
+            path="students/:universityStudentId/edit"
+            element={<StudentEditPage />}
+          />
         </Route>
       </Route>
 

@@ -1,0 +1,125 @@
+
+.editCard {
+  width: 100%;
+  padding: 25px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.formHeader {
+  margin-bottom: 25px;
+}
+
+.formHeader h2 {
+  margin: 0 0 7px;
+  color: var(--primary-color);
+  font-size: 21px;
+}
+
+.formHeader p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.errorMessage {
+  margin-bottom: 20px;
+  padding: 12px 15px;
+  border-radius: 5px;
+  background: #fee2e2;
+  color: var(--danger-color);
+  font-size: 14px;
+}
+
+.statusSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.statusSection h3 {
+  margin: 0 0 6px;
+  color: var(--primary-color);
+  font-size: 16px;
+}
+
+.statusSection p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.statusSection select {
+  min-width: 150px;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.cancelButton,
+.submitButton {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancelButton {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.submitButton {
+  background: var(--secondary-color);
+  color: white;
+}
+
+.submitButton:hover {
+  background: var(--primary-color);
+}
+
+.cancelButton:disabled,
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .editCard {
+    padding: 16px;
+  }
+
+  .statusSection {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .statusSection select {
+    width: 100%;
+  }
+
+  .formActions {
+    flex-direction: column-reverse;
+  }
+
+  .formActions button {
+    width: 100%;
+  }
+}

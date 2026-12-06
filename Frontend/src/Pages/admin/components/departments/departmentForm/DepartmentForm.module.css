@@ -1,0 +1,109 @@
+
+.formCard {
+  width: 100%;
+  min-width: 0;
+  background: var(--bg-primary, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: var(--radius-lg, 16px);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.08));
+  box-sizing: border-box;
+}
+
+/* ============================================
+   FORM HEADER
+============================================ */
+
+.formHeader {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+
+.formHeader h2 {
+  margin: 0;
+  color: var(--text-primary, #172b3a);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.formHeader p {
+  margin: 0.5rem 0 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* ============================================
+   FORM LAYOUT
+============================================ */
+
+.formCard form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+/* Prevent children from overflowing */
+.formCard form > * {
+  min-width: 0;
+}
+
+/* Consistent input behavior */
+.formCard input,
+.formCard select,
+.formCard textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   ACCESSIBILITY
+============================================ */
+
+.formCard button:focus-visible,
+.formCard input:focus-visible,
+.formCard select:focus-visible,
+.formCard textarea:focus-visible {
+  outline: 2px solid var(--primary-color, #2563eb);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+============================================ */
+
+@media (max-width: 768px) {
+  .formCard {
+    padding: 1.25rem;
+  }
+
+  .formCard form {
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .formCard {
+    padding: 1rem;
+    border-radius: var(--radius-md, 10px);
+  }
+
+  .formHeader {
+    margin-bottom: 1.25rem;
+  }
+
+  .formHeader h2 {
+    font-size: 1.05rem;
+  }
+
+  .formHeader p {
+    font-size: 0.8125rem;
+  }
+
+  .formCard form {
+    gap: 1rem;
+  }
+}

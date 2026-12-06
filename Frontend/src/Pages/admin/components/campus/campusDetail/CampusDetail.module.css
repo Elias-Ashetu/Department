@@ -1,0 +1,148 @@
+
+.detailsContainer {
+  width: 100%;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.header h2 {
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: var(--text-secondary);
+}
+
+.backButton {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 5px;
+  background: var(--primary-color);
+  color: white;
+  cursor: pointer;
+}
+
+.infoCard,
+.departmentSection {
+  padding: 22px;
+  margin-bottom: 25px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.infoCard h3,
+.departmentSection h3 {
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.infoGrid div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.infoGrid span {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.infoGrid strong {
+  color: var(--text-primary);
+}
+
+.activeStatus,
+.inactiveStatus {
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.activeStatus {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.inactiveStatus {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.tableContainer {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.departmentTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.departmentTable th,
+.departmentTable td {
+  padding: 14px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.departmentTable th {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.departmentTable td {
+  color: var(--text-secondary);
+}
+
+.message {
+  padding: 25px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.message button {
+  margin-top: 12px;
+  padding: 9px 15px;
+  border: none;
+  border-radius: 5px;
+  background: var(--primary-color);
+  color: white;
+  cursor: pointer;
+}
+
+.description {
+  grid-column: 1 / -1;
+}
+
+.description p {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+}

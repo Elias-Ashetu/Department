@@ -1,53 +1,53 @@
+
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import {
-  createUser,
-  getAllUsers,
   getUserById,
   updateUser,
   deleteUser,
 } from "../../../services/admin/userService";
+
+import { ROLES } from "../../../roles/roles.js";
+
 import useUsers from "./hooks/useUsers";
 
 import UserHeader from "../components/User/userHeader/userHeader";
 import UserSearch from "../components/User/Usersearch/Usersearch";
 import UserFilter from "../components/User/UserFilter/UserFilter";
-import RoleFilter from "../components/User/RoleFilter//RoleFilte";
+import RoleFilter from "../components/User/RoleFilter/RoleFilte.jsx";
 import UserFeedback from "../components/User/UserFeedback/UserFeedback";
 import UserTable from "../components/User/userTable/UserTable";
 import UserPagination from "../components/User/UserPagination/UserPagination";
 import EditUserModal from "../components/User/EditUserModal/EditUserModal";
-import CreateUserModal from "../components/User/CreateUserModal/CreateUserModal";
-import GeneratedPasswordModal from "../components/User/GeneratedPasswordModal/GeneratedPasswordModal";
 
 import styles from "./UserManagement.module.css";
 
+const MANAGEABLE_ROLES = [
+  ROLES.DEAN,
+  ROLES.COORDINATOR,
+  ROLES.DEPARTMENT_HEAD,
+  ROLES.SCIENTIFIC_DIRECTOR,
+];
+
 function UserManagement() {
+  const navigate = useNavigate();
+
   const {
     users,
     listLoading,
     listError,
-
     search,
     setSearch,
     selectedRole,
     isActive,
     setIsActive,
-
     currentPage,
     setCurrentPage,
     pagination,
-
     handleRoleChange,
-    resetFilters,
     refreshUsers,
   } = useUsers();
-
-  // Create user state
-  const [showCreateModal, setShowCreateModal] = useState(false);
-  const [createdAccount, setCreatedAccount] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
 
   // Edit user state
   const [editingUser, setEditingUser] = useState(null);
@@ -67,143 +67,124 @@ function UserManagement() {
   const [actionError, setActionError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
+  // Format role names
   const formatRole = (role) => {
     const roleNames = {
-      DEAN: "Dean",
-      COORDINATOR: "Coordinator",
-      DEPARTMENT_HEAD: "Department Head",
-      ADMIN: "Admin",
+      [ROLES.ADMIN]: "Admin",
+      [ROLES.DEAN]: "Dean",
+      [ROLES.COORDINATOR]: "Coordinator",
+      [ROLES.DEPARTMENT_HEAD]: "Department Head",
+      [ROLES.SCIENTIFIC_DIRECTOR]: "Scientific Directorate",
     };
 
-    return roleNames[role] || role;
+    return roleNames[role] || role || "-";
   };
 
-  const canManageUser = (role) => role === "DEAN" || role === "COORDINATOR";
+  // Check whether Admin can manage this role
+  const canManageUser = (role) => {
+    const normalizedRole = String(role || "")
+      .trim()
+      .toUpperCase();
 
-  // Create user
- const handleCreateUser = async (formData) => {
-  setLoading(true);
-  setError("");
+    return MANAGEABLE_ROLES.includes(normalizedRole);
+  };
 
-  try {
-    console.log("Form data received:", formData);
+  // ------------------------------------
+  // OPEN EDIT USER MODAL
+  // ------------------------------------
+  const handleEditUser = async (id) => {
+    setActionError("");
+    setSuccessMessage("");
+    setEditLoading(true);
 
-    const result = await createUser(formData);
+    try {
+      const result = await getUserById(id);
+      const details = result.data;
 
-    console.log("Created user response:", result);
+      if (!details) {
+        throw new Error("User information was not found.");
+      }
 
-    setCreatedAccount({
-      id: result.user.id,
-      name: result.user.name,
-      employeeId: result.user.employeeId,
-      email: result.user.email,
-      username: result.user.username,
-      role: result.user.role,
-      isActive: result.user.isActive,
-      temporaryPassword: result.temporaryPassword,
-    });
+      if (!canManageUser(details.role)) {
+        throw new Error(
+          `Cannot update this account. Returned role: ${details.role}`
+        );
+      }
 
-    setShowCreateModal(false);
-    resetFilters();
-  } catch (err) {
-    console.error("Create user error:", err);
-    setError(err.message || "Unable to create user.");
-  } finally {
-    setLoading(false);
-  }
-};
+      const profile = details.employeeProfile || {};
 
- // Open edit modal and fetch user information
-const handleEditUser = async (id) => {
-  setActionError("");
-  setSuccessMessage("");
-  setEditLoading(true);
+      const populatedForm = {
+        name: details.name || "",
+        email: details.email || "",
+        username: details.username || "",
+        employeeId: profile.employeeId || "",
+        phone: profile.phone || "",
+        jobTitle: profile.jobTitle || "",
+        office: profile.office || "",
+      };
 
-  try {
-    // 1. Fetch user information
-    const result = await getUserById(id);
+      setEditForm(populatedForm);
+      setEditingUser(details);
 
-    console.log("Backend response:", result);
+    } catch (err) {
+      console.error("Unable to fetch user:", err);
 
-    // 2. Extract actual user object
-    const details = result.data;
+      setActionError(
+        err.message || "Unable to load user details."
+      );
+    } finally {
+      setEditLoading(false);
+    }
+  };
 
-    if (!details) {
-      throw new Error("User information was not found.");
+  // ------------------------------------
+  // UPDATE USER
+  // ------------------------------------
+  const handleUpdateUser = async (e) => {
+    e.preventDefault();
+
+    if (!editingUser || !canManageUser(editingUser.role)) {
+      setActionError("You are not allowed to update this user.");
+      return;
     }
 
-    // 3. Extract employee profile
-    const profile = details.employeeProfile || {};
+    setEditLoading(true);
+    setActionError("");
+    setSuccessMessage("");
 
-    // 4. Populate form
-    const populatedForm = {
-      name: details.name || "",
-      email: details.email || "",
-      username: details.username || "",
-      employeeId: profile.employeeId || "",
-      phone: profile.phone || "",
-      jobTitle: profile.jobTitle || "",
-      office: profile.office || "",
-    };
+    try {
+      await updateUser(editingUser.id, editForm);
 
-    console.log("Populated form:", populatedForm);
+      setEditingUser(null);
 
-    // 5. Update form state
-    setEditForm(populatedForm);
+      setSuccessMessage(
+        "User information updated successfully."
+      );
 
-    // 6. Open edit modal
-    setEditingUser(details);
+      await refreshUsers();
 
-  } catch (error) {
-    console.error("Unable to fetch user:", error);
+    } catch (err) {
+      console.error("Update user error:", err);
 
-    setActionError(
-      error.message || "Unable to load user details."
-    );
-  } finally {
-    setEditLoading(false);
-  }
-};
+      setActionError(
+        err.message || "Unable to update user."
+      );
+    } finally {
+      setEditLoading(false);
+    }
+  };
 
-// Update user
-const handleUpdateUser = async (e) => {
-  e.preventDefault();
-
-  if (!editingUser || !canManageUser(editingUser.role)) {
-    setActionError("You are not allowed to update this user.");
-    return;
-  }
-
-  setEditLoading(true);
-  setActionError("");
-  setSuccessMessage("");
-
-  try {
-    // Send updated information to backend
-    await updateUser(editingUser.id, editForm);
-
-    // Close edit modal
-    setEditingUser(null);
-
-    // Show success message
-    setSuccessMessage("User information updated successfully.");
-
-    // Refresh user list
-    await refreshUsers();
-
-  } catch (err) {
-    setActionError(err.message || "Unable to update user.");
-  } finally {
-    setEditLoading(false);
-  }
-};
-
-  // Deactivate user
+  // ------------------------------------
+  // DEACTIVATE USER
+  // ------------------------------------
   const handleDeleteUser = async (user) => {
-    if (!canManageUser(user.role)) return;
+    if (!canManageUser(user.role)) {
+      setActionError("You are not allowed to deactivate this user.");
+      return;
+    }
 
     const confirmed = window.confirm(
-      `Are you sure you want to deactivate ${user.name}'s account?`,
+      `Are you sure you want to deactivate ${user.name}'s account?`
     );
 
     if (!confirmed) return;
@@ -214,23 +195,36 @@ const handleUpdateUser = async (e) => {
     try {
       await deleteUser(user.id);
 
-      setSuccessMessage(`${user.name}'s account was deactivated.`);
+      setSuccessMessage(
+        `${user.name}'s account was deactivated successfully.`
+      );
 
       await refreshUsers();
+
     } catch (err) {
-      setActionError(err.message || "Unable to deactivate user.");
+      console.error("Deactivate user error:", err);
+
+      setActionError(
+        err.message || "Unable to deactivate user."
+      );
     }
   };
 
+  // ------------------------------------
+  // RENDER
+  // ------------------------------------
   return (
     <div className={styles.userManagement}>
+
       <UserHeader
         onCreateUser={() => {
-          setError("");
-          setShowCreateModal(true);
+          setActionError("");
+          setSuccessMessage("");
+          navigate("/admin/users/create");
         }}
       />
 
+      {/* Search and status filters */}
       <div className={styles.searchAndFilter}>
         <UserSearch
           search={search}
@@ -245,14 +239,20 @@ const handleUpdateUser = async (e) => {
         />
       </div>
 
-      <RoleFilter selectedRole={selectedRole} onRoleChange={handleRoleChange} />
+      {/* Role filter */}
+      <RoleFilter
+        selectedRole={selectedRole}
+        onRoleChange={handleRoleChange}
+      />
 
+      {/* Success and error messages */}
       <UserFeedback
         successMessage={successMessage}
         actionError={actionError}
         onClearSuccess={() => setSuccessMessage("")}
       />
 
+      {/* User list */}
       <div className={styles.userList}>
         <div className={styles.listHeader}>
           <div>
@@ -267,6 +267,7 @@ const handleUpdateUser = async (e) => {
           error={listError}
           onEdit={handleEditUser}
           onDeactivate={handleDeleteUser}
+          canManageUser={canManageUser}
         />
 
         {!listLoading && !listError && users.length > 0 && (
@@ -278,22 +279,7 @@ const handleUpdateUser = async (e) => {
         )}
       </div>
 
-      {showCreateModal && (
-        <CreateUserModal
-          onClose={() => setShowCreateModal(false)}
-          onSubmit={handleCreateUser}
-          loading={loading}
-          error={error}
-        />
-      )}
-
-      {createdAccount && (
-        <GeneratedPasswordModal
-          account={createdAccount}
-          onClose={() => setCreatedAccount(null)}
-        />
-      )}
-
+      {/* Edit user modal */}
       {editingUser && (
         <EditUserModal
           user={editingUser}
@@ -306,6 +292,7 @@ const handleUpdateUser = async (e) => {
           formatRole={formatRole}
         />
       )}
+
     </div>
   );
 }

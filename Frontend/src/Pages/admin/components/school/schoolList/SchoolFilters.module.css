@@ -1,0 +1,41 @@
+
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filters input,
+.filters select {
+  padding: 11px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  outline: none;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.filters input {
+  flex: 1;
+}
+
+.filters select {
+  min-width: 150px;
+}
+
+.filters input:focus,
+.filters select:focus {
+  border-color: var(--secondary-color);
+}
+
+@media (max-width: 768px) {
+  .filters {
+    flex-direction: column;
+  }
+
+  .filters select {
+    width: 100%;
+  }
+}

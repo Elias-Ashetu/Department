@@ -1,0 +1,51 @@
+.departmentHeadsPage {
+  width: 100%;
+}
+
+.pageHeader {
+  margin-bottom: 25px;
+}
+
+.pageHeader h1 {
+  margin: 0 0 8px;
+  color: var(--primary-color);
+}
+
+.pageHeader p {
+  color: var(--text-secondary);
+}
+
+.toolbar {
+  margin-bottom: 25px;
+}
+
+.headListSection {
+  padding: 20px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.headListSection h2 {
+  color: var(--primary-color);
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.message {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 25px;
+}
+
+.error {
+  color: var(--danger-color);
+  padding: 15px;
+}
+
+.paginationInfo {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,200 @@
+
+.detailsPage {
+  width: 100%;
+}
+
+/* Navigation */
+.detailsNavigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.backButton {
+  margin-bottom: 0;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  color: var(--secondary-color);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.backButton:hover {
+  color: var(--primary-color);
+}
+
+.editButton {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 5px;
+  background: var(--secondary-color);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.editButton:hover {
+  background: var(--primary-color);
+}
+
+/* Details Card */
+.detailsCard {
+  padding: 25px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+/* Header */
+.detailsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.detailsHeader h2 {
+  margin: 0 0 7px;
+  color: var(--primary-color);
+  font-size: 22px;
+}
+
+.detailsHeader p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* Department Status */
+.activeStatus,
+.inactiveStatus {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.activeStatus {
+  background: #dcfce7;
+  color: var(--success-color);
+}
+
+.inactiveStatus {
+  background: #fee2e2;
+  color: var(--danger-color);
+}
+
+/* Information Sections */
+.section {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+.section h3 {
+  margin: 0 0 18px;
+  color: var(--primary-color);
+  font-size: 16px;
+}
+
+/* Information Grid */
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.infoGrid div,
+.assignmentItem div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.infoGrid span,
+.assignmentItem span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.infoGrid strong,
+.assignmentItem strong {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Department Head Assignments */
+.assignmentList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.assignmentItem {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border-radius: 7px;
+}
+
+.emptyAssignments,
+.message {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* Error */
+.errorContainer {
+  padding: 20px;
+  color: var(--danger-color);
+  text-align: center;
+}
+
+.errorContainer button {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 5px;
+  background: var(--secondary-color);
+  color: white;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .detailsCard {
+    padding: 16px;
+  }
+
+  .detailsNavigation {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .editButton {
+    width: 100%;
+  }
+
+  .detailsHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .infoGrid,
+  .assignmentItem {
+    grid-template-columns: 1fr;
+  }
+}

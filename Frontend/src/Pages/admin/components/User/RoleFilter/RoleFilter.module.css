@@ -1,10 +1,26 @@
+
 .section {
   margin: 25px 0;
+  width: 100%;
 }
 
-.section h3 {
-  font-size: 16px;
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   margin-bottom: 14px;
+  color: var(--primary-color);
+}
+
+.heading svg {
+  color: var(--secondary-color);
+  flex-shrink: 0;
+}
+
+.heading h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
   color: var(--primary-color);
 }
 
@@ -16,16 +32,30 @@
 }
 
 .button {
-  padding: 11px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+
   border: 1px solid var(--border-color);
   background: var(--bg-primary);
-  color: var(--primary-color);
+  color: var(--text-secondary);
+
   border-radius: var(--radius-sm);
   cursor: pointer;
   font-family: var(--font-family);
   font-size: 13px;
   font-weight: 600;
-  transition: all 0.2s ease;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.button svg {
+  flex-shrink: 0;
 }
 
 .button:hover {
@@ -36,14 +66,14 @@
 
 .active {
   background: var(--secondary-color);
-  color: var(--text-white);
+  color: white;
   border-color: var(--secondary-color);
 }
 
 .active:hover {
   background: var(--accent-color);
   border-color: var(--accent-color);
-  color: var(--text-white);
+  color: white;
 }
 
 .button:focus-visible {
@@ -57,7 +87,7 @@
     margin: 20px 0;
   }
 
-  .section h3 {
+  .heading h3 {
     font-size: 15px;
   }
 
@@ -66,7 +96,13 @@
   }
 
   .button {
-    padding: 10px 13px;
+    padding: 9px 12px;
+    gap: 6px;
     font-size: 12px;
+  }
+
+  .button svg {
+    width: 14px;
+    height: 14px;
   }
 }

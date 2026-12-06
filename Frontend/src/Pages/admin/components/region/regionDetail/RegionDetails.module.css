@@ -1,0 +1,130 @@
+
+.detailsContainer {
+  width: 100%;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.header h2 {
+  margin: 0 0 8px;
+  color: var(--primary-color);
+  font-size: 22px;
+}
+
+.header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.backButton {
+  padding: 10px 16px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.backButton:hover {
+  background: var(--secondary-color);
+}
+
+/* Information Card */
+.infoCard {
+  padding: 25px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.infoCard h3 {
+  margin: 0 0 22px;
+  padding-bottom: 15px;
+  color: var(--primary-color);
+  font-size: 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.infoItem span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.infoItem strong {
+  color: var(--text-primary);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.activeStatus {
+  color: var(--success-color) !important;
+}
+
+.inactiveStatus {
+  color: var(--danger-color) !important;
+}
+
+/* Loading and Error */
+.message {
+  padding: 35px 20px;
+  text-align: center;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.message button {
+  margin-top: 12px;
+  padding: 9px 15px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .infoCard {
+    padding: 18px;
+  }
+
+  .backButton {
+    width: 100%;
+  }
+}

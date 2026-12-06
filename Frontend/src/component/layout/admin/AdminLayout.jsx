@@ -30,10 +30,11 @@ function AdminLayout() {
 
   const navigationItems = [
     { path: "/admin/dashboard", icon: "▦", label: "Dashboard" },
-    { path: "/admin/users", icon: "♙", label: "User Management" },
-    { path: "/admin/students", icon: "♟", label: "Students" },
+    { path: "/admin/users", icon: "♙", label: "Users" },
+    { path: "/admin/schools", icon: "🏫", label: "Schools" },
     { path: "/admin/departments", icon: "▤", label: "Departments" },
-    { path: "/admin/announcements", icon: "▣", label: "Announcements" },
+    { path: "/admin/campuses", icon: "🏗️", label: "Campus" },
+    { path: "/admin/regions", icon: "🗺️", label: "Regions " },
     { path: "/admin/settings", icon: "⚙", label: "Settings" },
   ];
 
