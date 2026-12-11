@@ -35,6 +35,7 @@ function AdminLayout() {
     { path: "/admin/departments", icon: "▤", label: "Departments" },
     { path: "/admin/campuses", icon: "🏗️", label: "Campus" },
     { path: "/admin/regions", icon: "🗺️", label: "Regions " },
+    { path: "/admin/academic-years", icon: "📅", label: "Academic Years" },
     { path: "/admin/settings", icon: "⚙", label: "Settings" },
   ];
 

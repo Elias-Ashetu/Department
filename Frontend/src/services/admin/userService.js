@@ -139,6 +139,30 @@ export async function getUserById(id) {
   );
 }
 
+// ============================================
+// RESET USER PASSWORD
+// ============================================
+
+export async function resetUserPassword(id) {
+  if (!id) {
+    throw new Error("User ID is required.");
+  }
+
+  const response = await fetch(
+    `${API_URL}/api/admin/users/${encodeURIComponent(id)}/reset-password`,
+    {
+      ...REQUEST_OPTIONS,
+      method: "POST",
+    }
+  );
+
+  const result = await handleResponse(
+    response,
+    "Failed to reset user password."
+  );
+
+  return result.data;
+}
 // ==========================================
 // UPDATE USER
 // Supports all manageable staff accounts.

@@ -1,0 +1,15 @@
+
+.createPage {
+  width: 100%;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 40rem) {
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  }
+

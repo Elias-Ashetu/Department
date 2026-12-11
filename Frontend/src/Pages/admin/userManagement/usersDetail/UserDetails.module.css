@@ -1,0 +1,590 @@
+
+/* ========================================
+   Main Page
+======================================== */
+
+.page {
+  min-height: calc(100vh - 4.375rem);
+  padding: 2rem 1.25rem;
+  background: var(--bg-secondary);
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 1.75rem 2rem;
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Top Navigation
+======================================== */
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.backButton,
+.editButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.backButton {
+  padding-left: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.backButton:hover {
+  color: var(--secondary-color);
+}
+
+.editButton {
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  color: var(--primary-color);
+}
+
+.editButton:hover {
+  border-color: var(--secondary-color);
+  background: #f0fafd;
+  color: var(--secondary-color);
+}
+
+/* ========================================
+   Success Message
+======================================== */
+
+.successMessage {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-md);
+  background: #f0fdf4;
+  color: #166534;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.successMessage > svg {
+  flex-shrink: 0;
+}
+
+.successMessage span {
+  flex: 1;
+}
+
+.successMessage button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+  border: none;
+  background: transparent;
+  color: #166534;
+  cursor: pointer;
+}
+
+.successMessage button:hover {
+  color: #14532d;
+}
+
+/* ========================================
+   Profile Header
+======================================== */
+
+.profileHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.5rem 0 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 50%;
+  background: #e8f6fa;
+  color: var(--secondary-color);
+}
+
+.profileInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.profileInfo h1 {
+  margin: 0 0 0.35rem;
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.profileInfo p {
+  margin: 0 0 0.55rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  border-radius: 2rem;
+  background: #eaf5f8;
+  color: var(--primary-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.activeStatus,
+.inactiveStatus {
+  flex-shrink: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.activeStatus {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.inactiveStatus {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ========================================
+   Information Sections
+======================================== */
+
+.section {
+  margin-top: 1.65rem;
+  padding-bottom: 1.4rem;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+  color: var(--secondary-color);
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  color: var(--primary-color);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.sectionHeader > div {
+  min-width: 0;
+}
+
+.sectionHeader p {
+  margin: 0.35rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+/* ========================================
+   Detail Grids
+======================================== */
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+}
+
+.threeColumnGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+}
+
+.detailItem {
+  min-width: 0;
+}
+
+.detailItem label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.detailItem p {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Account Status
+======================================== */
+
+.statusGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.statusItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.statusItem > span:first-child {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.yesStatus,
+.noStatus {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.65rem;
+  border-radius: 2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.yesStatus {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.noStatus {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+/* ========================================
+   Password Management
+======================================== */
+
+.resetSection {
+  margin-top: 0.5rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.resetSection .sectionHeader {
+  margin-bottom: 1rem;
+}
+
+.resetButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.55rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--secondary-color);
+  border-radius: var(--radius-sm);
+  background: var(--secondary-color);
+  color: #fff;
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.resetButton:hover {
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+}
+
+.resetButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   Password Confirmation
+======================================== */
+
+.confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-md);
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.confirmation > svg {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.confirmation > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.confirmation h3 {
+  margin: 0 0 0.4rem;
+  color: #78350f;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.confirmation p {
+  margin: 0;
+  color: #92400e;
+  font-size: 0.83rem;
+  line-height: 1.6;
+}
+
+.confirmationActions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.cancelButton,
+.confirmButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.3rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancelButton {
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.cancelButton:hover {
+  background: var(--bg-secondary);
+}
+
+.confirmButton {
+  border: 1px solid var(--danger-color);
+  background: var(--danger-color);
+  color: #fff;
+}
+
+.confirmButton:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.cancelButton:disabled,
+.confirmButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   Error Message
+======================================== */
+
+.errorMessage {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-sm);
+  background: #fef2f2;
+  color: var(--danger-color);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.errorMessage svg {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   Loading and Error States
+======================================== */
+
+.centerMessage,
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 18rem;
+  padding: 2rem 1rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.centerMessage p,
+.errorContainer p {
+  margin: 0.8rem 0 0;
+  font-size: 0.9rem;
+}
+
+.errorContainer {
+  color: var(--danger-color);
+}
+
+.errorContainer h2 {
+  margin: 0.8rem 0 0;
+  color: var(--text-primary);
+  font-size: 1.15rem;
+}
+
+.errorContainer .resetButton {
+  margin-top: 1.2rem;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   Responsive Design
+======================================== */
+
+@media (max-width: 48rem) {
+  .page {
+    padding: 1.25rem 0.85rem;
+  }
+
+  .container {
+    padding: 1.4rem 1.25rem;
+  }
+
+  .threeColumnGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statusGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 36rem) {
+  .page {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .container {
+    padding: 1rem 0.85rem;
+  }
+
+  .topBar {
+    align-items: center;
+  }
+
+  .backButton,
+  .editButton {
+    font-size: 0.8rem;
+  }
+
+  .profileHeader {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .iconWrapper {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+
+  .iconWrapper svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .profileInfo h1 {
+    font-size: 1.05rem;
+  }
+
+  .profileHeader > .activeStatus,
+  .profileHeader > .inactiveStatus {
+    margin-left: auto;
+  }
+
+  .threeColumnGrid,
+  .detailsGrid,
+  .statusGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .section {
+    margin-top: 1.4rem;
+  }
+
+  .confirmation {
+    padding: 0.8rem;
+  }
+
+  .confirmationActions {
+    flex-wrap: wrap;
+  }
+}

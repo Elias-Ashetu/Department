@@ -1,0 +1,50 @@
+
+.page {
+  width: 100%;
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.message,
+.errorMessage {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.message {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+
+.errorMessage {
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  background: #fef2f2;
+  color: var(--danger-color);
+}
+
+.backButton {
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.45rem;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.backButton:hover {
+  border-color: var(--secondary-color);
+  color: var(--secondary-color);
+}
+
+@media (max-width: 37.5rem) {
+  .page {
+    padding: 1rem;
+  }
+}

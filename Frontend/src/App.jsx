@@ -27,7 +27,10 @@ import CoordinatorLayout from "./component/layout/coordinator/CoordinatorLayout.
 import AdminDashboard from "./Pages/admin/AdminDashboard.jsx";
 import UserManagement from "./Pages/admin/userManagement/UserManagement.jsx";
 import CreateUser from "./Pages/admin/components/User/CreateUser/CreateUser.jsx";
+import UserDetails from "./Pages/admin/userManagement/usersDetail/UserDetails.jsx";
+import EditUser from "./Pages/admin/userManagement/editUser/EditUser.jsx";
 import GeneratedPassword from "./Pages/admin/components/User/GeneratedPassword/GeneratedPassword.jsx";
+import PasswordResetSuccess from "./Pages//admin/userManagement/usersDetail/PasswordResetSuccess.jsx";
  //department management pages
 import HeadDetails from "./Pages/admin/departmentManagement/departmentHead/headDetails/HeadDetails.jsx";
 import AssignHead from "./Pages/admin/departmentManagement/departmentHead/assignHead/AssignHead.jsx";
@@ -37,9 +40,15 @@ import CampusManagement from "./Pages/admin/campusManagement/CampusManagement.js
 import RegionManagement from "./Pages/admin/region/RegionManagement.jsx";
 // school management pages
 import SchoolManagement from "./Pages/admin/school/SchoolManagement.jsx";
+// Academic Year Management Pages
+import AcademicYear from "./Pages/admin/academicYear/AcademicYear.jsx";
+import CreateAcademicYear from "./Pages/admin/academicYear/createAcademicYear/CreateAcademicYear.jsx";
+import AcademicYearDetails from "./Pages/admin/academicYear/academicYearDetails/AcademicYearDetails.jsx";
+import EditAcademicYear from "./Pages/admin/academicYear/editAcademicYear/EditAcademicYear.jsx";
 // Dean Layout and Pages
 import DeanDashboard from "./Pages/dean/Dashboard/DeanDashboard.jsx";
 import DepartmentManagement from "./Pages/admin/departmentManagement/DepartmentManagement.jsx";
+
 // ==========================================
 // COORDINATOR PAGES
 // ==========================================
@@ -75,12 +84,19 @@ export function App() {
           <Route path="users" element={<UserManagement />} />
            <Route path="users/create" element={<CreateUser />} />
            <Route path="users/created" element={<GeneratedPassword />} />
+           <Route path="users/:id/password-reset" element={<PasswordResetSuccess />} />
+          <Route path="users/:id" element={<UserDetails />} />
+          <Route path="users/:id/edit" element={<EditUser />} />
           <Route path="departments" element={<DepartmentManagement />} />
           <Route path="departments/heads/:userId" element={<HeadDetails />} />
           <Route path="departments/heads/assign" element={<AssignHead />} />
           <Route path="campuses" element={<CampusManagement />} />
           <Route path="regions" element={<RegionManagement />} />
           <Route path="schools" element={<SchoolManagement />} />
+          <Route path="academic-years" element={<AcademicYear />} />
+          <Route path="academic-years/create" element={<CreateAcademicYear />} />
+          <Route path="academic-years/:id" element={<AcademicYearDetails />} />
+          <Route path="academic-years/:id/edit" element={<EditAcademicYear />} />
         </Route>
       </Route>
       
