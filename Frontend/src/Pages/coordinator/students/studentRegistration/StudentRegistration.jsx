@@ -1,10 +1,13 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { getRegions } from "../../../../services/services"; 
-import "./CreateStudentPage.css";
-import CreateStudentForm from "./CreateStudentForm";
+
+import { getRegions } from "../../../../services/coordinator/coordinatorServices";
+
+import StudentForm from
+  "../../component/studentRegistration/studentForm/StudentForm";
+
+import "./StudentRegistration.css";
 
 const initialFormData = {
   studentId: "",
@@ -14,28 +17,42 @@ const initialFormData = {
   regionId: "",
 };
 
-const CreateStudentPage = () => {
+const StudentRegistration = () => {
   const navigate = useNavigate();
-  
+
+  // =========================
+  // Form State
+  // =========================
 
   const [formData, setFormData] = useState(initialFormData);
+
+  // =========================
+  // Region State
+  // =========================
+
   const [regions, setRegions] = useState([]);
   const [loadingRegions, setLoadingRegions] = useState(true);
-  
 
-  // Fetch available regions
+  // =========================
+  // Fetch Available Regions
+  // =========================
+
   useEffect(() => {
     let isMounted = true;
 
     const fetchRegions = async () => {
       try {
-        const result = await getRegions({ isActive: true });
-        console.log("region: ", result)
+        const result = await getRegions({
+          isActive: true,
+        });
+
         if (isMounted) {
           setRegions(result || []);
         }
-      } catch (err) {
-        console.error("Failed to load regions:", err);
+      } catch (error) {
+        if (isMounted) {
+          console.error("Failed to load regions:", error);
+        }
       } finally {
         if (isMounted) {
           setLoadingRegions(false);
@@ -50,11 +67,17 @@ const CreateStudentPage = () => {
     };
   }, []);
 
+  // =========================
+  // Navigation
+  // =========================
 
   const handleCancel = () => {
     navigate("/coordinator/students");
   };
-  
+
+  // =========================
+  // Render
+  // =========================
 
   return (
     <div className="create-student-page">
@@ -62,6 +85,7 @@ const CreateStudentPage = () => {
       {/* Page Header */}
       <div className="create-student-header">
         <div className="create-student-heading">
+
           <button
             type="button"
             className="back-btn"
@@ -73,26 +97,27 @@ const CreateStudentPage = () => {
 
           <div>
             <h1>Register New Student</h1>
+
             <p>
               Enter the student's official information to create
               a student profile and account.
             </p>
           </div>
+
         </div>
       </div>
 
-      {/* Form */}
-      <CreateStudentForm 
-        formData={formData} 
+      {/* Student Registration Form */}
+      <StudentForm
+        formData={formData}
         setFormData={setFormData}
         regions={regions}
         loadingRegions={loadingRegions}
         handleCancel={handleCancel}
       />
 
-      
     </div>
   );
 };
 
-export default CreateStudentPage;
+export default StudentRegistration;

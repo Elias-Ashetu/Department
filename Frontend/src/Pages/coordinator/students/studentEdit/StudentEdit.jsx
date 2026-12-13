@@ -15,9 +15,9 @@ import {
   getStudentById,
   getRegions,
   updateStudent,
-} from "../../../../services/services";
+} from "../../../../services/coordinator/coordinatorServices";
 
-import "./StudentEditPage.css";
+import "./StudentEdit.css";
 
 const initialFormData = {
   name: "",

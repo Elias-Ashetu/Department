@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 
 
 import { Search } from "lucide-react"
-import { getRegions } from "../../../services/services"
-import "./StudentSearchFilter.css";
+import { getRegions } from "../../../../../services/coordinator/coordinatorServices";
+import "./StudentFilters.css";
 
 const StudentSearchFilter =  ({
     searchTerm,

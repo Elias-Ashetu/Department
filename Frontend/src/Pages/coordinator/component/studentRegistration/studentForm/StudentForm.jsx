@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { createStudent } from "../../../../services/services";
-
+import { createStudent } from "../../../../../services/coordinator/coordinatorServices";
 import { UserPlus, Info, User, ShieldCheck } from "lucide-react"
-
+import "./StudentForm.css";
 
       
 const CreateStudentForm = ({ 

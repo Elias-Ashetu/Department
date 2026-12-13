@@ -1,5 +1,3 @@
-
-
 /* =========================
    Main Layout
 ========================= */
@@ -27,37 +25,64 @@
   min-width: 260px;
   height: 100vh;
   min-height: 100vh;
+
   align-self: flex-start;
   position: sticky;
   top: 0;
 
   background: var(--primary-color);
   color: var(--text-white);
+
   padding: 25px 18px;
 
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+
   overflow-y: auto;
 }
-/* University Branding */
+
+/* =========================
+   University Branding
+========================= */
 
 .deanBrand {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 20px;
+  gap: 15px;
+
   position: relative;
   padding-bottom: 25px;
+
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-.deanBrand h1 {
+.deanLogo {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.brandText {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.deanBrand h2 {
   display: flex;
   align-items: center;
   justify-content: center;
+
   font-size: 19px;
-  margin: 0 0 7px;
+  margin: 0;
+
   font-family: var(--font-family);
   color: var(--text-white);
 }
@@ -73,12 +98,6 @@
   color: var(--text-white);
   margin: 12px 0 0;
 }
-.deanLogo{
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  object-fit: cover;
-}
 
 /* =========================
    Navigation
@@ -86,22 +105,31 @@
 
 .deanNavigation {
   margin-top: 30px;
+
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
+/* Regular navigation links */
 
 .navLink {
   display: flex;
   align-items: center;
   gap: 13px;
+
   padding: 13px;
+
   border-radius: var(--radius-sm);
+
   color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
+
   font-size: 14px;
-  transition: background 0.2s ease, color 0.2s ease;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 .navLink span {
@@ -126,23 +154,209 @@
 }
 
 /* =========================
+   Nested Navigation Groups
+========================= */
+
+.navGroup {
+  width: 100%;
+  border-radius: var(--radius-sm);
+
+  /* Submenu remains on navy background */
+  background: transparent;
+
+  transition: background 0.2s ease;
+}
+
+/* Parent group active */
+
+.navGroupActive {
+  background: transparent;
+}
+
+/* Parent menu header */
+
+.navGroupHeader {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-radius: var(--radius-sm);
+
+  transition: background 0.2s ease;
+}
+
+/* Cyan background only on active parent */
+
+.navGroupActive .navGroupHeader {
+  background: var(--secondary-color);
+  border-radius: var(--radius-sm);
+}
+
+/* Parent menu link */
+
+.navGroupLink {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 13px 10px 13px 13px;
+
+  border-radius: var(--radius-sm);
+
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+
+  font-size: 14px;
+  white-space: nowrap;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.navGroupLink span {
+  font-size: 19px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.navGroupLink:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-white);
+}
+
+/* Active parent text */
+
+.navGroupActive .navGroupLink {
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+.navGroupActive .navGroupLink:hover {
+  background: transparent;
+}
+
+.navGroupLinkActive {
+  font-weight: 600;
+}
+
+/* =========================
+   Expand / Collapse Button
+========================= */
+
+.submenuToggle {
+  width: 32px;
+  min-width: 32px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: var(--radius-sm);
+
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.submenuToggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.navGroupActive .submenuToggle {
+  color: var(--text-white);
+}
+
+/* =========================
+   Submenu Container
+========================= */
+
+.submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  padding: 6px 8px 10px 35px;
+
+  background: transparent;
+}
+
+/* =========================
+   Submenu Links
+========================= */
+
+.subNavLink {
+  display: block;
+
+  padding: 8px 12px;
+
+  border-radius: var(--radius-sm);
+
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+
+  font-size: 13px;
+  line-height: 1.4;
+
+  white-space: nowrap;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.subNavLink:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--text-white);
+}
+
+/* Active submenu page */
+
+.subNavActive {
+  background: rgba(255, 255, 255, 0.13);
+  color: var(--text-white);
+
+  font-weight: 600;
+
+  border-left: 3px solid var(--accent-color);
+}
+
+/* =========================
    Logout
 ========================= */
 
 .deanLogout {
   margin-top: auto;
+
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
+
   padding: 13px;
+
   border: none;
   border-radius: var(--radius-sm);
+
   background: var(--danger-color);
   color: var(--text-white);
+
   cursor: pointer;
   font-family: inherit;
   font-size: 14px;
+
   transition: background 0.2s ease;
 }
 
@@ -165,12 +379,16 @@
 
 .deanHeader {
   min-height: var(--navbar-height);
+
   background: var(--bg-primary);
+
   padding: 0 30px;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 15px;
+
   border-bottom: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
 }
@@ -192,7 +410,7 @@
 }
 
 /* =========================
-   Dean Profile
+   Coordinator Profile
 ========================= */
 
 .deanProfile {
@@ -205,11 +423,15 @@
 .deanAvatar {
   width: 38px;
   height: 38px;
+
   background: var(--primary-color);
   color: var(--text-white);
+
   border-radius: 50%;
+
   display: grid;
   place-items: center;
+
   font-weight: bold;
 }
 
@@ -236,6 +458,7 @@
 .deanContent {
   width: 100%;
   max-width: calc(var(--container-width) + 60px);
+
   margin: 0 auto;
   padding: 30px;
 }
@@ -247,8 +470,10 @@
 .sidebarToggle,
 .sidebarClose {
   display: none;
+
   background: transparent;
   border: none;
+
   cursor: pointer;
   font-family: inherit;
 }
@@ -265,6 +490,7 @@
   .deanSidebar {
     width: 230px;
     min-width: 230px;
+
     padding: 22px 14px;
   }
 
@@ -274,6 +500,20 @@
 
   .deanHeader {
     padding: 0 20px;
+  }
+
+  .submenu {
+    padding-left: 30px;
+  }
+
+  .navGroupLink {
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .submenuToggle {
+    width: 28px;
+    min-width: 28px;
   }
 }
 
@@ -291,17 +531,22 @@
     top: 0;
     left: 0;
     bottom: 0;
+
     width: 270px;
     min-width: 270px;
+
     height: 100dvh;
     min-height: 0;
+
     z-index: 1001;
 
     transform: translateX(-100%);
     transition: transform 0.3s ease;
 
     overflow-y: auto;
+
     padding: 25px 18px;
+
     box-shadow: var(--shadow-md);
   }
 
@@ -312,25 +557,32 @@
   .sidebarToggle {
     display: block;
     flex-shrink: 0;
+
     color: var(--primary-color);
+
     font-size: 25px;
     padding: 5px;
   }
 
   .sidebarClose {
     display: block;
+
     position: absolute;
     top: 0;
     right: 0;
+
     color: var(--text-white);
     font-size: 28px;
   }
 
   .sidebarOverlay {
     display: block;
+
     position: fixed;
     inset: 0;
+
     background: rgba(0, 0, 0, 0.45);
+
     z-index: 1000;
   }
 
@@ -403,6 +655,10 @@
   .deanSidebar {
     width: min(270px, 85vw);
     min-width: 0;
+  }
+
+  .submenu {
+    padding-left: 30px;
   }
 }
 

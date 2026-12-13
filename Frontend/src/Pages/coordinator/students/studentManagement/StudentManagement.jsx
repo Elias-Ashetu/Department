@@ -1,18 +1,18 @@
 import { Link } from "react-router-dom";
 import { Plus, Users, Check, Calendar, ShieldOff } from "lucide-react";
-import StudentStatCard from "../components/StudentStatCard";
-import StudentSearchFilter from "../components/StudentSearchFilter";
+import StudentStatCard from "../../component/studentRecords/studentStatCard/StudentStatCard";
+import StudentSearchFilter from "../../component/studentRecords/studentFilters/StudentFilters";
+import StudentsList from "../../component/studentRecords/studentsList/StudentsList";
 import { useEffect, useState } from "react";
+import "./StudentManagement.css";
 import {
   getActiveStudents,
   getCurrentAcademicYear,
   getInactiveStudents,
   getStudents,
   getStudentsTotal,
-} from "../../../services/services";
+} from "../../../../services/coordinator/coordinatorServices";
 
-import "./studentsPage.css";
-import StudentsList from "../components/StudentsList";
 
 const StudentsPage = () => {
   const [totalStudents, setTotalStudents] = useState(0);

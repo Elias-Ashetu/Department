@@ -1,0 +1,189 @@
+
+.section {
+  width: 100%;
+  padding: 1.5rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  box-sizing: border-box;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.headingIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--primary-color);
+  background: var(--bg-secondary);
+  border-radius: 0.6rem;
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.sectionHeader p {
+  margin: 0.35rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Status Content */
+.statusContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.statusInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.statusLabel {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+/* Status Badge */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.active {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.inactive {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.unknown {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.statusDot {
+  width: 0.45rem;
+  height: 0.45rem;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+/* Action Button */
+.statusButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.7rem;
+  padding: 0.65rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.statusButton:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.statusButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.activate {
+  color: white;
+  background: #15803d;
+}
+
+.deactivate {
+  color: white;
+  background: #dc2626;
+}
+
+/* Feedback Messages */
+.successMessage,
+.errorMessage {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-radius: 0.45rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.successMessage {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.errorMessage {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+/* Inactive Warning */
+.warning {
+  margin: 1rem 0 0;
+  padding: 0.75rem;
+  color: #a16207;
+  background: #fef3c7;
+  border-radius: 0.45rem;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+/* Loading Animation */
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 1.1rem;
+  }
+
+  .statusContent {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .statusButton {
+    width: 100%;
+  }
+}

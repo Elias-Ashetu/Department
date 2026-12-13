@@ -33,7 +33,7 @@ function Login() {
     try {
       const result = await authClient.signIn.email({
         email: email.trim(),
-        password,
+        password: password.trim(),
         rememberMe,
       });
 
