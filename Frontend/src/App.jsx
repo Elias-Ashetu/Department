@@ -28,7 +28,9 @@ import { ROLES } from "./roles/roles.js";
 import AdminLayout from "./component/layout/admin/AdminLayout.jsx";
 import DeanLayout from "./component/layout/dean/DeanLayout.jsx";
 import CoordinatorLayout from "./component/layout/coordinator/CoordinatorLayout.jsx";
-
+import DepartmentHeadLayout from "./component/layout/departmentHead/DepartmentHeads.jsx";
+import ScientificDirectorLayout from "./component/layout/scientificDirector/ScientificDirector.jsx";
+import StudentLayout from "./component/layout/student/StudentLayout.jsx";
 // ==========================================
 // ADMIN PAGES
 // ==========================================
@@ -85,6 +87,21 @@ import StudentDetails from "./Pages/coordinator/students/studentDetails/StudentD
 
 // Student Edit
 import StudentEdit from "./Pages/coordinator/students/studentEdit/StudentEdit.jsx";
+
+//=========================================
+// DEPARTMENT HEAD PAGES
+//=========================================
+import DepartmentHeadDashboard from "./Pages/departmentHead/Dashboard/DepartmentHeadDashboard";
+
+// ==========================================
+// SCIENTIFIC DIRECTOR PAGES
+// ==========================================
+import ScientificDirectorDashboard from "./Pages/scientificDirector/Dashboard/ScientificDirectorDashboard.jsx";
+
+//===============================
+// STUDENT PAGES
+// ==============================
+import StudentDashboard from "./Pages/student/Dashboard/StudentDashboard";
 
 // ==========================================
 // APP ROUTES
@@ -213,6 +230,41 @@ export function App() {
           */}
         </Route>
       </Route>
+
+      {/* ======================================
+    DEPARTMENT HEAD ROUTES
+         ===================================== */}
+      <Route
+        element={<ProtectedRoute allowedRoles={[ROLES.DEPARTMENT_HEAD]} />}
+      >
+        <Route path="/department-head" element={<DepartmentHeadLayout />}>
+          <Route path="dashboard" element={<DepartmentHeadDashboard />} />
+        </Route>
+      </Route>
+
+      {/* ======================================
+    SCIENTIFIC DIRECTOR ROUTES
+         ===================================== */}
+      <Route
+        element={<ProtectedRoute allowedRoles={[ROLES.SCIENTIFIC_DIRECTOR]} />}
+      >
+        <Route
+          path="/scientific-director"
+          element={<ScientificDirectorLayout />}
+        >
+          <Route path="dashboard" element={<ScientificDirectorDashboard />} />
+        </Route>
+      </Route>
+
+     {/* ======================================
+    STUDENT ROUTES
+====================================== */}
+
+<Route element={<ProtectedRoute allowedRoles={[ROLES.STUDENT]} />}>
+  <Route path="/student" element={<StudentLayout />}>
+    <Route path="dashboard" element={<StudentDashboard />} />
+  </Route>
+</Route>
     </Routes>
   );
 }
