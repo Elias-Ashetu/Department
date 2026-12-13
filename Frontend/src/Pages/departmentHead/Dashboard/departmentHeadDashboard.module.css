@@ -1,0 +1,344 @@
+
+/* =========================
+   Dashboard
+========================= */
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================
+   Page Header
+========================= */
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.pageHeader h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.pageHeader p {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.departmentBadge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  color: var(--primary-color);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* =========================
+   Section Header
+========================= */
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.sectionHeader p {
+  margin: 5px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* =========================
+   Statistics
+========================= */
+
+.statisticsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.statCard {
+  min-width: 0;
+  padding: 20px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+
+.statTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.statIcon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+}
+
+.blue {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.green {
+  color: #15803d;
+  background: #f0fdf4;
+}
+
+.orange {
+  color: #c2410c;
+  background: #fff7ed;
+}
+
+.purple {
+  color: #7e22ce;
+  background: #faf5ff;
+}
+
+.statInfo h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.statInfo p {
+  margin: 7px 0 5px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.statInfo span {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================
+   Quick Access
+========================= */
+
+.quickAccessGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.quickAccessCard {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+  padding: 19px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.quickAccessCard:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.quickAccessIcon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  color: var(--primary-color);
+}
+
+.quickAccessInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.quickAccessInfo h3 {
+  margin: 2px 0 7px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.quickAccessInfo p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.arrowIcon {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+/* =========================
+   Recent Activities
+========================= */
+
+.activitySection {
+  width: 100%;
+}
+
+.activityHeaderIcon {
+  color: var(--text-secondary);
+}
+
+.emptyActivity {
+  min-height: 200px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.emptyActivityIcon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+
+.emptyActivity h3 {
+  margin: 14px 0 6px;
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.emptyActivity p {
+  max-width: 360px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 1024px) {
+  .statisticsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quickAccessGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 768px) {
+  .dashboard {
+    gap: 25px;
+  }
+
+  .pageHeader h1 {
+    font-size: 22px;
+  }
+
+  .quickAccessGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   Small Mobile
+========================= */
+
+@media (max-width: 480px) {
+  .pageHeader {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pageHeader h1 {
+    font-size: 20px;
+  }
+
+  .pageHeader p {
+    font-size: 12px;
+  }
+
+  .departmentBadge {
+    padding: 7px 10px;
+  }
+
+  .statisticsGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .statCard {
+    padding: 16px;
+  }
+
+  .statTop {
+    margin-bottom: 12px;
+  }
+
+  .statInfo h3 {
+    font-size: 23px;
+  }
+
+  .sectionHeader h2 {
+    font-size: 16px;
+  }
+}

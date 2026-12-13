@@ -22,6 +22,9 @@ function Login() {
     [ROLES.ADMIN]: "/admin/dashboard",
     [ROLES.DEAN]: "/dean/dashboard",
     [ROLES.COORDINATOR]: "/coordinator/dashboard",
+    [ROLES.DEPARTMENT_HEAD]: "/department-head/dashboard",
+    [ROLES.SCIENTIFIC_DIRECTOR]: "/scientific-director/dashboard",
+    [ROLES.STUDENT]: "/student/dashboard",
   };
 
   const handleLogin = async (e) => {
