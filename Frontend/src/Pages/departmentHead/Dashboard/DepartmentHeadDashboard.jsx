@@ -13,7 +13,7 @@ import {
   Building2,
 } from "lucide-react";
 
-import styles from "./DepartmentHeadDashboard.module.css";
+import styles from "./departmentHeadDashboard.module.css";
 
 const statistics = [
   {
