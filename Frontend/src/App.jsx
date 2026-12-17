@@ -60,6 +60,11 @@ import RegionManagement from "./Pages/admin/region/RegionManagement.jsx";
 // School Management
 import SchoolManagement from "./Pages/admin/school/SchoolManagement.jsx";
 
+// Dean Management
+import SchoolDeanManagement from "./Pages/admin/school/deanManagement/SchoolDeanManagement.jsx";
+import SchoolDeanDetail from "./Pages/admin/components/schoolDean/deanDetail/SchoolDeanDetail.jsx";
+import AssignSchoolDean from "./Pages/admin/school/assignDean/AssignSchoolDean.jsx";
+
 // Academic Year Management
 import AcademicYear from "./Pages/admin/academicYear/AcademicYear.jsx";
 import CreateAcademicYear from "./Pages/admin/academicYear/createAcademicYear/CreateAcademicYear.jsx";
@@ -153,6 +158,14 @@ export function App() {
 
           {/* Schools */}
           <Route path="schools" element={<SchoolManagement />} />
+
+          {/* Dean Management */}
+          <Route path="school-deans" element={<SchoolDeanManagement />} />
+          <Route path="school-deans/:id" element={<SchoolDeanDetail />} />
+          <Route
+            path="school-deans/:id/assign"
+            element={<AssignSchoolDean />}
+          />
 
           {/* Academic Years */}
           <Route path="academic-years" element={<AcademicYear />} />

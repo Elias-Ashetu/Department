@@ -1,5 +1,6 @@
 
 import { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import {
   getSchools,
@@ -37,6 +38,7 @@ function SchoolManagement() {
 
   const [refreshKey, setRefreshKey] = useState(0);
 
+  const navigate = useNavigate();
   // Fetch schools
   const fetchSchools = useCallback(async () => {
     try {
@@ -236,19 +238,32 @@ function SchoolManagement() {
   };
 
   return (
+    
     <div className={styles.schoolManagement}>
-      <div className={styles.pageHeader}>
-        <div>
-          <h1>School Management</h1>
-          <p>Create and manage university schools.</p>
-        </div>
+     <div className={styles.pageHeader}>
+  <div>
+    <h1>School Management</h1>
+    <p>Create and Assign schools Deans.</p>
+  </div>
 
-        {!showForm && !formLoading && !showDetail && (
-          <button type="button" onClick={handleOpenCreateForm}>
-            Create School
-          </button>
-        )}
-      </div>
+  {!showForm && !formLoading && !showDetail && (
+    <div className={styles.headerActions}>
+      <button
+        type="button"
+        onClick={handleOpenCreateForm}
+      >
+        Create School
+      </button>
+      <button
+        type="button"
+        className={styles.assignDeanButton}
+        onClick={() => navigate("/admin/school-deans")}
+      >
+        Assign Dean
+      </button>
+    </div>
+  )}
+</div>
 
       {/* Messages */}
       {error && (

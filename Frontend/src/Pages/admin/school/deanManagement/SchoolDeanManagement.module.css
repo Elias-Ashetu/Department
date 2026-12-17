@@ -1,0 +1,57 @@
+
+.deanManagement {
+  width: 100%;
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.pageHeader h1 {
+  margin: 0 0 8px;
+  color: var(--primary-color);
+  font-size: 26px;
+}
+
+.pageHeader p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.pageHeader button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 5px;
+  background: var(--secondary-color);
+  color: white;
+  cursor: pointer;
+}
+
+.pageHeader button:hover {
+  background: var(--primary-color);
+}
+
+.errorMessage {
+  padding: 12px 15px;
+  margin-bottom: 18px;
+  border-radius: 5px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pageHeader button {
+    width: 100%;
+  }
+}

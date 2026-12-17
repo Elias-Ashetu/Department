@@ -3,7 +3,10 @@ const API_URL =
   import.meta.env.VITE_API_URL ||
   "https://department-selection-backend.onrender.com";
 
-// Reusable response handler
+// ============================================
+// REUSABLE RESPONSE HANDLER
+// ============================================
+
 const handleResponse = async (response, defaultMessage) => {
   let result;
 
@@ -15,7 +18,7 @@ const handleResponse = async (response, defaultMessage) => {
     );
   }
 
-  if (!response.ok) {
+  if (!response.ok || result.success === false) {
     console.error("School API error:", {
       status: response.status,
       response: result,
@@ -26,12 +29,12 @@ const handleResponse = async (response, defaultMessage) => {
     );
   }
 
-  if (result.success === false) {
-    throw new Error(result.message || defaultMessage);
-  }
-
   return result;
 };
+
+// ============================================
+// SCHOOL MANAGEMENT
+// ============================================
 
 // 1. Create school
 export const createSchool = async (schoolData) => {
@@ -59,7 +62,11 @@ export const getSchools = async (params = {}) => {
     queryParams.set("search", params.search.trim());
   }
 
-  if (params.isActive !== "" && params.isActive !== undefined && params.isActive !== null) {
+  if (
+    params.isActive !== "" &&
+    params.isActive !== undefined &&
+    params.isActive !== null
+  ) {
     queryParams.set("isActive", String(params.isActive));
   }
 
@@ -73,8 +80,8 @@ export const getSchools = async (params = {}) => {
       },
     }
   );
+
   return handleResponse(response, "Failed to fetch schools");
-  console
 };
 
 // 3. Get school by ID
@@ -131,4 +138,74 @@ export const updateSchoolStatus = async (id, isActive) => {
   });
 
   return handleResponse(response, "Failed to update school status");
+};
+
+// ============================================
+// DEAN MANAGEMENT
+// ============================================
+
+// 7. Get all school deans
+// GET /api/school-deans
+export const getSchoolDeans = async (params = {}) => {
+  const queryParams = new URLSearchParams();
+
+  queryParams.set("page", String(params.page ?? 1));
+  queryParams.set("limit", String(params.limit ?? 10));
+
+  if (
+    params.isActive !== "" &&
+    params.isActive !== undefined &&
+    params.isActive !== null
+  ) {
+    queryParams.set("isActive", String(params.isActive));
+  }
+
+  const response = await fetch(
+    `${API_URL}/api/school-deans?${queryParams.toString()}`,
+    {
+      method: "GET",
+      credentials: "include",
+      headers: {
+        Accept: "application/json",
+      },
+    }
+  );
+
+  return handleResponse(response, "Failed to fetch school deans");
+};
+
+// 8. Get school dean by ID
+// GET /api/school-deans/:id
+export const getSchoolDeanById = async (id) => {
+  const response = await fetch(
+    `${API_URL}/api/school-deans/${encodeURIComponent(id)}`,
+    {
+      method: "GET",
+      credentials: "include",
+      headers: {
+        Accept: "application/json",
+      },
+    }
+  );
+
+  return handleResponse(response, "Failed to fetch school dean details");
+};
+
+// 9. Assign school dean
+// POST /api/school-deans/assignments
+export const assignSchoolDean = async (assignmentData) => {
+  const response = await fetch(
+    `${API_URL}/api/school-deans/assignments`,
+    {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(assignmentData),
+    }
+  );
+
+  return handleResponse(response, "Failed to assign school dean");
 };

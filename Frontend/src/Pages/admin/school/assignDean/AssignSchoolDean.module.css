@@ -1,0 +1,407 @@
+
+.container {
+  width: 100%;
+  padding: 24px;
+  color: var(--text-primary, #1f2937);
+}
+
+/* Page Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.headerTitle {
+  min-width: 0;
+}
+
+.headerTitle h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 650;
+}
+
+.headerTitle p {
+  margin: 5px 0 0;
+  color: var(--text-secondary, #6b7280);
+  font-size: 14px;
+}
+
+/* Back Button */
+.backButton {
+  min-height: 42px;
+  padding: 9px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 7px;
+  background: var(--bg-primary, #fff);
+  color: var(--text-primary, #374151);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  visibility: visible;
+  opacity: 1;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.backButton svg {
+  flex-shrink: 0;
+}
+
+.backButton:hover {
+  background: var(--bg-secondary, #f3f4f6);
+  border-color: var(--primary-color, #2563eb);
+}
+
+.backButton:focus-visible {
+  outline: 2px solid var(--primary-color, #2563eb);
+  outline-offset: 3px;
+}
+
+/* Dean Summary */
+.deanSummary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 9px;
+  background: var(--bg-primary, #fff);
+}
+
+.deanAvatar {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--bg-secondary, #eff6ff);
+  color: var(--primary-color, #2563eb);
+}
+
+.deanInformation {
+  flex: 1;
+  min-width: 0;
+}
+
+.deanInformation span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-secondary, #6b7280);
+  font-size: 12px;
+}
+
+.deanInformation h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.deanInformation p {
+  margin: 0;
+  color: var(--text-secondary, #6b7280);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.activeBadge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Assignment Form */
+.form {
+  max-width: 760px;
+  padding: 24px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 9px;
+  background: var(--bg-primary, #fff);
+}
+
+.formHeader {
+  margin-bottom: 24px;
+}
+
+.formHeader h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.formHeader p {
+  margin: 6px 0 0;
+  color: var(--text-secondary, #6b7280);
+  font-size: 13px;
+}
+
+.formGroup {
+  margin-bottom: 22px;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.formGroup label span {
+  color: #dc2626;
+}
+
+.inputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 7px;
+  background: var(--bg-primary, #fff);
+  color: var(--text-secondary, #6b7280);
+  transition: border-color 0.2s ease;
+}
+
+.inputWrapper:focus-within {
+  border-color: var(--primary-color, #2563eb);
+}
+
+.inputWrapper select,
+.inputWrapper input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary, #1f2937);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.inputWrapper select {
+  cursor: pointer;
+}
+
+.inputWrapper input {
+  color-scheme: light;
+}
+
+.fieldHint {
+  display: block;
+  margin-top: 7px;
+  color: var(--text-secondary, #6b7280);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Messages */
+.errorMessage,
+.successMessage {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.errorMessage {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.successMessage {
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.errorMessage svg,
+.successMessage svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Form Actions */
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+  margin-top: 28px;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.cancelButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 7px;
+  background: var(--bg-primary, #fff);
+  color: var(--text-primary, #374151);
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.cancelButton:hover,
+.secondaryButton:hover {
+  background: var(--bg-secondary, #f3f4f6);
+}
+
+.submitButton,
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 17px;
+  border: none;
+  border-radius: 7px;
+  background: var(--primary-color, #2563eb);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.submitButton:hover,
+.primaryButton:hover {
+  opacity: 0.9;
+}
+
+.submitButton:disabled,
+.cancelButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Loading */
+.loading {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--text-secondary, #6b7280);
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error State */
+.errorState {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  text-align: center;
+  color: var(--text-secondary, #6b7280);
+}
+
+.errorState > svg {
+  color: #dc2626;
+}
+
+.errorState h3 {
+  margin: 0;
+  color: var(--text-primary, #1f2937);
+  font-size: 18px;
+}
+
+.errorState p {
+  max-width: 460px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.errorActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container {
+    padding: 16px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .headerTitle h1 {
+    font-size: 20px;
+  }
+
+  .backButton {
+    min-height: 40px;
+  }
+
+  .deanSummary {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+
+  .deanInformation {
+    width: calc(100% - 75px);
+  }
+
+  .activeBadge {
+    margin-left: 70px;
+  }
+
+  .form {
+    padding: 18px;
+  }
+
+  .formActions {
+    flex-direction: column-reverse;
+  }
+
+  .cancelButton,
+  .submitButton {
+    width: 100%;
+    min-height: 42px;
+  }
+}

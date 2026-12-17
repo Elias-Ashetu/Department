@@ -12,7 +12,7 @@ import {
 import SelectionPeriodStatusBadge from
   "../periodStatusBadge/PeriodStatusBadge";
 
-import styles from "./periodTable.module.css";
+import styles from "./PeriodTable.module.css";
 
 const formatDate = (date) => {
   if (!date) return "—";

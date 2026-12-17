@@ -54,6 +54,44 @@
   background: #dcfce7;
   color: #166534;
 }
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.headerActions button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 5px;
+  background: var(--secondary-color);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.headerActions button:hover {
+  background: var(--primary-color);
+}
+
+.headerActions .assignDeanButton {
+  background: var(--primary-color);
+}
+
+.headerActions .assignDeanButton:hover {
+  background: var(--secondary-color);
+}
+
+@media (max-width: 600px) {
+  .headerActions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .headerActions button {
+    width: 100%;
+  }
+}
 
 @media (max-width: 600px) {
   .pageHeader {
