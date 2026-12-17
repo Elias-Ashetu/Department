@@ -1,0 +1,48 @@
+
+/* ========================================
+   BASE STATUS BADGE
+======================================== */
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ========================================
+   STATUS COLORS
+======================================== */
+
+.draft {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.upcoming {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.open {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.closed {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.completed {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.cancelled {
+  background: #fef2f2;
+  color: #b91c1c;
+}

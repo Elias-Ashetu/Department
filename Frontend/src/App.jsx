@@ -1,3 +1,4 @@
+
 import { Routes, Route } from "react-router-dom";
 
 // ==========================================
@@ -31,6 +32,7 @@ import CoordinatorLayout from "./component/layout/coordinator/CoordinatorLayout.
 import DepartmentHeadLayout from "./component/layout/departmentHead/DepartmentHeads.jsx";
 import ScientificDirectorLayout from "./component/layout/scientificDirector/ScientificDirector.jsx";
 import StudentLayout from "./component/layout/student/StudentLayout.jsx";
+
 // ==========================================
 // ADMIN PAGES
 // ==========================================
@@ -72,36 +74,35 @@ import DeanDashboard from "./Pages/dean/Dashboard/DeanDashboard.jsx";
 // ==========================================
 // COORDINATOR PAGES
 // ==========================================
-
-// Coordinator Dashboard
 import CoordinatorDashboard from "./Pages/coordinator/dashboard/CoordinatorDashboard.jsx";
-
-// Student Management
 import StudentManagement from "./Pages/coordinator/students/studentManagement/StudentManagement.jsx";
-
-// Individual Registration
 import StudentRegistration from "./Pages/coordinator/students/studentRegistration/StudentRegistration.jsx";
-
-// Student Details
 import StudentDetails from "./Pages/coordinator/students/studentDetails/StudentDetails.jsx";
-
-// Student Edit
 import StudentEdit from "./Pages/coordinator/students/studentEdit/StudentEdit.jsx";
 
-//=========================================
+// ==========================================
 // DEPARTMENT HEAD PAGES
-//=========================================
-import DepartmentHeadDashboard from "./Pages/departmentHead/Dashboard/DepartmentHeadDashboard";
+// ==========================================
+import DepartmentHeadDashboard from "./Pages/departmentHead/Dashboard/DepartmentHeadDashboard.jsx";
+import MyConfigurations from "./Pages/departmentHead/departmentConfiguration/myConfigurations/MyConfigurations.jsx";
+import DepartmentConfiguration from "./Pages/departmentHead/departmentConfiguration/DepartmentConfiguration.jsx";
+
+// Configuration Details
+import ConfigurationDetailsPage from "./Pages/departmentHead/departmentConfiguration/configurationDetails/ConfigurationDetailsPage.jsx";
 
 // ==========================================
 // SCIENTIFIC DIRECTOR PAGES
 // ==========================================
 import ScientificDirectorDashboard from "./Pages/scientificDirector/Dashboard/ScientificDirectorDashboard.jsx";
+import SelectionPeriod from "./Pages/scientificDirector/selectionPeriod/SelectionPeriod.jsx";
+import CreateSelectionPeriod from "./Pages/scientificDirector/createSelectionPeriod/CreateSelectionPeriod.jsx";
+import SelectionPeriodDetails from "./Pages/scientificDirector/selectionPeriodDetails/SelectionPeriodDetails.jsx";
+import EditSelectionPeriod from "./Pages/scientificDirector/editSelectionPeriod/EditSelectionPeriod.jsx";
 
-//===============================
+// ==========================================
 // STUDENT PAGES
-// ==============================
-import StudentDashboard from "./Pages/student/Dashboard/StudentDashboard";
+// ==========================================
+import StudentDashboard from "./Pages/student/Dashboard/StudentDashboard.jsx";
 
 // ==========================================
 // APP ROUTES
@@ -110,14 +111,10 @@ import StudentDashboard from "./Pages/student/Dashboard/StudentDashboard";
 export function App() {
   return (
     <Routes>
-      {/* ======================================
-          AUTHENTICATION
-      ====================================== */}
+      {/* AUTHENTICATION */}
       <Route path="/login" element={<Login />} />
 
-      {/* ======================================
-          PUBLIC ROUTES
-      ====================================== */}
+      {/* PUBLIC ROUTES */}
       <Route element={<PublicLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/departments" element={<Departments />} />
@@ -127,9 +124,7 @@ export function App() {
         <Route path="/unauthorized" element={<Unauthorized />} />
       </Route>
 
-      {/* ======================================
-          ADMIN ROUTES
-      ====================================== */}
+      {/* ADMIN ROUTES */}
       <Route element={<ProtectedRoute allowedRoles={[ROLES.ADMIN]} />}>
         <Route path="/admin" element={<AdminLayout />}>
           <Route path="dashboard" element={<AdminDashboard />} />
@@ -173,39 +168,22 @@ export function App() {
         </Route>
       </Route>
 
-      {/* ======================================
-          DEAN ROUTES
-      ====================================== */}
+      {/* DEAN ROUTES */}
       <Route element={<ProtectedRoute allowedRoles={[ROLES.DEAN]} />}>
         <Route path="/dean" element={<DeanLayout />}>
           <Route path="dashboard" element={<DeanDashboard />} />
         </Route>
       </Route>
 
-      {/* ======================================
-    COORDINATOR ROUTES
-         ===================================== */}
-
+      {/* COORDINATOR ROUTES */}
       <Route element={<ProtectedRoute allowedRoles={[ROLES.COORDINATOR]} />}>
         <Route path="/coordinator" element={<CoordinatorLayout />}>
-          {/* Dashboard */}
           <Route path="dashboard" element={<CoordinatorDashboard />} />
 
-          {/* ========================
-        STUDENT MANAGEMENT
-    ================================ */}
-
-          {/* Student Records */}
+          {/* Student Management */}
           <Route path="students" element={<StudentManagement />} />
-
-          {/* Individual Registration */}
           <Route path="students/new" element={<StudentRegistration />} />
-
-          {/* Sidebar Registration Route */}
           <Route path="students/register" element={<StudentRegistration />} />
-
-          {/* Bulk Student Registration 
-          <Route path="students/bulk-register" element={<BulkRegistration />} />
 
           {/* Student Editing */}
           <Route
@@ -218,33 +196,37 @@ export function App() {
             path="students/:universityStudentId"
             element={<StudentDetails />}
           />
-
-          {/* ==================================
-        ACADEMIC RECORDS
-    ================================== 
-
-          <Route path="academic-records" element={<AcademicRecords />} />
-*/}
-          {/* Semester GPA Import 
-          <Route path="academic-records/import-gpa" element={<GpaImport />} />
-          */}
         </Route>
       </Route>
 
-      {/* ======================================
-    DEPARTMENT HEAD ROUTES
-         ===================================== */}
+      {/* DEPARTMENT HEAD ROUTES */}
       <Route
         element={<ProtectedRoute allowedRoles={[ROLES.DEPARTMENT_HEAD]} />}
       >
         <Route path="/department-head" element={<DepartmentHeadLayout />}>
           <Route path="dashboard" element={<DepartmentHeadDashboard />} />
+
+          {/* All Configurations */}
+          <Route
+            path="department-configurations"
+            element={<MyConfigurations />}
+          />
+
+          {/* Create Configuration */}
+          <Route
+            path="department-configurations/create"
+            element={<DepartmentConfiguration initialView="create" />}
+          />
+
+          {/* Configuration Details */}
+          <Route
+            path="department-configurations/:id"
+            element={<ConfigurationDetailsPage />}
+          />
         </Route>
       </Route>
 
-      {/* ======================================
-    SCIENTIFIC DIRECTOR ROUTES
-         ===================================== */}
+      {/* SCIENTIFIC DIRECTOR ROUTES */}
       <Route
         element={<ProtectedRoute allowedRoles={[ROLES.SCIENTIFIC_DIRECTOR]} />}
       >
@@ -253,18 +235,31 @@ export function App() {
           element={<ScientificDirectorLayout />}
         >
           <Route path="dashboard" element={<ScientificDirectorDashboard />} />
+          <Route path="selection-periods" element={<SelectionPeriod />} />
+
+          <Route
+            path="selection-periods/create"
+            element={<CreateSelectionPeriod />}
+          />
+
+          <Route
+            path="selection-periods/:id"
+            element={<SelectionPeriodDetails />}
+          />
+
+          <Route
+            path="selection-periods/:id/edit"
+            element={<EditSelectionPeriod />}
+          />
         </Route>
       </Route>
 
-     {/* ======================================
-    STUDENT ROUTES
-====================================== */}
-
-<Route element={<ProtectedRoute allowedRoles={[ROLES.STUDENT]} />}>
-  <Route path="/student" element={<StudentLayout />}>
-    <Route path="dashboard" element={<StudentDashboard />} />
-  </Route>
-</Route>
+      {/* STUDENT ROUTES */}
+      <Route element={<ProtectedRoute allowedRoles={[ROLES.STUDENT]} />}>
+        <Route path="/student" element={<StudentLayout />}>
+          <Route path="dashboard" element={<StudentDashboard />} />
+        </Route>
+      </Route>
     </Routes>
   );
 }

@@ -1,0 +1,52 @@
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.enabled {
+  background: #dcfce7;
+  color: var(--success-color);
+}
+
+.disabled {
+  background: #fee2e2;
+  color: var(--danger-color);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.draft {
+  background: #f1f5f9;
+  color: var(--text-secondary);
+}
+
+.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.approved {
+  background: #dcfce7;
+  color: var(--success-color);
+}
+
+.rejected {
+  background: #fee2e2;
+  color: var(--danger-color);
+}

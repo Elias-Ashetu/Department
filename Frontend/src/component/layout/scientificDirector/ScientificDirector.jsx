@@ -37,6 +37,11 @@ function ScientificDirectorLayout() {
       label: "Dashboard",
     },
     {
+      path: "/scientific-director/selection-periods",
+      icon: "◷",
+      label: "Selection Periods",
+    },
+    {
       path: "/scientific-director/departments",
       icon: "♙",
       label: "Departments",
@@ -65,7 +70,6 @@ function ScientificDirectorLayout() {
 
   return (
     <div className={styles.scientificDirectorLayout}>
-
       {/* Mobile Overlay */}
       {sidebarOpen && (
         <div
@@ -138,10 +142,8 @@ function ScientificDirectorLayout() {
 
       {/* Main Content */}
       <main className={styles.scientificDirectorMain}>
-
         {/* Header */}
         <header className={styles.scientificDirectorHeader}>
-
           <button
             type="button"
             className={styles.sidebarToggle}
@@ -167,14 +169,12 @@ function ScientificDirectorLayout() {
               <span>SCIENTIFIC DIRECTOR</span>
             </div>
           </div>
-
         </header>
 
         {/* Page Content */}
         <section className={styles.scientificDirectorContent}>
           <Outlet />
         </section>
-
       </main>
     </div>
   );

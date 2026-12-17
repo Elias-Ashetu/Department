@@ -1,6 +1,6 @@
 
 /* =========================
-   Main Layout
+   MAIN LAYOUT
 ========================= */
 
 .departmentHeadLayout {
@@ -18,7 +18,7 @@
 }
 
 /* =========================
-   Sidebar
+   SIDEBAR
 ========================= */
 
 .departmentHeadSidebar {
@@ -41,7 +41,7 @@
 }
 
 /* =========================
-   University Branding
+   UNIVERSITY BRANDING
 ========================= */
 
 .departmentHeadBrand {
@@ -79,7 +79,7 @@
 }
 
 /* =========================
-   Navigation
+   NAVIGATION
 ========================= */
 
 .departmentHeadNavigation {
@@ -101,12 +101,6 @@
   transition: background 0.2s ease, color 0.2s ease;
 }
 
-.navLink span {
-  font-size: 19px;
-  min-width: 20px;
-  text-align: center;
-}
-
 .navLink:hover {
   background: rgba(255, 255, 255, 0.12);
   color: var(--text-white);
@@ -123,7 +117,125 @@
 }
 
 /* =========================
-   Logout
+   NESTED NAVIGATION GROUP
+========================= */
+
+.navGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Parent Menu Button */
+
+.navParent {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px;
+
+  border: none;
+  border-radius: var(--radius-sm);
+
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.navParent:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-white);
+}
+
+.navParentActive {
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+.navParentLabel {
+  flex: 1;
+}
+
+/* Chevron */
+
+.navChevron {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.navChevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Nested Links Container */
+
+.nestedNavigation {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+
+  padding-left: 16px;
+
+  transition:
+    max-height 0.3s ease,
+    opacity 0.25s ease;
+}
+
+.nestedNavigationOpen {
+  max-height: 250px;
+  opacity: 1;
+}
+
+/* Nested Link */
+
+.nestedNavLink {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-height: 40px;
+  padding: 10px 12px;
+
+  border-left: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+
+  font-size: 13px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.nestedNavLink:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-white);
+}
+
+.nestedActive {
+  background: rgba(255, 255, 255, 0.14);
+  border-left-color: var(--text-white);
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+/* =========================
+   LOGOUT
 ========================= */
 
 .departmentHeadLogout {
@@ -148,7 +260,7 @@
 }
 
 /* =========================
-   Main Area
+   MAIN AREA
 ========================= */
 
 .departmentHeadMain {
@@ -157,17 +269,19 @@
 }
 
 /* =========================
-   Header
+   HEADER
 ========================= */
 
 .departmentHeadHeader {
   min-height: var(--navbar-height);
   background: var(--bg-primary);
   padding: 0 30px;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 15px;
+
   border-bottom: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
 }
@@ -189,7 +303,7 @@
 }
 
 /* =========================
-   Department Head Profile
+   DEPARTMENT HEAD PROFILE
 ========================= */
 
 .departmentHeadProfile {
@@ -227,7 +341,7 @@
 }
 
 /* =========================
-   Page Content
+   PAGE CONTENT
 ========================= */
 
 .departmentHeadContent {
@@ -238,7 +352,7 @@
 }
 
 /* =========================
-   Mobile Controls
+   MOBILE CONTROLS
 ========================= */
 
 .sidebarToggle,
@@ -255,7 +369,7 @@
 }
 
 /* =========================
-   Tablet
+   TABLET
 ========================= */
 
 @media (max-width: 1024px) {
@@ -275,7 +389,7 @@
 }
 
 /* =========================
-   Mobile Sidebar
+   MOBILE SIDEBAR
 ========================= */
 
 @media (max-width: 768px) {
@@ -288,10 +402,12 @@
     top: 0;
     left: 0;
     bottom: 0;
+
     width: 270px;
     min-width: 270px;
     height: 100dvh;
     min-height: 0;
+
     z-index: 1001;
 
     transform: translateX(-100%);
@@ -352,7 +468,7 @@
 }
 
 /* =========================
-   Small Mobile
+   SMALL MOBILE
 ========================= */
 
 @media (max-width: 480px) {
@@ -404,7 +520,7 @@
 }
 
 /* =========================
-   Very Small Mobile
+   VERY SMALL MOBILE
 ========================= */
 
 @media (max-width: 350px) {

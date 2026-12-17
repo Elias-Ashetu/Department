@@ -1,0 +1,48 @@
+
+/* ========================================
+   MAIN PAGE
+======================================== */
+
+.page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+/* ========================================
+   SUCCESS NOTIFICATION
+======================================== */
+
+.successMessage {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  background: #ecfdf5;
+  color: #047857;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.successMessage span {
+  flex: 1;
+}
+
+.successMessage button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .successMessage {
+    align-items: flex-start;
+  }
+}

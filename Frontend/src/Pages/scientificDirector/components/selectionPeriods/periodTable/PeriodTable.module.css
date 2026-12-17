@@ -1,0 +1,348 @@
+
+/* ========================================
+   TABLE CONTAINER
+======================================== */
+
+.tableContainer {
+  width: 100%;
+  background: var(--bg-primary, #fff);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* ========================================
+   TABLE HEADER
+======================================== */
+
+.tableHeader {
+  padding: 1.2rem 1.25rem;
+  border-bottom: 1px solid var(--border-color, #eee);
+}
+
+.tableHeader h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-primary, #222);
+}
+
+.tableHeader p {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary, #777);
+}
+
+/* ========================================
+   TABLE
+======================================== */
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tableWrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tableWrapper th {
+  padding: 0.9rem 1.1rem;
+  background: var(--bg-secondary, #f8fafc);
+  color: var(--text-secondary, #666);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.tableWrapper td {
+  padding: 1rem 1.1rem;
+  border-top: 1px solid var(--border-color, #eee);
+  color: var(--text-primary, #333);
+  font-size: 0.87rem;
+}
+
+.tableWrapper tbody tr:hover {
+  background: var(--bg-secondary, #fafafa);
+}
+
+/* ========================================
+   PERIOD INFORMATION
+======================================== */
+
+.periodName {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-width: 240px;
+}
+
+.periodName strong {
+  color: var(--text-primary, #222);
+  font-weight: 600;
+}
+
+.periodName span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-secondary, #888);
+  font-size: 0.78rem;
+}
+
+/* ========================================
+   TYPE BADGE
+======================================== */
+
+.typeBadge {
+  display: inline-flex;
+  padding: 0.35rem 0.6rem;
+  border-radius: 5px;
+  background: var(--bg-secondary, #f1f5f9);
+  color: var(--text-primary, #555);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ========================================
+   PREFERENCE DATE RANGE
+======================================== */
+
+.dateRange {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.82rem;
+}
+
+.dateRange span:nth-child(2) {
+  color: var(--text-secondary, #999);
+  font-size: 0.72rem;
+}
+
+/* ========================================
+   VIEW ACTION
+======================================== */
+
+.viewButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--primary-color, #2563eb);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.viewButton:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   LOADING STATE
+======================================== */
+
+.loadingState {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-secondary, #777);
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.emptyState {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-secondary, #777);
+}
+
+.emptyIcon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--bg-secondary, #f1f5f9);
+  color: var(--text-secondary, #64748b);
+}
+
+.emptyState h3 {
+  margin: 0;
+  color: var(--text-primary, #222);
+  font-size: 1rem;
+}
+
+.emptyState p {
+  max-width: 390px;
+  margin: 0;
+  line-height: 1.5;
+  font-size: 0.87rem;
+}
+
+/* ========================================
+   EMPTY STATE CREATE BUTTON
+======================================== */
+
+.emptyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-top: 0.5rem;
+  border-radius: 8px;
+  background: var(--primary-color, #2563eb);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.emptyButton:hover {
+  background: var(--primary-hover, #1d4ed8);
+}
+
+/* ========================================
+   ERROR STATE
+======================================== */
+
+.errorMessage {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.88rem;
+}
+
+.errorMessage button {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #b91c1c;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ========================================
+   PAGINATION STYLES
+   Reserved for server-side pagination
+======================================== */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.paginationInfo {
+  color: var(--text-secondary, #64748b);
+  font-size: 0.825rem;
+}
+
+.paginationControls {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.paginationControls span {
+  color: var(--text-primary, #334155);
+  font-size: 0.825rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.paginationControls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 7px;
+  background: var(--bg-primary, #fff);
+  color: var(--text-secondary, #475569);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.paginationControls button:hover:not(:disabled) {
+  border-color: var(--primary-color, #2563eb);
+  color: var(--primary-color, #2563eb);
+}
+
+.paginationControls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+  .pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .paginationControls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 480px) {
+  .paginationControls button {
+    padding: 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .paginationControls {
+    gap: 0.4rem;
+  }
+
+  .paginationControls span {
+    font-size: 0.75rem;
+  }
+
+  .errorMessage {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}

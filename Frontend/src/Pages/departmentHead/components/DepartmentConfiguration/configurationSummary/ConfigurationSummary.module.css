@@ -1,0 +1,205 @@
+
+.section {
+  padding: 22px;
+  margin-top: 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.sectionHeader h2 {
+  color: var(--text-primary);
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.sectionHeader p {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.refreshButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.refreshButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.statusSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+}
+
+.statusContent > span {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.statusValue {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 8px 0;
+  color: var(--primary-color);
+}
+
+.statusValue h2 {
+  font-size: 19px;
+}
+
+.statusContent > p {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.settingsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.settingCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 17px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.settingIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--primary-color);
+}
+
+.settingInfo span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.settingInfo h2 {
+  margin: 5px 0;
+  color: var(--text-primary);
+  font-size: 21px;
+}
+
+.settingInfo p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.informationGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.informationItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  color: var(--secondary-color);
+}
+
+.informationItem div {
+  min-width: 0;
+}
+
+.informationItem span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.informationItem strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.inlineState {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 0;
+  color: var(--text-secondary);
+}
+
+.inlineState strong {
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.inlineState p {
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 650px) {
+  .section {
+    padding: 16px;
+  }
+
+  .sectionHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .statusSection {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .settingsGrid,
+  .informationGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,6 +1,22 @@
 
 import { useState } from "react";
-import { Outlet, NavLink, useNavigate } from "react-router-dom";
+import {
+  Outlet,
+  NavLink,
+  useNavigate,
+  useLocation,
+} from "react-router-dom";
+
+import {
+  LayoutDashboard,
+  Settings,
+  Users,
+  Megaphone,
+  SlidersHorizontal,
+  ChevronDown,
+  List,
+  PlusCircle,
+} from "lucide-react";
 
 import { authClient } from "../../../lib/auth-client";
 import Logo from "../../../assets/images/Logo.jpeg";
@@ -9,7 +25,21 @@ import styles from "./DepartmentHeads.module.css";
 
 function DepartmentHeadLayout() {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const isConfigurationRoute = location.pathname.startsWith(
+    "/department-head/department-configurations"
+  );
+
+  const isCreateRoute =
+    location.pathname ===
+    "/department-head/department-configurations/create";
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  // Configuration submenu stays closed initially.
+  // The user opens or closes it by clicking Configuration.
+  const [configurationOpen, setConfigurationOpen] = useState(false);
 
   const handleLogout = async () => {
     try {
@@ -30,33 +60,37 @@ function DepartmentHeadLayout() {
     setSidebarOpen(false);
   };
 
+  const toggleConfiguration = () => {
+    setConfigurationOpen((previous) => !previous);
+  };
+
   const navigationItems = [
     {
       path: "/department-head/dashboard",
-      icon: "▦",
+      icon: LayoutDashboard,
       label: "Dashboard",
+      end: true,
     },
     {
       path: "/department-head/students",
-      icon: "♟",
+      icon: Users,
       label: "Students",
     },
     {
       path: "/department-head/announcements",
-      icon: "▣",
+      icon: Megaphone,
       label: "Announcements",
     },
     {
       path: "/department-head/settings",
-      icon: "⚙",
+      icon: SlidersHorizontal,
       label: "Settings",
     },
   ];
 
   return (
     <div className={styles.departmentHeadLayout}>
-
-      {/* Mobile Overlay */}
+      {/* MOBILE OVERLAY */}
       {sidebarOpen && (
         <div
           className={styles.sidebarOverlay}
@@ -65,14 +99,14 @@ function DepartmentHeadLayout() {
         />
       )}
 
-      {/* Department Head Sidebar */}
+      {/* SIDEBAR */}
       <aside
         id="department-head-sidebar"
         className={`${styles.departmentHeadSidebar} ${
           sidebarOpen ? styles.sidebarOpen : ""
         }`}
       >
-        {/* Branding */}
+        {/* BRANDING */}
         <div className={styles.departmentHeadBrand}>
           <img
             src={Logo}
@@ -95,27 +129,125 @@ function DepartmentHeadLayout() {
           </button>
         </div>
 
-        {/* Navigation */}
+        {/* NAVIGATION */}
         <nav className={styles.departmentHeadNavigation}>
-          {navigationItems.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              end={item.path === "/department-head/dashboard"}
-              onClick={closeSidebar}
-              className={({ isActive }) =>
-                `${styles.navLink} ${
-                  isActive ? styles.active : ""
-                }`
-              }
+          {/* DASHBOARD */}
+          {navigationItems.slice(0, 1).map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.end}
+                onClick={closeSidebar}
+                className={({ isActive }) =>
+                  `${styles.navLink} ${
+                    isActive ? styles.active : ""
+                  }`
+                }
+              >
+                <Icon size={19} />
+                <span>{item.label}</span>
+              </NavLink>
+            );
+          })}
+
+          {/* DEPARTMENT CONFIGURATION */}
+          <div className={styles.navGroup}>
+            <button
+              type="button"
+              className={`${styles.navParent} ${
+                isConfigurationRoute
+                  ? styles.navParentActive
+                  : ""
+              }`}
+              onClick={toggleConfiguration}
+              aria-expanded={configurationOpen}
+              aria-controls="department-configuration-submenu"
             >
-              <span>{item.icon}</span>
-              {item.label}
-            </NavLink>
-          ))}
+              <Settings size={19} />
+
+              <span className={styles.navParentLabel}>
+                Configuration
+              </span>
+
+              <ChevronDown
+                size={17}
+                className={`${styles.navChevron} ${
+                  configurationOpen
+                    ? styles.navChevronOpen
+                    : ""
+                }`}
+              />
+            </button>
+
+            {/* NESTED NAVIGATION */}
+            <div
+              id="department-configuration-submenu"
+              className={`${styles.nestedNavigation} ${
+                configurationOpen
+                  ? styles.nestedNavigationOpen
+                  : ""
+              }`}
+            >
+              {/* ALL CONFIGURATIONS */}
+              <NavLink
+                to="/department-head/department-configurations"
+                end
+                onClick={closeSidebar}
+                className={({ isActive }) =>
+                  `${styles.nestedNavLink} ${
+                    isActive && !isCreateRoute
+                      ? styles.nestedActive
+                      : ""
+                  }`
+                }
+              >
+                <List size={16} />
+                <span>All Configurations</span>
+              </NavLink>
+
+              {/* CREATE CONFIGURATION */}
+              <NavLink
+                to="/department-head/department-configurations/create"
+                end
+                onClick={closeSidebar}
+                className={({ isActive }) =>
+                  `${styles.nestedNavLink} ${
+                    isActive ? styles.nestedActive : ""
+                  }`
+                }
+              >
+                <PlusCircle size={16} />
+                <span>Create Configuration</span>
+              </NavLink>
+            </div>
+          </div>
+
+          {/* REMAINING NAVIGATION */}
+          {navigationItems.slice(1).map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                onClick={closeSidebar}
+                className={({ isActive }) =>
+                  `${styles.navLink} ${
+                    isActive ? styles.active : ""
+                  }`
+                }
+              >
+                <Icon size={19} />
+                <span>{item.label}</span>
+              </NavLink>
+            );
+          })}
         </nav>
 
-        {/* Logout */}
+        {/* LOGOUT */}
         <button
           type="button"
           className={styles.departmentHeadLogout}
@@ -126,16 +258,16 @@ function DepartmentHeadLayout() {
         </button>
       </aside>
 
-      {/* Main Content */}
+      {/* MAIN CONTENT */}
       <main className={styles.departmentHeadMain}>
-
-        {/* Header */}
+        {/* HEADER */}
         <header className={styles.departmentHeadHeader}>
-
           <button
             type="button"
             className={styles.sidebarToggle}
-            onClick={() => setSidebarOpen((prev) => !prev)}
+            onClick={() =>
+              setSidebarOpen((previous) => !previous)
+            }
             aria-label="Toggle sidebar"
             aria-expanded={sidebarOpen}
             aria-controls="department-head-sidebar"
@@ -148,7 +280,7 @@ function DepartmentHeadLayout() {
             <p>Wollega University</p>
           </div>
 
-          {/* Profile */}
+          {/* PROFILE */}
           <div className={styles.departmentHeadProfile}>
             <div className={styles.departmentHeadAvatar}>H</div>
 
@@ -157,14 +289,12 @@ function DepartmentHeadLayout() {
               <span>DEPARTMENT HEAD</span>
             </div>
           </div>
-
         </header>
 
-        {/* Page Content */}
+        {/* CHILD PAGE */}
         <section className={styles.departmentHeadContent}>
           <Outlet />
         </section>
-
       </main>
     </div>
   );
