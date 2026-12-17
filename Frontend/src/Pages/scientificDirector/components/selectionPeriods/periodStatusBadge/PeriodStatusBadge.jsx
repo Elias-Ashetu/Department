@@ -1,5 +1,5 @@
 
-import styles from "./periodStatusBadge.module.css";
+import styles from "./PeriodStatusBadge.module.css";
 
 const STATUS_CONFIG = {
   DRAFT: {
