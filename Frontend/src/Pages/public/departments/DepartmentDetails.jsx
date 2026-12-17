@@ -45,7 +45,7 @@ function DepartmentDetails() {
       <Link to="/departments" className="back-link">
         ← Back to Departments
       </Link>
-
+      
       <div className="details-hero">
         <div>
           <span>{department.code}</span>
@@ -55,8 +55,12 @@ function DepartmentDetails() {
           </p>
         </div>
       </div>
-
+  
       <section className="details-section">
+         <h2>School Information</h2>
+      <p>
+        {department.school?.name || "School information is not available yet."}
+      </p>
         <h2>About the Department</h2>
         <p>
           {department.description ||

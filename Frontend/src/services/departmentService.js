@@ -11,6 +11,7 @@ export const getDepartments = async () => {
   const result = await response.json();
 
   console.log("API Response:", result);
+  console.log("Departments:", result.data);
 
   return result.data;
 };
