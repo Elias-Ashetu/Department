@@ -50,9 +50,9 @@ const ConfigurationDetailsPage = () => {
       setError("");
 
       const response = await getMyDepartmentConfigurations();
+        console.log("res: ", response)
 
       const configurations = extractConfigurations(response);
-
       const selectedConfiguration = configurations.find(
         (item) => String(item.id) === String(id)
       );

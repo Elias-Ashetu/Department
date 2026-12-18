@@ -1,4 +1,3 @@
-
 import { Routes, Route } from "react-router-dom";
 
 // ==========================================
@@ -75,7 +74,8 @@ import EditAcademicYear from "./Pages/admin/academicYear/editAcademicYear/EditAc
 // DEAN PAGES
 // ==========================================
 import DeanDashboard from "./Pages/dean/Dashboard/DeanDashboard.jsx";
-
+import DepartmentConfigurations from "./Pages/dean/departmentConfigurations/DepartmentConfigurations.jsx";
+import ConfigurationDetails from "./Pages/dean/departmentConfigurations/configurationDetails/ConfigurationDetails.jsx";
 // ==========================================
 // COORDINATOR PAGES
 // ==========================================
@@ -185,6 +185,14 @@ export function App() {
       <Route element={<ProtectedRoute allowedRoles={[ROLES.DEAN]} />}>
         <Route path="/dean" element={<DeanLayout />}>
           <Route path="dashboard" element={<DeanDashboard />} />
+          <Route
+            path="department-configurations"
+            element={<DepartmentConfigurations />}
+          />
+          <Route
+            path="department-configurations/:id"
+            element={<ConfigurationDetails />}
+          />
         </Route>
       </Route>
 

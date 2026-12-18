@@ -11,7 +11,7 @@ import Logo from "../../../assets/images/Logo.jpeg";
 function Login() {
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
@@ -34,18 +34,34 @@ function Login() {
     setLoading(true);
 
     try {
-      const result = await authClient.signIn.email({
-        email: email.trim(),
-        password: password.trim(),
-        rememberMe,
-      });
+      const loginIdentifier = identifier.trim();
+
+      // Detect whether the user entered an email or username.
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
+        loginIdentifier
+      );
+
+      // Use the appropriate Better Auth login method.
+      const result = isEmail
+        ? await authClient.signIn.email({
+            email: loginIdentifier,
+            password,
+            rememberMe,
+          })
+        : await authClient.signIn.username({
+            username: loginIdentifier,
+            password,
+            rememberMe,
+          });
 
       if (result.error) {
         throw new Error(
-          result.error.message || "Invalid email or password."
+          result.error.message ||
+            "Invalid email/username or password."
         );
       }
 
+      // Retrieve authenticated user session.
       const sessionResult = await authClient.getSession();
 
       if (sessionResult.error || !sessionResult.data?.user) {
@@ -56,6 +72,7 @@ function Login() {
       const role = user.role;
       const dashboardPath = DASHBOARD_ROUTES[role];
 
+      // Check whether the user has an available dashboard.
       if (!dashboardPath) {
         await authClient.signOut();
 
@@ -64,6 +81,7 @@ function Login() {
         );
       }
 
+      // Navigate to the appropriate dashboard.
       navigate(dashboardPath, { replace: true });
     } catch (err) {
       setError(
@@ -156,23 +174,35 @@ function Login() {
             </p>
 
             <form onSubmit={handleLogin}>
-              {/* EMAIL FIELD */}
+              {/* EMAIL OR USERNAME FIELD */}
               <div className={styles.formGroup}>
-                <label htmlFor="email">University email</label>
+                <label htmlFor="identifier">
+                  University email or username
+                </label>
 
                 <div className={styles.inputWrapper}>
                   <svg viewBox="0 0 24 24">
-                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <rect
+                      x="3"
+                      y="5"
+                      width="18"
+                      height="14"
+                      rx="2"
+                    />
                     <path d="m3 7 9 6 9-6" />
                   </svg>
 
                   <input
-                    id="email"
-                    type="email"
-                    placeholder="Enter your university email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    id="identifier"
+                    name="identifier"
+                    type="text"
+                    placeholder="Enter your university email or username"
+                    value={identifier}
+                    onChange={(e) =>
+                      setIdentifier(e.target.value)
+                    }
                     autoComplete="username"
+                    autoCapitalize="none"
                     required
                   />
                 </div>
@@ -184,16 +214,25 @@ function Login() {
 
                 <div className={styles.inputWrapper}>
                   <svg viewBox="0 0 24 24">
-                    <rect x="4" y="10" width="16" height="11" rx="2" />
+                    <rect
+                      x="4"
+                      y="10"
+                      width="16"
+                      height="11"
+                      rx="2"
+                    />
                     <path d="M8 10V7a4 4 0 0 1 8 0v3" />
                   </svg>
 
                   <input
                     id="password"
+                    name="password"
                     type={showPassword ? "text" : "password"}
                     placeholder="Enter your password"
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(e) =>
+                      setPassword(e.target.value)
+                    }
                     autoComplete="current-password"
                     required
                   />
@@ -201,7 +240,12 @@ function Login() {
                   <button
                     type="button"
                     className={styles.showPassword}
-                    onClick={() => setShowPassword(!showPassword)}
+                    onClick={() =>
+                      setShowPassword((prev) => !prev)
+                    }
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                   >
                     {showPassword ? "Hide" : "Show"}
                   </button>

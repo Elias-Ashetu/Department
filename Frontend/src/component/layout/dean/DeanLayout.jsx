@@ -29,17 +29,45 @@ function DeanLayout() {
   };
 
   const navigationItems = [
-    { path: "/dean/dashboard", icon: "▦", label: "Dashboard" },
-    { path: "/dean/department", icon: "♙", label: "Departments" },
-    { path: "/dean/department-heads", icon: "▤", label: "Departments-head" },
-    { path: "/dean/students", icon: "♟", label: "Students" },
-    { path: "/dean/announcements", icon: "▣", label: "Announcements" },
-    { path: "/dean/settings", icon: "⚙", label: "Settings" },
+    {
+      path: "/dean/dashboard",
+      icon: "▦",
+      label: "Dashboard",
+    },
+    {
+      path: "/dean/department",
+      icon: "♙",
+      label: "Departments",
+    },
+    {
+      path: "/dean/department-configurations",
+      icon: "▤",
+      label: "Configuration Review",
+    },
+    {
+      path: "/dean/department-heads",
+      icon: "♙",
+      label: "Department Heads",
+    },
+    {
+      path: "/dean/students",
+      icon: "♟",
+      label: "Students",
+    },
+    {
+      path: "/dean/announcements",
+      icon: "▣",
+      label: "Announcements",
+    },
+    {
+      path: "/dean/settings",
+      icon: "⚙",
+      label: "Settings",
+    },
   ];
 
   return (
     <div className={styles.deanLayout}>
-
       {/* Mobile Overlay */}
       {sidebarOpen && (
         <div
@@ -57,10 +85,15 @@ function DeanLayout() {
         }`}
       >
         <div className={styles.deanBrand}>
-            <img src={Logo} alt="Logo" className={styles.deanLogo} />
+          <img
+            src={Logo}
+            alt="Wollega University Logo"
+            className={styles.deanLogo}
+          />
+
           <h2>WIT</h2>
-          <span> Dean's Office</span>
-          
+          <span>Dean's Office</span>
+
           <button
             type="button"
             className={styles.sidebarClose}
@@ -72,7 +105,6 @@ function DeanLayout() {
         </div>
 
         <nav className={styles.deanNavigation}>
-        
           {navigationItems.map((item) => (
             <NavLink
               key={item.path}
@@ -102,14 +134,14 @@ function DeanLayout() {
 
       {/* Main Content */}
       <main className={styles.deanMain}>
-
         {/* Header */}
         <header className={styles.deanHeader}>
-
           <button
             type="button"
             className={styles.sidebarToggle}
-            onClick={() => setSidebarOpen((prev) => !prev)}
+            onClick={() =>
+              setSidebarOpen((prev) => !prev)
+            }
             aria-label="Toggle sidebar"
             aria-expanded={sidebarOpen}
             aria-controls="dean-sidebar"
@@ -118,7 +150,7 @@ function DeanLayout() {
           </button>
 
           <div className={styles.headerTitle}>
-            <h3>Dean's Office</h3>  
+            <h3>Dean's Office</h3>
             <p>Wollega University</p>
           </div>
 
@@ -130,14 +162,12 @@ function DeanLayout() {
               <span>DEAN</span>
             </div>
           </div>
-
         </header>
 
         {/* Page Content */}
         <section className={styles.deanContent}>
           <Outlet />
         </section>
-
       </main>
     </div>
   );
