@@ -1,229 +1,397 @@
 
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-
 import {
-  UserRound,
-  GraduationCap,
+  CalendarDays,
   ClipboardList,
-  Award,
+  Clock,
+  GraduationCap,
+  RefreshCw,
   ArrowRight,
   BookOpen,
-  Bell,
-  CircleCheck,
-  Clock3,
+  Award,
 } from "lucide-react";
+
+import { getSelectionPeriods } from "../../../services/scientificDirector/selectionPeriodService.js";
+import { getMyPreferences } from "../../../services/student/studentPreferenceService.js";
 
 import styles from "./StudentDashboard.module.css";
 
-const statistics = [
-  {
-    title: "Academic Status",
-    value: "Pending",
-    description: "Your academic record status",
-    icon: GraduationCap,
-    color: "blue",
-  },
-  {
-    title: "Department Selection",
-    value: "Not Started",
-    description: "Your selection progress",
-    icon: ClipboardList,
-    color: "purple",
-  },
-  {
-    title: "Placement Status",
-    value: "Pending",
-    description: "Your department placement",
-    icon: Award,
-    color: "green",
-  },
-];
+const getResponseList = (response) => {
+  const data = response?.data?.data ?? response?.data ?? response;
 
-const quickActions = [
-  {
-    title: "My Profile",
-    description: "View your personal and student information.",
-    path: "/student/profile",
-    icon: UserRound,
-  },
-  {
-    title: "Academic Performance",
-    description: "Review your academic results and GPA.",
-    path: "/student/academic-performance",
-    icon: GraduationCap,
-  },
-  {
-    title: "Department Selection",
-    description: "View available departments and submit your preferences.",
-    path: "/student/department-selection",
-    icon: ClipboardList,
-  },
-  {
-    title: "Placement Result",
-    description: "Check your department placement result.",
-    path: "/student/placement-result",
-    icon: Award,
-  },
-];
+  if (Array.isArray(data)) return data;
+  if (Array.isArray(data?.history)) return data.history;
+
+  return [];
+};
+
+const formatDate = (date) => {
+  if (!date) return "Not announced";
+
+  const parsedDate = new Date(date);
+
+  if (Number.isNaN(parsedDate.getTime())) return "Not announced";
+
+  return parsedDate.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+};
+
+const getDaysRemaining = (date) => {
+  if (!date) return null;
+
+  const deadline = new Date(date);
+  if (Number.isNaN(deadline.getTime())) return null;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  deadline.setHours(0, 0, 0, 0);
+
+  return Math.ceil((deadline - today) / (1000 * 60 * 60 * 24));
+};
 
 const StudentDashboard = () => {
+  const [selectionPeriod, setSelectionPeriod] = useState(null);
+  const [preferences, setPreferences] = useState([]);
+  const [preferencesError, setPreferencesError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const loadDashboard = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
+      setPreferencesError("");
+
+      const response = await getSelectionPeriods({
+        status: "OPEN",
+        page: 1,
+        limit: 20,
+      });
+
+      const periods = getResponseList(response);
+      const currentPeriod = periods[0] || null;
+
+      setSelectionPeriod(currentPeriod);
+      setPreferences([]);
+
+      if (!currentPeriod) return;
+
+      try {
+        const preferenceResponse = await getMyPreferences({
+          selectionPeriodId: currentPeriod.id,
+          page: 1,
+          limit: 20,
+        });
+
+        setPreferences(getResponseList(preferenceResponse));
+      } catch (preferenceError) {
+        console.error("Failed to load student preferences:", preferenceError);
+        setPreferencesError("Preference information is currently unavailable.");
+      }
+    } catch (err) {
+      console.error("Failed to load student dashboard:", err);
+      setError(err.message || "Unable to load dashboard information.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadDashboard();
+  }, [loadDashboard]);
+
+  const preferenceLimit = selectionPeriod?.maxPreferences || 0;
+  const submittedCount = preferences.length;
+  const preferencePercentage = preferenceLimit
+    ? Math.min((submittedCount / preferenceLimit) * 100, 100)
+    : 0;
+
+  const deadline = selectionPeriod?.preferenceEndDate;
+  const daysRemaining = getDaysRemaining(deadline);
+
+  const getDeadlineMessage = () => {
+    if (daysRemaining === null) return "Deadline not announced";
+    if (daysRemaining < 0) return "Preference submission period has ended";
+    if (daysRemaining === 0) return "Preference deadline is today";
+    if (daysRemaining === 1) return "1 day remaining";
+
+    return `${daysRemaining} days remaining`;
+  };
+
+  if (loading) {
+    return (
+      <div className={styles.stateContainer}>
+        <RefreshCw className={styles.spinner} size={26} />
+        <p>Loading your dashboard...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className={styles.stateContainer}>
+        <h3>Unable to load dashboard</h3>
+        <p>{error}</p>
+        <button
+          type="button"
+          className={styles.retryButton}
+          onClick={loadDashboard}
+        >
+          <RefreshCw size={16} />
+          Try Again
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.dashboard}>
-      {/* Page Header */}
-      <section className={styles.pageHeader}>
+      <div className={styles.welcomeSection}>
         <div>
-          <span className={styles.eyebrow}>STUDENT PORTAL</span>
+          <span className={styles.welcomeLabel}>STUDENT PORTAL</span>
           <h2>Welcome to Your Dashboard</h2>
           <p>
-            Manage your academic information, department selection,
-            and placement activities.
+            Manage your department preferences and stay updated on your
+            selection process.
           </p>
         </div>
-      </section>
 
-      {/* Statistics */}
-      <section className={styles.statisticsSection}>
-        <div className={styles.sectionHeading}>
+        <button
+          type="button"
+          className={styles.refreshButton}
+          onClick={loadDashboard}
+        >
+          <RefreshCw size={16} />
+          Refresh
+        </button>
+      </div>
+
+      <div className={styles.summaryGrid}>
+        <div className={styles.summaryCard}>
+          <div className={styles.summaryIcon}>
+            <CalendarDays size={21} />
+          </div>
           <div>
-            <h3>Academic Overview</h3>
-            <p>Your current academic and placement progress.</p>
+            <span>Selection Period</span>
+            <strong>
+              {selectionPeriod?.name || "No open period"}
+            </strong>
           </div>
         </div>
 
-        <div className={styles.statisticsGrid}>
-          {statistics.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <div className={styles.statCard} key={item.title}>
-                <div className={styles.statTop}>
-                  <div
-                    className={`${styles.statIcon} ${
-                      styles[item.color]
-                    }`}
-                  >
-                    <Icon size={21} />
-                  </div>
-                </div>
-
-                <div className={styles.statContent}>
-                  <span>{item.title}</span>
-                  <h3>{item.value}</h3>
-                  <p>{item.description}</p>
-                </div>
-              </div>
-            );
-          })}
+        <div className={styles.summaryCard}>
+          <div className={styles.summaryIcon}>
+            <ClipboardList size={21} />
+          </div>
+          <div>
+            <span>Submitted Preferences</span>
+            <strong>
+              {preferencesError
+                ? "Unavailable"
+                : `${submittedCount}${preferenceLimit ? ` / ${preferenceLimit}` : ""}`}
+            </strong>
+          </div>
         </div>
-      </section>
 
-      {/* Main Content */}
+        <div className={styles.summaryCard}>
+          <div className={styles.summaryIcon}>
+            <Clock size={21} />
+          </div>
+          <div>
+            <span>Preference Deadline</span>
+            <strong>
+              {selectionPeriod
+                ? formatDate(selectionPeriod.preferenceEndDate)
+                : "Not available"}
+            </strong>
+          </div>
+        </div>
+      </div>
+
       <div className={styles.contentGrid}>
-        {/* Quick Actions */}
-        <section className={styles.quickActionsSection}>
-          <div className={styles.sectionHeading}>
+        <section className={styles.mainSection}>
+          <div className={styles.sectionHeader}>
             <div>
-              <h3>Quick Access</h3>
-              <p>Access your most important student services.</p>
+              <h3>Current Selection Period</h3>
+              <p>Your active department selection information</p>
             </div>
+
+            {selectionPeriod && (
+              <span className={styles.statusBadge}>
+                {selectionPeriod.status}
+              </span>
+            )}
           </div>
 
-          <div className={styles.quickActionsGrid}>
-            {quickActions.map((item) => {
-              const Icon = item.icon;
+          {selectionPeriod ? (
+            <div className={styles.periodContent}>
+              <h4>{selectionPeriod.name}</h4>
 
-              return (
-                <Link
-                  to={item.path}
-                  className={styles.actionCard}
-                  key={item.title}
-                >
-                  <div className={styles.actionIcon}>
-                    <Icon size={21} />
-                  </div>
+              {selectionPeriod.description && (
+                <p className={styles.periodDescription}>
+                  {selectionPeriod.description}
+                </p>
+              )}
 
-                  <div className={styles.actionContent}>
-                    <h4>{item.title}</h4>
-                    <p>{item.description}</p>
-                  </div>
+              <div className={styles.dateGrid}>
+                <div className={styles.dateItem}>
+                  <span>Preference Starts</span>
+                  <strong>
+                    {formatDate(selectionPeriod.preferenceStartDate)}
+                  </strong>
+                </div>
 
-                  <ArrowRight
-                    size={18}
-                    className={styles.actionArrow}
-                  />
-                </Link>
-              );
-            })}
-          </div>
-        </section>
+                <div className={styles.dateItem}>
+                  <span>Preference Ends</span>
+                  <strong>
+                    {formatDate(selectionPeriod.preferenceEndDate)}
+                  </strong>
+                </div>
 
-        {/* Student Information */}
-        <aside className={styles.sideContent}>
-          <section className={styles.progressCard}>
-            <div className={styles.sideHeading}>
-              <div className={styles.sideIcon}>
-                <BookOpen size={19} />
+                <div className={styles.dateItem}>
+                  <span>Late Preference Starts</span>
+                  <strong>
+                    {formatDate(selectionPeriod.latePreferenceStartDate)}
+                  </strong>
+                </div>
+
+                <div className={styles.dateItem}>
+                  <span>Late Preference Ends</span>
+                  <strong>
+                    {formatDate(selectionPeriod.latePreferenceEndDate)}
+                  </strong>
+                </div>
               </div>
 
-              <div>
-                <h3>Selection Progress</h3>
-                <p>Department selection overview</p>
-              </div>
-            </div>
-
-            <div className={styles.progressStatus}>
-              <Clock3 size={18} />
-              <div>
-                <strong>Not Started</strong>
-                <span>
-                  Your department selection process has not started yet.
-                </span>
+              <div className={styles.deadlineNotice}>
+                <Clock size={18} />
+                <span>{getDeadlineMessage()}</span>
               </div>
             </div>
-
-            <Link
-              to="/student/department-selection"
-              className={styles.textLink}
-            >
-              View selection
-              <ArrowRight size={16} />
-            </Link>
-          </section>
-
-          <section className={styles.announcementCard}>
-            <div className={styles.sideHeading}>
-              <div className={styles.announcementIcon}>
-                <Bell size={19} />
-              </div>
-
-              <div>
-                <h3>Announcements</h3>
-                <p>University updates</p>
-              </div>
-            </div>
-
-            <div className={styles.emptyAnnouncements}>
-              <div className={styles.emptyIcon}>
-                <CircleCheck size={22} />
-              </div>
-
-              <strong>Stay informed</strong>
+          ) : (
+            <div className={styles.emptyPeriod}>
+              <CalendarDays size={30} />
+              <h4>No Open Selection Period</h4>
               <p>
-                Important academic and department selection
-                announcements will appear here.
+                There is currently no open department selection period.
+                Check again later for updates.
               </p>
             </div>
+          )}
+        </section>
 
-            <Link
-              to="/student/announcements"
-              className={styles.textLink}
-            >
-              View announcements
-              <ArrowRight size={16} />
-            </Link>
-          </section>
-        </aside>
+        <section className={styles.preferenceSection}>
+          <div className={styles.sectionHeader}>
+            <div>
+              <h3>My Preferences</h3>
+              <p>Your department preference progress</p>
+            </div>
+            <ClipboardList size={21} />
+          </div>
+
+          {preferencesError ? (
+            <p className={styles.inlineError}>{preferencesError}</p>
+          ) : selectionPeriod ? (
+            <>
+              <div className={styles.preferenceCount}>
+                <strong>{submittedCount}</strong>
+                <span>
+                  {preferenceLimit
+                    ? `of ${preferenceLimit} preferences submitted`
+                    : "preferences submitted"}
+                </span>
+              </div>
+
+              {preferenceLimit > 0 && (
+                <div className={styles.progressTrack}>
+                  <div
+                    className={styles.progressBar}
+                    style={{ width: `${preferencePercentage}%` }}
+                  />
+                </div>
+              )}
+
+              <p className={styles.preferenceMessage}>
+                {submittedCount > 0
+                  ? "Your preferences have been submitted for this selection period."
+                  : "You have not submitted preferences for this selection period yet."}
+              </p>
+
+              <Link
+                to="/student/my-preferences"
+                className={styles.primaryLink}
+              >
+                {submittedCount > 0
+                  ? "Manage Preferences"
+                  : "Submit Preferences"}
+                <ArrowRight size={17} />
+              </Link>
+            </>
+          ) : (
+            <p className={styles.preferenceMessage}>
+              Preference submission will be available when a selection
+              period opens.
+            </p>
+          )}
+        </section>
       </div>
+
+      <section className={styles.quickActions}>
+        <div className={styles.sectionHeader}>
+          <div>
+            <h3>Quick Actions</h3>
+            <p>Access your important student services</p>
+          </div>
+        </div>
+
+        <div className={styles.actionGrid}>
+          <Link to="/student/my-preferences" className={styles.actionItem}>
+            <ClipboardList size={22} />
+            <div>
+              <strong>Submit Preferences</strong>
+              <span>Select your preferred departments</span>
+            </div>
+            <ArrowRight size={17} />
+          </Link>
+
+          <Link
+            to="/student/my-preferences/submitted"
+            className={styles.actionItem}
+          >
+            <BookOpen size={22} />
+            <div>
+              <strong>My Submitted Preferences</strong>
+              <span>Review your submitted choices</span>
+            </div>
+            <ArrowRight size={17} />
+          </Link>
+
+          <Link
+            to="/student/placement-result"
+            className={styles.actionItem}
+          >
+            <Award size={22} />
+            <div>
+              <strong>Placement Result</strong>
+              <span>View your published allocation</span>
+            </div>
+            <ArrowRight size={17} />
+          </Link>
+
+          <Link to="/student/profile" className={styles.actionItem}>
+            <GraduationCap size={22} />
+            <div>
+              <strong>My Profile</strong>
+              <span>View your student information</span>
+            </div>
+            <ArrowRight size={17} />
+          </Link>
+        </div>
+      </section>
     </div>
   );
 };

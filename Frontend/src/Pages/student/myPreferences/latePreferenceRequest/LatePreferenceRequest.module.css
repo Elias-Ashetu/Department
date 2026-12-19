@@ -1,0 +1,522 @@
+
+/* =========================================
+   LATE PREFERENCE REQUEST PAGE
+========================================= */
+
+.page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 26px;
+  color: var(--text-primary);
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 26px;
+}
+
+.headerIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 159, 189, 0.18);
+  border-radius: var(--radius-md);
+  background: rgba(0, 159, 189, 0.09);
+  color: var(--secondary-color);
+}
+
+.header h1 {
+  margin: 0 0 7px;
+  color: var(--primary-color);
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   NOTICES AND ALERTS
+========================================= */
+
+.notice,
+.errorMessage,
+.successMessage {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 15px 17px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.notice {
+  border: 1px solid rgba(0, 159, 189, 0.16);
+  background: rgba(0, 159, 189, 0.07);
+  color: var(--primary-color);
+}
+
+.notice svg,
+.errorMessage svg,
+.successMessage svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.errorMessage {
+  border: 1px solid rgba(220, 38, 38, 0.18);
+  background: rgba(220, 38, 38, 0.07);
+  color: var(--danger-color);
+}
+
+.successMessage {
+  border: 1px solid rgba(22, 163, 74, 0.18);
+  background: rgba(22, 163, 74, 0.07);
+  color: var(--success-color);
+}
+
+/* =========================================
+   FORM CONTAINER
+========================================= */
+
+.form {
+  width: 100%;
+  max-width: 850px;
+  padding: 26px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* =========================================
+   FORM HEADER
+========================================= */
+
+.formHeader {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--secondary-color);
+}
+
+.formHeader h2 {
+  margin: 0 0 6px;
+  color: var(--primary-color);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.formHeader p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.formGroup label {
+  color: var(--primary-color);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.formGroup label span {
+  color: var(--danger-color);
+}
+
+.formGroup select,
+.formGroup textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formGroup select {
+  min-height: 46px;
+  cursor: pointer;
+}
+
+.formGroup select:hover,
+.formGroup textarea:hover {
+  border-color: var(--secondary-color);
+}
+
+.formGroup select:focus,
+.formGroup textarea:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(0, 159, 189, 0.12);
+}
+
+.formGroup textarea {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.formGroup textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.75;
+}
+
+/* =========================================
+   PERIOD DETAILS
+========================================= */
+
+.periodDetails {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding: 20px;
+  margin-bottom: 25px;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--secondary-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+}
+
+.periodDetails > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.periodDetails span {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.periodDetails strong {
+  color: var(--primary-color);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.openStatus {
+  color: var(--success-color) !important;
+}
+
+.closedStatus {
+  color: var(--danger-color) !important;
+}
+
+/* =========================================
+   CHARACTER COUNT
+========================================= */
+
+.characterCount {
+  align-self: flex-end;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+/* =========================================
+   FORM FOOTER
+========================================= */
+
+.formFooter {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.submitButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 170px;
+  min-height: 44px;
+  padding: 11px 20px;
+  border: 1px solid var(--secondary-color);
+  border-radius: var(--radius-md);
+  background: var(--secondary-color);
+  color: var(--text-white);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.submitButton:hover:not(:disabled) {
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+  color: var(--text-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.submitButton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.submitButton:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+.submitButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   LOADING STATE
+========================================= */
+
+.loadingState,
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.loadingState {
+  color: var(--text-secondary);
+}
+
+.loadingState p {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+.spinner {
+  color: var(--secondary-color);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.emptyState {
+  min-height: 230px;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+
+.emptyState h3 {
+  margin: 14px 0 8px;
+  color: var(--primary-color);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.emptyState p {
+  max-width: 430px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+  .page {
+    padding: 20px;
+  }
+
+  .form {
+    max-width: 100%;
+  }
+
+  .periodDetails {
+    gap: 14px;
+    padding: 17px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+  .page {
+    padding: 17px;
+  }
+
+  .periodDetails {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form {
+    padding: 21px;
+  }
+}
+
+@media (max-width: 520px) {
+  .page {
+    padding: 13px;
+  }
+
+  .header {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 21px;
+  }
+
+  .headerIcon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .header h1 {
+    font-size: 21px;
+  }
+
+  .header p {
+    font-size: 13px;
+  }
+
+  .notice,
+  .errorMessage,
+  .successMessage {
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .form {
+    padding: 17px;
+    border-radius: var(--radius-md);
+  }
+
+  .formHeader {
+    gap: 10px;
+    padding-bottom: 16px;
+    margin-bottom: 19px;
+  }
+
+  .formHeader h2 {
+    font-size: 16px;
+  }
+
+  .periodDetails {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 16px;
+  }
+
+  .formGroup {
+    margin-bottom: 20px;
+  }
+
+  .formFooter {
+    width: 100%;
+  }
+
+  .submitButton {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .loadingState,
+  .emptyState {
+    padding: 38px 16px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .page {
+    padding: 10px;
+  }
+
+  .header h1 {
+    font-size: 19px;
+  }
+
+  .form {
+    padding: 14px;
+  }
+
+  .formGroup select,
+  .formGroup textarea {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+
+  .submitButton,
+  .formGroup select,
+  .formGroup textarea {
+    transition: none;
+  }
+}

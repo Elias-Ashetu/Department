@@ -1,0 +1,425 @@
+
+.page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.pageHeader h1 {
+  margin: 0 0 7px;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.pageHeader p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.refreshButton,
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.refreshButton:hover {
+  background: var(--bg-secondary);
+}
+
+.primaryButton {
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+  color: var(--text-white);
+}
+
+.primaryButton:hover {
+  opacity: 0.9;
+}
+
+.studentInfo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+}
+
+.studentIcon,
+.departmentIcon,
+.stateIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--primary-color);
+  color: var(--text-white);
+}
+
+.studentIcon {
+  width: 52px;
+  height: 52px;
+}
+
+.studentInfo h2 {
+  margin: 5px 0;
+  font-size: 19px;
+}
+
+.studentInfo p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.sectionEyebrow {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.resultSection,
+.publicationSection,
+.historySection {
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.sectionHeader h2 {
+  margin: 6px 0 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.statusBadge {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: var(--bg-secondary);
+  color: var(--success-color);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.departmentCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 22px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+}
+
+.departmentIcon {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+}
+
+.departmentContent {
+  min-width: 0;
+}
+
+.departmentCode {
+  color: var(--primary-color);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.departmentContent h3 {
+  margin: 7px 0 14px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.departmentContent p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.statIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: var(--bg-secondary);
+  color: var(--primary-color);
+}
+
+.statItem span,
+.detailItem span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.statItem strong,
+.detailItem strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.reason {
+  padding: 15px 17px;
+  margin-top: 20px;
+  border-left: 3px solid var(--primary-color);
+  background: var(--bg-secondary);
+}
+
+.reason strong {
+  font-size: 13px;
+}
+
+.reason p {
+  margin: 7px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.detailItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.detailItem > svg {
+  flex-shrink: 0;
+  color: var(--primary-color);
+}
+
+.allocationList {
+  display: flex;
+  flex-direction: column;
+}
+
+.allocationItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.allocationItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.allocationItem h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.allocationItem p,
+.allocationItem span {
+  display: block;
+  margin: 5px 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.allocationDate {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.allocationDate strong {
+  font-size: 12px;
+}
+
+.detailsWarning {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.emptyState,
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 330px;
+  padding: 35px 20px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+}
+
+.stateIcon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  color: var(--primary-color);
+}
+
+.emptyState h2,
+.errorState h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+
+.emptyState p,
+.errorState p {
+  max-width: 440px;
+  margin: 0 0 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+  gap: 14px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  color: var(--primary-color);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 18px;
+  }
+
+  .statistics {
+    grid-template-columns: 1fr;
+  }
+
+  .detailsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .resultSection,
+  .publicationSection,
+  .historySection {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pageHeader {
+    align-items: flex-start;
+  }
+
+  .pageHeader h1 {
+    font-size: 22px;
+  }
+
+  .refreshButton {
+    padding: 9px;
+    font-size: 0;
+  }
+
+  .refreshButton svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .departmentCard {
+    flex-direction: column;
+  }
+
+  .sectionHeader {
+    align-items: flex-start;
+  }
+
+  .allocationItem {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .allocationDate {
+    text-align: left;
+  }
+}

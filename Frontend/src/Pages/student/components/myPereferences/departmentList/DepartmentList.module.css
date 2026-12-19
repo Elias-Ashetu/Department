@@ -1,0 +1,242 @@
+
+/* =========================================
+   SELECTED DEPARTMENTS CONTAINER
+========================================= */
+
+.container {
+  min-width: 0;
+  width: 100%;
+  padding: 21px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 21px;
+}
+
+.header h2 {
+  margin: 0;
+  color: var(--primary-color);
+  font-size: 1.08rem;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.header p {
+  margin: 7px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+/* =========================================
+   SELECTED COUNT
+========================================= */
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 30px;
+  padding: 6px 11px;
+  border: 1px solid rgba(0, 159, 189, 0.2);
+  border-radius: 30px;
+  background: rgba(0, 159, 189, 0.09);
+  color: var(--secondary-color);
+  font-size: 0.76rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* =========================================
+   DEPARTMENT LIST
+========================================= */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   LOADING STATE
+========================================= */
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 160px;
+  padding: 25px;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.spinner {
+  flex-shrink: 0;
+  color: var(--secondary-color);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 200px;
+  padding: 25px 20px;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.empty h3 {
+  margin: 8px 0 3px;
+  color: var(--primary-color);
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.empty p {
+  max-width: 310px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   LIMIT MESSAGE
+========================================= */
+
+.limitMessage {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px 13px;
+  margin: 16px 0 0;
+  border: 1px solid rgba(0, 159, 189, 0.16);
+  border-radius: var(--radius-sm);
+  background: rgba(0, 159, 189, 0.06);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 18px;
+  }
+
+  .header {
+    margin-bottom: 18px;
+  }
+
+  .list {
+    gap: 10px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 520px) {
+  .container {
+    padding: 15px;
+    border-radius: var(--radius-md);
+  }
+
+  .header {
+    gap: 10px;
+  }
+
+  .header h2 {
+    font-size: 1rem;
+  }
+
+  .header p {
+    font-size: 0.8rem;
+  }
+
+  .count {
+    min-width: 27px;
+    padding: 5px 9px;
+    font-size: 0.72rem;
+  }
+
+  .empty {
+    min-height: 175px;
+    padding: 20px 14px;
+  }
+
+  .loading {
+    min-height: 140px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .container {
+    padding: 12px;
+  }
+
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .header h2 {
+    font-size: 0.95rem;
+  }
+
+  .limitMessage {
+    padding: 9px 10px;
+    font-size: 0.76rem;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

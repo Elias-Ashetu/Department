@@ -108,7 +108,11 @@ import EditSelectionPeriod from "./Pages/scientificDirector/editSelectionPeriod/
 // STUDENT PAGES
 // ==========================================
 import StudentDashboard from "./Pages/student/Dashboard/StudentDashboard.jsx";
-
+import SubmitPreferences from "./Pages/student/myPreferences/SubmitPreferences.jsx";
+import SubmittedPreferences from "./Pages/student/myPreferences/submittedPreferences/SubmittedPreferences.jsx";
+import PreferenceHistory from "./Pages/student/myPreferences/preferenceHistory/PreferenceHistory.jsx";
+import LatePreferenceRequest from "./Pages/student/myPreferences/latePreferenceRequest/LatePreferenceRequest.jsx";
+import PlacementResult from "./Pages/student/myPreferences/placementResult/PlacementResult.jsx";
 // ==========================================
 // APP ROUTES
 // ==========================================
@@ -279,6 +283,22 @@ export function App() {
       <Route element={<ProtectedRoute allowedRoles={[ROLES.STUDENT]} />}>
         <Route path="/student" element={<StudentLayout />}>
           <Route path="dashboard" element={<StudentDashboard />} />
+          {/* My Preferences */}
+          <Route path="my-preferences" element={<SubmitPreferences />} />
+          <Route
+            path="my-preferences/submitted"
+            element={<SubmittedPreferences />}
+          />
+          <Route
+            path="my-preferences/history"
+            element={<PreferenceHistory />}
+          />
+          <Route
+            path="my-preferences/late-request"
+            element={<LatePreferenceRequest />}
+          />
+          <Route path="placement-result"
+           element={<PlacementResult />} />
         </Route>
       </Route>
     </Routes>

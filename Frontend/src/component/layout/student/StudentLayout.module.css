@@ -1,402 +1,722 @@
 
-.layout {
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.studentLayout {
   display: flex;
   min-height: 100vh;
   width: 100%;
   background: var(--bg-secondary);
-}
-
-/* ========================================
-   Sidebar
-======================================== */
-
-.sidebar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1000;
-
-  display: flex;
-  flex-direction: column;
-
-  width: 260px;
-  height: 100vh;
-
-  background: var(--bg-primary);
-  border-right: 1px solid var(--border-color);
-
-  transition: transform 0.3s ease;
-}
-
-.sidebarHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  min-height: 85px;
-  padding: 1rem 1.2rem;
-
-  border-bottom: 1px solid var(--border-color);
-}
-
-.logoContainer {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-width: 0;
-}
-
-.logoContainer img {
-  width: 43px;
-  height: 43px;
-  object-fit: contain;
-  border-radius: var(--radius-sm);
-}
-
-.logoText {
-  min-width: 0;
-}
-
-.logoText h2 {
-  margin: 0;
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-family: var(--font-family);
   color: var(--text-primary);
+  box-sizing: border-box;
 }
 
-.logoText span {
-  display: block;
-  margin-top: 4px;
-  font-size: 0.75rem;
-  color: var(--text-secondary);
+.studentLayout * {
+  box-sizing: border-box;
 }
 
-.closeButton {
-  display: none;
-  align-items: center;
-  justify-content: center;
+/* =========================
+   SIDEBAR
+========================= */
 
-  padding: 0.4rem;
-  border: none;
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-}
+.studentSidebar {
+  width: 260px;
+  min-width: 260px;
+  height: 100vh;
+  align-self: flex-start;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 
-/* ========================================
-   Sidebar Navigation
-======================================== */
+  background: var(--primary-color);
+  color: var(--text-white);
+  padding: 20px 14px;
 
-.sidebarContent {
-  flex: 1;
-  overflow-y: auto;
-  padding: 1.5rem 0.9rem;
-}
-
-.sectionLabel {
-  margin: 0 0 0.9rem 0.6rem;
-
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-
-  color: var(--text-secondary);
-}
-
-.navigation {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  flex-shrink: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+/* =========================
+   UNIVERSITY BRANDING
+========================= */
+
+.studentBrand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.studentLogo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.brandInfo {
+  min-width: 0;
+  flex: 1;
+}
+
+.brandInfo h2 {
+  font-size: 19px;
+  line-height: 1.25;
+  margin: 0 0 5px;
+  color: var(--text-white);
+}
+
+.brandInfo span {
+  display: block;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.studentNavigation {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .navLink {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 13px;
+  min-height: 46px;
+  padding: 11px 12px;
 
-  min-height: 45px;
-  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
 
-  border-radius: var(--radius-md);
-
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
-
-  font-size: 0.86rem;
-  font-weight: 500;
+  font-size: 14px;
 
   transition:
     background 0.2s ease,
     color 0.2s ease;
 }
 
+.navLink svg,
+.navParent svg {
+  flex-shrink: 0;
+}
+
 .navLink:hover {
-  background: var(--bg-secondary);
-  color: var(--primary-color);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-white);
 }
 
-.activeLink {
+.active {
   background: var(--secondary-color);
-  color: var(--primary-color);
+  color: var(--text-white);
   font-weight: 600;
 }
 
-.navArrow {
-  margin-left: auto;
-  opacity: 0;
-  transition: opacity 0.2s ease;
+.active:hover {
+  background: var(--accent-color);
 }
 
-.activeLink .navArrow,
-.navLink:hover .navArrow {
-  opacity: 1;
-}
+/* =========================
+   NESTED NAVIGATION GROUP
+========================= */
 
-/* ========================================
-   Sidebar Footer
-======================================== */
-
-.sidebarFooter {
-  padding: 1rem;
-  border-top: 1px solid var(--border-color);
-}
-
-.logoutButton {
+.navGroup {
   display: flex;
-  align-items: center;
-  gap: 0.85rem;
+  flex-direction: column;
+  gap: 5px;
+}
 
+.navParent {
   width: 100%;
-  padding: 0.75rem 0.85rem;
-
-  border: none;
-  border-radius: var(--radius-md);
-
-  background: transparent;
-  color: var(--danger-color);
-
-  font-size: 0.86rem;
-  font-weight: 600;
-
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.logoutButton:hover {
-  background: var(--bg-secondary);
-}
-
-.sidebarVersion {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  margin: 1rem 0.85rem 0;
-}
-
-.sidebarVersion span {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.sidebarVersion small {
-  font-size: 0.7rem;
-  color: var(--text-secondary);
-}
-
-/* ========================================
-   Main Area
-======================================== */
-
-.mainArea {
-  display: flex;
-  flex-direction: column;
-
-  width: calc(100% - 260px);
-  min-height: 100vh;
-  margin-left: 260px;
-}
-
-/* ========================================
-   Header
-======================================== */
-
-.header {
+  min-height: 46px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-
-  min-height: 85px;
-  padding: 0 2rem;
-
-  background: var(--bg-primary);
-  border-bottom: 1px solid var(--border-color);
-}
-
-.headerLeft {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.headerTitle h1 {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.headerTitle p {
-  margin: 4px 0 0;
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-}
-
-.menuButton {
-  display: none;
-  align-items: center;
-  justify-content: center;
-
-  padding: 0.45rem;
+  gap: 13px;
+  padding: 11px 12px;
 
   border: none;
   border-radius: var(--radius-sm);
 
   background: transparent;
-  color: var(--text-primary);
+  color: rgba(255, 255, 255, 0.88);
+
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
 
   cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
-.menuButton:hover {
-  background: var(--bg-secondary);
+.navParent:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-white);
 }
 
-.headerRight {
+.navParentActive {
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+.navParentLabel {
+  flex: 1;
+}
+
+.navChevron {
+  flex-shrink: 0;
+  transition: transform 0.4s ease-in-out;
+}
+
+.navChevronOpen {
+  transform: rotate(180deg);
+}
+
+/* =========================
+   NESTED LINKS CONTAINER
+========================= */
+
+.nestedNavigation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+
+  padding-left: 16px;
+
+  transition:
+    max-height 0.55s ease-in-out,
+    opacity 0.4s ease-in-out,
+    visibility 0.55s ease;
+}
+
+.nestedNavigationOpen {
+  max-height: 240px;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================
+   NESTED LINKS
+========================= */
+
+.nestedNavLink {
   display: flex;
   align-items: center;
-  gap: 1rem;
+
+  min-height: 40px;
+  padding: 9px 12px;
+
+  border-left: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 12.5px;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    padding-left 0.3s ease;
 }
 
-.profileInfo {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
+.nestedNavLink:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-white);
+  padding-left: 16px;
 }
 
-.profileAvatar {
+.nestedActive {
+  background: rgba(255, 255, 255, 0.14);
+  border-left-color: var(--text-white);
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+/* =========================
+   LOGOUT
+========================= */
+
+.studentLogout {
+  margin-top: auto;
+  min-height: 46px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
 
-  width: 39px;
-  height: 39px;
+  padding: 13px;
 
+  border: none;
+  border-radius: var(--radius-sm);
+
+  background: var(--danger-color);
+  color: var(--text-white);
+
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+
+  transition: background 0.2s ease;
+}
+
+.studentLogout:hover {
+  background: #b91c1c;
+}
+
+/* =========================
+   MAIN AREA
+========================= */
+
+.studentMain {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.studentHeader {
+  min-height: var(--navbar-height);
+  background: var(--bg-primary);
+  padding: 0 30px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.headerTitle {
+  min-width: 0;
+}
+
+.headerTitle h3 {
+  color: var(--primary-color);
+  margin: 0;
+  font-size: 17px;
+}
+
+.headerTitle p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+
+/* =========================
+   STUDENT PROFILE
+========================= */
+
+.studentProfile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.studentAvatar {
+  width: 38px;
+  height: 38px;
+  background: var(--primary-color);
+  color: var(--text-white);
   border-radius: 50%;
 
-  background: var(--secondary-color);
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.studentProfileInfo {
+  min-width: 0;
+}
+
+.studentProfile strong,
+.studentProfile span {
+  display: block;
+}
+
+.studentProfile strong {
   color: var(--primary-color);
-
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 13px;
 }
 
-.profileText {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.profileText strong {
-  font-size: 0.82rem;
-  color: var(--text-primary);
-}
-
-.profileText span {
-  font-size: 0.67rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+.studentProfile span {
   color: var(--text-secondary);
+  font-size: 11px;
+  margin-top: 3px;
 }
 
-/* ========================================
-   Main Content
-======================================== */
+/* =========================
+   PAGE CONTENT
+========================= */
 
-.mainContent {
-  flex: 1;
+.studentContent {
   width: 100%;
-  max-width: var(--container-width);
+  max-width: calc(var(--container-width) + 60px);
   margin: 0 auto;
-  padding: 2rem;
+  padding: 30px;
 }
 
-/* ========================================
-   Mobile Overlay
-======================================== */
+/* =========================
+   MOBILE CONTROLS
+========================= */
 
-.overlay {
+.sidebarToggle,
+.sidebarClose {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sidebarOverlay {
   display: none;
 }
 
-/* ========================================
-   Responsive Design
-======================================== */
+/* =========================
+   TABLET
+========================= */
 
-@media (max-width: 992px) {
-  .sidebar {
-    transform: translateX(-100%);
+@media (max-width: 1024px) and (min-width: 769px) {
+  .studentSidebar {
+    width: 230px;
+    min-width: 230px;
+    padding: 18px 12px;
+  }
+
+  .brandInfo h2 {
+    font-size: 17px;
+  }
+
+  .studentContent {
+    padding: 24px 20px;
+  }
+
+  .studentHeader {
+    padding: 0 20px;
+  }
+}
+
+/* =========================
+   MOBILE DRAWER
+========================= */
+
+@media (max-width: 768px) {
+  .studentLayout {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  .studentSidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: min(290px, 86vw);
+    min-width: 0;
+    height: 100vh;
+    height: 100dvh;
+
+    z-index: 1001;
+
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition:
+      transform 0.32s ease,
+      visibility 0.32s ease;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px 14px;
+
+    box-shadow: var(--shadow-md);
   }
 
   .sidebarOpen {
     transform: translateX(0);
+    visibility: visible;
   }
 
-  .closeButton {
+  .sidebarToggle {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    color: var(--primary-color);
+    border-radius: var(--radius-sm);
   }
 
-  .mainArea {
-    width: 100%;
-    margin-left: 0;
+  .sidebarToggle:hover {
+    background: var(--bg-secondary);
   }
 
-  .menuButton {
+  .sidebarClose {
     display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    position: absolute;
+    top: 4px;
+    right: 0;
+
+    color: var(--text-white);
+    border-radius: var(--radius-sm);
   }
 
-  .overlay {
+  .sidebarClose:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .sidebarOverlay {
     display: block;
     position: fixed;
     inset: 0;
-    z-index: 999;
-    background: rgba(0, 0, 0, 0.4);
+
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+
+    cursor: pointer;
+    animation: overlayFadeIn 0.25s ease;
+  }
+
+  .studentMain {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .studentHeader {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    min-height: 70px;
+    padding: 0 18px;
+    gap: 12px;
+  }
+
+  .headerTitle {
+    flex: 1;
+  }
+
+  .studentContent {
+    width: 100%;
+    max-width: none;
+    padding: 22px 18px;
+  }
+
+  .navLink,
+  .navParent {
+    min-height: 48px;
+  }
+
+  .nestedNavLink {
+    min-height: 43px;
+    font-size: 13px;
+  }
+
+  .studentLogout {
+    min-height: 48px;
   }
 }
 
-@media (max-width: 576px) {
-  .header {
-    min-height: 72px;
-    padding: 0 1rem;
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .studentHeader {
+    min-height: 64px;
+    padding: 0 10px;
+    gap: 7px;
   }
 
-  .headerTitle h1 {
-    font-size: 0.9rem;
+  .sidebarToggle {
+    width: 40px;
+    height: 42px;
+  }
+
+  .headerTitle h3 {
+    font-size: 14px;
   }
 
   .headerTitle p {
-    font-size: 0.68rem;
+    font-size: 10px;
+    margin-top: 3px;
   }
 
-  .profileText {
-    display: none;
+  .studentProfile {
+    gap: 7px;
   }
 
-  .mainContent {
-    padding: 1rem;
+  .studentProfile strong {
+    font-size: 11px;
   }
 
-  .sidebar {
-    width: min(280px, 85vw);
+  .studentProfile span {
+    font-size: 9px;
+  }
+
+  .studentAvatar {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .studentContent {
+    padding: 18px 12px;
+  }
+
+  .studentSidebar {
+    width: min(285px, 88vw);
+    padding: 18px 13px;
+  }
+
+  .studentBrand {
+    gap: 10px;
+    padding-bottom: 17px;
+  }
+
+  .studentLogo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brandInfo h2 {
+    font-size: 17px;
+  }
+
+  .studentNavigation {
+    margin-top: 18px;
+    gap: 6px;
+  }
+
+  .navLink,
+  .navParent {
+    min-height: 48px;
+    font-size: 13px;
+  }
+
+  .nestedNavLink {
+    min-height: 44px;
+    font-size: 12px;
+  }
+}
+
+/* =========================
+   VERY SMALL MOBILE
+========================= */
+
+@media (max-width: 350px) {
+  .studentHeader {
+    gap: 4px;
+    padding: 0 7px;
+  }
+
+  .sidebarToggle {
+    width: 36px;
+  }
+
+  .headerTitle h3 {
+    font-size: 13px;
+  }
+
+  .headerTitle p {
+    font-size: 9px;
+  }
+
+  .studentProfile {
+    gap: 5px;
+  }
+
+  .studentProfile strong {
+    font-size: 10px;
+  }
+
+  .studentProfile span {
+    font-size: 8px;
+  }
+
+  .studentAvatar {
+    width: 29px;
+    height: 29px;
+  }
+
+  .studentContent {
+    padding: 15px 8px;
+  }
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .nestedNavigation,
+  .nestedNavLink,
+  .navChevron,
+  .studentSidebar,
+  .sidebarOverlay {
+    transition: none;
+    animation: none;
   }
 }
