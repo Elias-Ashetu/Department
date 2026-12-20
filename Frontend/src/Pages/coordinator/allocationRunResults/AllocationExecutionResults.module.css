@@ -1,0 +1,162 @@
+
+.page {
+  width: 100%;
+  padding: 24px;
+  color: var(--text-primary, #1f2937);
+}
+
+.pageHeader {
+  margin-bottom: 26px;
+}
+
+.pageHeader h1 {
+  margin: 18px 0 7px;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.pageHeader p {
+  margin: 0;
+  color: var(--text-secondary, #6b7280);
+  font-size: 14px;
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  color: var(--primary-color, #1e3a8a);
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.successBanner {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+}
+
+.successIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 45px;
+  height: 45px;
+  color: #15803d;
+  background: #dcfce7;
+  border-radius: 50%;
+}
+
+.successBanner h2 {
+  margin: 0 0 5px;
+  color: #166534;
+  font-size: 17px;
+}
+
+.successBanner p {
+  margin: 0;
+  color: #15803d;
+  font-size: 13px;
+}
+
+.summarySection,
+.issuesSection {
+  margin-bottom: 30px;
+}
+
+.sectionHeading {
+  margin-bottom: 17px;
+}
+
+.sectionHeading h2 {
+  margin: 0 0 6px;
+  color: var(--text-primary, #1f2937);
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.sectionHeading p {
+  margin: 0;
+  color: var(--text-secondary, #6b7280);
+  font-size: 13px;
+}
+
+.footerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.footerActions button,
+.emptyState button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 17px;
+  color: #ffffff;
+  background: var(--primary-color, #1e3a8a);
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.footerActions .secondaryButton {
+  color: var(--primary-color, #1e3a8a);
+  background: var(--bg-secondary, #f3f4f6);
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+  padding: 30px;
+  text-align: center;
+  color: var(--text-secondary, #6b7280);
+}
+
+.emptyState h2 {
+  margin: 15px 0 8px;
+  color: var(--text-primary, #1f2937);
+  font-size: 20px;
+}
+
+.emptyState p {
+  max-width: 500px;
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 18px;
+  }
+
+  .successBanner {
+    align-items: flex-start;
+  }
+
+  .footerActions {
+    flex-direction: column;
+  }
+
+  .footerActions button {
+    width: 100%;
+  }
+}

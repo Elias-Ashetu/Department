@@ -1,0 +1,33 @@
+
+.status {
+  display: inline-flex;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.pending {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.running {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.completed {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.failed {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.defaultStatus {
+  color: #4b5563;
+  background: #f3f4f6;
+}

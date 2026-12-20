@@ -1,0 +1,102 @@
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--bg-primary, #ffffff);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 10px;
+}
+
+.table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table thead {
+  background: var(--bg-secondary, #f9fafb);
+}
+
+.table th {
+  padding: 15px 16px;
+  color: var(--text-secondary, #6b7280);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.table td {
+  padding: 15px 16px;
+  color: var(--text-primary, #374151);
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background: var(--bg-secondary, #f9fafb);
+}
+
+.studentId {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.score {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.allocated {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.unallocated {
+  color: #c2410c;
+  background: #ffedd5;
+}
+
+.reason {
+  min-width: 200px;
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 45px 20px;
+  color: var(--text-secondary, #6b7280);
+}
+
+.emptyState p {
+  margin: 0;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .table th,
+  .table td {
+    padding: 12px;
+  }
+}

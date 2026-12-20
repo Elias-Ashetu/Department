@@ -1,8 +1,9 @@
+
 /* =========================
-   Main Layout
+   MAIN LAYOUT
 ========================= */
 
-.deanLayout {
+.coordinatorLayout {
   display: flex;
   min-height: 100vh;
   width: 100%;
@@ -12,119 +13,99 @@
   box-sizing: border-box;
 }
 
-.deanLayout * {
+.coordinatorLayout * {
   box-sizing: border-box;
 }
 
 /* =========================
-   Sidebar
+   SIDEBAR
 ========================= */
 
-.deanSidebar {
+.coordinatorSidebar {
   width: 260px;
   min-width: 260px;
   height: 100vh;
-  min-height: 100vh;
-
   align-self: flex-start;
   position: sticky;
   top: 0;
+  z-index: 10;
 
   background: var(--primary-color);
   color: var(--text-white);
-
-  padding: 25px 18px;
+  padding: 20px 14px;
 
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
 
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
 }
 
 /* =========================
-   University Branding
+   UNIVERSITY BRANDING
 ========================= */
 
-.deanBrand {
+.coordinatorBrand {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 15px;
-
+  gap: 12px;
   position: relative;
-  padding-bottom: 25px;
-
+  padding-bottom: 20px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-.deanLogo {
+.coordinatorLogo {
   width: 50px;
   height: 50px;
-  min-width: 50px;
-
   border-radius: 50%;
   object-fit: cover;
+  flex-shrink: 0;
 }
 
-.brandText {
+.brandInfo {
   min-width: 0;
-
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  flex: 1;
 }
 
-.deanBrand h2 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
+.brandInfo h2 {
   font-size: 19px;
-  margin: 0;
-
-  font-family: var(--font-family);
+  line-height: 1.25;
+  margin: 0 0 5px;
   color: var(--text-white);
 }
 
-.deanBrand span {
+.brandInfo span {
   display: block;
   font-size: 11px;
   color: rgba(255, 255, 255, 0.75);
 }
 
-.deanBrand p {
-  font-size: 13px;
-  color: var(--text-white);
-  margin: 12px 0 0;
-}
-
 /* =========================
-   Navigation
+   NAVIGATION
 ========================= */
 
-.deanNavigation {
-  margin-top: 30px;
-
+.coordinatorNavigation {
+  margin-top: 22px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
 }
-
-/* Regular navigation links */
 
 .navLink {
   display: flex;
   align-items: center;
   gap: 13px;
-
-  padding: 13px;
+  min-height: 46px;
+  padding: 11px 12px;
 
   border-radius: var(--radius-sm);
 
   color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
-
   font-size: 14px;
 
   transition:
@@ -132,10 +113,9 @@
     color 0.2s ease;
 }
 
-.navLink span {
-  font-size: 19px;
-  min-width: 20px;
-  text-align: center;
+.navLink svg,
+.navParentLink svg {
+  flex-shrink: 0;
 }
 
 .navLink:hover {
@@ -154,104 +134,76 @@
 }
 
 /* =========================
-   Nested Navigation Groups
+   NESTED NAVIGATION GROUP
 ========================= */
 
 .navGroup {
-  width: 100%;
-  border-radius: var(--radius-sm);
-
-  /* Submenu remains on navy background */
-  background: transparent;
-
-  transition: background 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
-
-/* Parent group active */
-
-.navGroupActive {
-  background: transparent;
-}
-
-/* Parent menu header */
 
 .navGroupHeader {
   width: 100%;
+  min-height: 46px;
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
 
   border-radius: var(--radius-sm);
-
-  transition: background 0.2s ease;
-}
-
-/* Cyan background only on active parent */
-
-.navGroupActive .navGroupHeader {
-  background: var(--secondary-color);
-  border-radius: var(--radius-sm);
-}
-
-/* Parent menu link */
-
-.navGroupLink {
-  flex: 1;
-  min-width: 0;
-
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  padding: 13px 10px 13px 13px;
-
-  border-radius: var(--radius-sm);
-
-  color: rgba(255, 255, 255, 0.88);
-  text-decoration: none;
-
-  font-size: 14px;
-  white-space: nowrap;
 
   transition:
     background 0.2s ease,
     color 0.2s ease;
 }
 
-.navGroupLink span {
-  font-size: 19px;
-  min-width: 20px;
-  text-align: center;
-}
-
-.navGroupLink:hover {
+.navGroupHeader:hover {
   background: rgba(255, 255, 255, 0.12);
+}
+
+.navGroupHeaderActive {
+  background: var(--secondary-color);
   color: var(--text-white);
 }
 
-/* Active parent text */
+.navParentLink {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
 
-.navGroupActive .navGroupLink {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 11px 0 11px 12px;
+
+  border-radius: var(--radius-sm);
+
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  font-size: 14px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.navParentLink:hover {
+  color: var(--text-white);
+}
+
+.navParentLinkActive {
   color: var(--text-white);
   font-weight: 600;
 }
 
-.navGroupActive .navGroupLink:hover {
-  background: transparent;
+.navGroupHeaderActive .navParentLink {
+  color: var(--text-white);
 }
-
-.navGroupLinkActive {
-  font-weight: 600;
-}
-
-/* =========================
-   Expand / Collapse Button
-========================= */
 
 .submenuToggle {
-  width: 32px;
-  min-width: 32px;
+  width: 38px;
+  min-width: 38px;
   height: 42px;
 
   display: flex;
@@ -264,8 +216,6 @@
   background: transparent;
   color: rgba(255, 255, 255, 0.9);
 
-  font-size: 15px;
-
   cursor: pointer;
 
   transition: background 0.2s ease;
@@ -275,70 +225,88 @@
   background: rgba(255, 255, 255, 0.12);
 }
 
-.navGroupActive .submenuToggle {
-  color: var(--text-white);
+.navChevron {
+  flex-shrink: 0;
+  transition: transform 0.4s ease-in-out;
+}
+
+.navChevronOpen {
+  transform: rotate(180deg);
 }
 
 /* =========================
-   Submenu Container
+   NESTED LINKS CONTAINER
 ========================= */
 
-.submenu {
+.nestedNavigation {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 
-  padding: 6px 8px 10px 35px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
 
-  background: transparent;
+  padding-left: 16px;
+
+  transition:
+    max-height 0.55s ease-in-out,
+    opacity 0.4s ease-in-out,
+    visibility 0.55s ease;
+}
+
+.nestedNavigationOpen {
+  max-height: 240px;
+  opacity: 1;
+  visibility: visible;
 }
 
 /* =========================
-   Submenu Links
+   NESTED LINKS
 ========================= */
 
 .subNavLink {
-  display: block;
+  display: flex;
+  align-items: center;
 
-  padding: 8px 12px;
+  min-height: 40px;
+  padding: 9px 12px;
 
-  border-radius: var(--radius-sm);
+  border-left: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.75);
   text-decoration: none;
-
-  font-size: 13px;
-  line-height: 1.4;
-
-  white-space: nowrap;
+  font-size: 12.5px;
 
   transition:
-    background 0.2s ease,
-    color 0.2s ease;
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    padding-left 0.3s ease;
 }
 
 .subNavLink:hover {
-  background: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.1);
   color: var(--text-white);
+  padding-left: 16px;
 }
 
-/* Active submenu page */
-
 .subNavActive {
-  background: rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.14);
+  border-left-color: var(--text-white);
   color: var(--text-white);
-
   font-weight: 600;
-
-  border-left: 3px solid var(--accent-color);
 }
 
 /* =========================
-   Logout
+   LOGOUT
 ========================= */
 
-.deanLogout {
+.coordinatorLogout {
   margin-top: auto;
+  min-height: 46px;
 
   display: flex;
   align-items: center;
@@ -360,28 +328,27 @@
   transition: background 0.2s ease;
 }
 
-.deanLogout:hover {
+.coordinatorLogout:hover {
   background: #b91c1c;
 }
 
 /* =========================
-   Main Area
+   MAIN AREA
 ========================= */
 
-.deanMain {
+.coordinatorMain {
   flex: 1;
   min-width: 0;
+  width: 0;
 }
 
 /* =========================
-   Header
+   HEADER
 ========================= */
 
-.deanHeader {
+.coordinatorHeader {
   min-height: var(--navbar-height);
-
   background: var(--bg-primary);
-
   padding: 0 30px;
 
   display: flex;
@@ -410,70 +377,69 @@
 }
 
 /* =========================
-   Coordinator Profile
+   COORDINATOR PROFILE
 ========================= */
 
-.deanProfile {
+.coordinatorProfile {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
 }
 
-.deanAvatar {
+.coordinatorAvatar {
   width: 38px;
   height: 38px;
 
   background: var(--primary-color);
   color: var(--text-white);
-
   border-radius: 50%;
 
   display: grid;
   place-items: center;
-
   font-weight: bold;
 }
 
-.deanProfile strong,
-.deanProfile span {
+.profileInfo {
+  min-width: 0;
+}
+
+.profileInfo strong,
+.profileInfo span {
   display: block;
 }
 
-.deanProfile strong {
+.profileInfo strong {
   color: var(--primary-color);
   font-size: 13px;
 }
 
-.deanProfile span {
+.profileInfo span {
   color: var(--text-secondary);
   font-size: 11px;
   margin-top: 3px;
 }
 
 /* =========================
-   Page Content
+   PAGE CONTENT
 ========================= */
 
-.deanContent {
+.coordinatorContent {
   width: 100%;
   max-width: calc(var(--container-width) + 60px);
-
   margin: 0 auto;
   padding: 30px;
 }
 
 /* =========================
-   Mobile Controls
+   MOBILE CONTROLS
 ========================= */
 
 .sidebarToggle,
 .sidebarClose {
   display: none;
-
   background: transparent;
   border: none;
-
   cursor: pointer;
   font-family: inherit;
 }
@@ -483,115 +449,138 @@
 }
 
 /* =========================
-   Tablet
+   TABLET
 ========================= */
 
-@media (max-width: 1024px) {
-  .deanSidebar {
+@media (max-width: 1024px) and (min-width: 769px) {
+  .coordinatorSidebar {
     width: 230px;
     min-width: 230px;
-
-    padding: 22px 14px;
+    padding: 18px 12px;
   }
 
-  .deanContent {
+  .brandInfo h2 {
+    font-size: 17px;
+  }
+
+  .coordinatorContent {
     padding: 24px 20px;
   }
 
-  .deanHeader {
+  .coordinatorHeader {
     padding: 0 20px;
-  }
-
-  .submenu {
-    padding-left: 30px;
-  }
-
-  .navGroupLink {
-    gap: 8px;
-    font-size: 13px;
-  }
-
-  .submenuToggle {
-    width: 28px;
-    min-width: 28px;
   }
 }
 
 /* =========================
-   Mobile Sidebar
+   MOBILE DRAWER
 ========================= */
 
 @media (max-width: 768px) {
-  .deanLayout {
-    overflow-x: hidden;
+  .coordinatorLayout {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: clip;
   }
 
-  .deanSidebar {
+  .coordinatorSidebar {
     position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
 
-    width: 270px;
-    min-width: 270px;
-
+    width: min(290px, 86vw);
+    min-width: 0;
+    height: 100vh;
     height: 100dvh;
-    min-height: 0;
 
     z-index: 1001;
 
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
+    transform: translateX(-105%);
+    visibility: hidden;
+
+    transition:
+      transform 0.32s ease,
+      visibility 0.32s ease;
 
     overflow-y: auto;
-
-    padding: 25px 18px;
+    overscroll-behavior: contain;
+    padding: 20px 14px;
 
     box-shadow: var(--shadow-md);
   }
 
   .sidebarOpen {
     transform: translateX(0);
+    visibility: visible;
   }
 
   .sidebarToggle {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
 
-    color: var(--primary-color);
+    width: 44px;
+    height: 44px;
+    padding: 0;
 
-    font-size: 25px;
-    padding: 5px;
+    color: var(--primary-color);
+    border-radius: var(--radius-sm);
+  }
+
+  .sidebarToggle:hover {
+    background: var(--bg-secondary);
   }
 
   .sidebarClose {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
 
     position: absolute;
-    top: 0;
+    top: 4px;
     right: 0;
 
     color: var(--text-white);
-    font-size: 28px;
+    border-radius: var(--radius-sm);
+  }
+
+  .sidebarClose:hover {
+    background: rgba(255, 255, 255, 0.12);
   }
 
   .sidebarOverlay {
     display: block;
-
     position: fixed;
     inset: 0;
 
-    background: rgba(0, 0, 0, 0.45);
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
 
+    background: rgba(0, 0, 0, 0.5);
     z-index: 1000;
+
+    cursor: pointer;
+    animation: overlayFadeIn 0.25s ease;
   }
 
-  .deanMain {
+  .coordinatorMain {
     width: 100%;
     min-width: 0;
   }
 
-  .deanHeader {
+  .coordinatorHeader {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
     min-height: 70px;
     padding: 0 18px;
     gap: 12px;
@@ -601,82 +590,180 @@
     flex: 1;
   }
 
-  .deanContent {
+  .coordinatorContent {
+    width: 100%;
+    max-width: none;
     padding: 22px 18px;
+  }
+
+  .navLink,
+  .navParentLink,
+  .navGroupHeader {
+    min-height: 48px;
+  }
+
+  .subNavLink {
+    min-height: 43px;
+    font-size: 13px;
+  }
+
+  .coordinatorLogout {
+    min-height: 48px;
   }
 }
 
 /* =========================
-   Small Mobile
+   SMALL MOBILE
 ========================= */
 
 @media (max-width: 480px) {
-  .deanHeader {
-    min-height: 65px;
-    padding: 0 12px;
-    gap: 8px;
+  .coordinatorHeader {
+    min-height: 64px;
+    padding: 0 10px;
+    gap: 7px;
   }
 
   .sidebarToggle {
-    font-size: 23px;
-    padding: 3px;
+    width: 40px;
+    height: 42px;
   }
 
   .headerTitle h3 {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .headerTitle p {
     font-size: 10px;
+    margin-top: 3px;
   }
 
-  .deanProfile {
+  .coordinatorProfile {
     gap: 7px;
   }
 
-  .deanProfile strong {
+  .profileInfo strong {
     font-size: 11px;
   }
 
-  .deanProfile span {
-    font-size: 10px;
+  .profileInfo span {
+    font-size: 9px;
   }
 
-  .deanAvatar {
+  .coordinatorAvatar {
     width: 32px;
     height: 32px;
     font-size: 13px;
   }
 
-  .deanContent {
+  .coordinatorContent {
     padding: 18px 12px;
   }
 
-  .deanSidebar {
-    width: min(270px, 85vw);
-    min-width: 0;
+  .coordinatorSidebar {
+    width: min(285px, 88vw);
+    padding: 18px 13px;
   }
 
-  .submenu {
-    padding-left: 30px;
+  .coordinatorBrand {
+    gap: 10px;
+    padding-bottom: 17px;
+  }
+
+  .coordinatorLogo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brandInfo h2 {
+    font-size: 17px;
+  }
+
+  .coordinatorNavigation {
+    margin-top: 18px;
+    gap: 6px;
+  }
+
+  .navLink,
+  .navParentLink {
+    min-height: 48px;
+    font-size: 13px;
+  }
+
+  .subNavLink {
+    min-height: 44px;
+    font-size: 12px;
   }
 }
 
 /* =========================
-   Very Small Mobile
+   VERY SMALL MOBILE
 ========================= */
 
 @media (max-width: 350px) {
-  .deanProfile strong {
+  .coordinatorHeader {
+    gap: 4px;
+    padding: 0 7px;
+  }
+
+  .sidebarToggle {
+    width: 36px;
+  }
+
+  .headerTitle h3 {
+    font-size: 13px;
+  }
+
+  .headerTitle p {
+    font-size: 9px;
+  }
+
+  .coordinatorProfile {
+    gap: 5px;
+  }
+
+  .profileInfo strong {
     font-size: 10px;
   }
 
-  .deanHeader {
-    gap: 5px;
-    padding: 0 8px;
+  .profileInfo span {
+    font-size: 8px;
   }
 
-  .deanContent {
+  .coordinatorAvatar {
+    width: 29px;
+    height: 29px;
+  }
+
+  .coordinatorContent {
     padding: 15px 8px;
+  }
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .nestedNavigation,
+  .subNavLink,
+  .navChevron,
+  .coordinatorSidebar,
+  .sidebarOverlay {
+    transition: none;
+    animation: none;
   }
 }

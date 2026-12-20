@@ -84,7 +84,11 @@ import StudentManagement from "./Pages/coordinator/students/studentManagement/St
 import StudentRegistration from "./Pages/coordinator/students/studentRegistration/StudentRegistration.jsx";
 import StudentDetails from "./Pages/coordinator/students/studentDetails/StudentDetails.jsx";
 import StudentEdit from "./Pages/coordinator/students/studentEdit/StudentEdit.jsx";
-
+import AllocationRuns from "./Pages/coordinator/allocationRuns/AllocationRuns.jsx";
+import AllocationRunDetails from "./Pages/coordinator/allocationRunDetails/AllocationRunDetails.jsx";
+import AllocationExecutionResults from "./Pages/coordinator/allocationRunResults/AllocationExecutionResults.jsx";
+import AllocationSubmissions from "./Pages/coordinator/allocationSubmissions/allocationSubmissions/AllocationSubmissions.jsx";
+import SubmissionDetails from "./Pages/coordinator/allocationSubmissions/submissionDetails/SubmissionDetails.jsx";
 // ==========================================
 // DEPARTMENT HEAD PAGES
 // ==========================================
@@ -113,6 +117,7 @@ import SubmittedPreferences from "./Pages/student/myPreferences/submittedPrefere
 import PreferenceHistory from "./Pages/student/myPreferences/preferenceHistory/PreferenceHistory.jsx";
 import LatePreferenceRequest from "./Pages/student/myPreferences/latePreferenceRequest/LatePreferenceRequest.jsx";
 import PlacementResult from "./Pages/student/myPreferences/placementResult/PlacementResult.jsx";
+
 // ==========================================
 // APP ROUTES
 // ==========================================
@@ -221,6 +226,29 @@ export function App() {
             path="students/:universityStudentId"
             element={<StudentDetails />}
           />
+
+          {/* Allocation Management */}
+          <Route path="allocation-runs" element={<AllocationRuns />} />
+
+          <Route
+            path="allocation-runs/:runId"
+            element={<AllocationRunDetails />}
+          />
+
+          <Route
+            path="allocation-runs/:runId/results"
+            element={<AllocationExecutionResults />}
+          />
+
+          <Route
+            path="allocation-submissions"
+            element={<AllocationSubmissions />}
+          />
+
+          <Route
+            path="allocation-submissions/:submissionId"
+            element={<SubmissionDetails />}
+          />
         </Route>
       </Route>
 
@@ -297,8 +325,7 @@ export function App() {
             path="my-preferences/late-request"
             element={<LatePreferenceRequest />}
           />
-          <Route path="placement-result"
-           element={<PlacementResult />} />
+          <Route path="placement-result" element={<PlacementResult />} />
         </Route>
       </Route>
     </Routes>
