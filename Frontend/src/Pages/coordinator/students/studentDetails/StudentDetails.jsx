@@ -13,28 +13,28 @@ import {
 } from "../../../../services/coordinator/coordinatorServices";
 
 import StudentProfileHeader from
-  "../../component/studentDetails/studentProfileHeader/StudentProfileHeader";
+  "../../components/studentDetails/studentProfileHeader/StudentProfileHeader";
 
 import StudentPersonalInformation from
-  "../../component/studentDetails/studentPersonalInformation/StudentPersonalInformation";
+  "../../components/studentDetails/studentPersonalInformation/StudentPersonalInformation";
 
 import StudentPlacementInformation from
-  "../../component/studentDetails/studentPlacementInformation/StudentPlacementInformation";
+  "../../components/studentDetails/studentPlacementInformation/StudentPlacementInformation";
 
 import AcademicPerformance from
-  "../../component/studentDetails/academicPerformance/AcademicPerformance";
+  "../../components/studentDetails/academicPerformance/AcademicPerformance";
 
 import AccountInformation from
-  "../../component/studentDetails/accountInformation/AccountInformation";
+  "../../components/studentDetails/accountInformation/AccountInformation";
 
 import TemporaryPassword from
-  "../../component/studentDetails/temporaryPassword/TemporaryPassword";
+  "../../components/studentDetails/temporaryPassword/TemporaryPassword";
 
 import StudentAccountStatus from
-  "../../component/studentDetails/studentAccountStatus/StudentAccountStatus";
+  "../../components/studentDetails/studentAccountStatus/StudentAccountStatus";
 
 import RecordInformation from
-  "../../component/studentDetails/recordInformation/RecordInformation";
+  "../../components/studentDetails/recordInformation/RecordInformation";
 
 import styles from "./StudentDetails.module.css";
 

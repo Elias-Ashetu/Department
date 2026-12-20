@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { Plus, Users, Check, Calendar, ShieldOff } from "lucide-react";
-import StudentStatCard from "../../component/studentRecords/studentStatCard/StudentStatCard";
-import StudentSearchFilter from "../../component/studentRecords/studentFilters/StudentFilters";
-import StudentsList from "../../component/studentRecords/studentsList/StudentsList";
+import StudentStatCard from "../../components/studentRecords/studentStatCard/StudentStatCard";
+import StudentSearchFilter from "../../components/studentRecords/studentFilters/StudentFilters";
+import StudentsList from "../../components/studentRecords/studentsList/StudentsList";
 import { useEffect, useState } from "react";
 import "./StudentManagement.css";
 import {

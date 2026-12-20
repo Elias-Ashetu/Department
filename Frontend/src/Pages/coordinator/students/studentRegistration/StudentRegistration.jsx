@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { getRegions } from "../../../../services/coordinator/coordinatorServices";
 
 import StudentForm from
-  "../../component/studentRegistration/studentForm/StudentForm";
+  "../../components/studentRegistration/studentForm/StudentForm";
 
 import "./StudentRegistration.css";
 
