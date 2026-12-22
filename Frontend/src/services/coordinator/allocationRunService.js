@@ -20,9 +20,9 @@ const getErrorMessage = (result, fallback) => {
 };
 
 const handleResponse = async (response, fallback) => {
-  const result = await response.json();
+  const result = await response.json().catch(() => ({}));
 
-  if (!response.ok) {
+  if (!response.ok || result.success === false) {
     throw new Error(getErrorMessage(result, fallback));
   }
 
@@ -41,33 +41,43 @@ export const getAllocationRuns = async () => {
     "Failed to fetch allocation runs."
   );
 
-  return Array.isArray(data)
-    ? data.filter((run) => run && typeof run === "object")
-    : [];
+  if (Array.isArray(data)) return data;
+
+  return Array.isArray(data?.data) ? data.data : [];
 };
 
 // GET /api/allocation-runs/:runId
 export const getAllocationRunById = async (runId) => {
-  const response = await fetch(`${BASE_URL}/${runId}`, {
+  if (!runId) {
+    throw new Error("Allocation run ID is required.");
+  }
+
+  const data = await fetch(`${BASE_URL}/${runId}`, {
     method: "GET",
     credentials: "include",
   });
 
   return handleResponse(
-    response,
+    data,
     "Failed to fetch allocation run details."
   );
 };
 
 // POST /api/allocation-runs
 export const createAllocationRun = async (selectionPeriodId) => {
+  if (!selectionPeriodId) {
+    throw new Error("Please select a selection period.");
+  }
+
   const response = await fetch(BASE_URL, {
     method: "POST",
     credentials: "include",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ selectionPeriodId }),
+    body: JSON.stringify({
+      selectionPeriodId,
+    }),
   });
 
   return handleResponse(
@@ -78,9 +88,16 @@ export const createAllocationRun = async (selectionPeriodId) => {
 
 // POST /api/allocation-runs/:runId/execute
 export const executeAllocationRun = async (runId) => {
+  if (!runId) {
+    throw new Error("Allocation run ID is required.");
+  }
+
   const response = await fetch(`${BASE_URL}/${runId}/execute`, {
     method: "POST",
     credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+    },
   });
 
   return handleResponse(
@@ -93,37 +110,43 @@ export const executeAllocationRun = async (runId) => {
 export const getSelectionPeriods = async (filters = {}) => {
   const queryParams = new URLSearchParams();
 
-  Object.entries(filters).forEach(([key, value]) => {
-    if (value !== undefined && value !== null && value !== "") {
-      queryParams.append(key, value);
+  if (filters.academicYearId) {
+    queryParams.append("academicYearId", filters.academicYearId);
+  }
+
+  if (filters.status) {
+    queryParams.append("status", filters.status);
+  }
+
+  if (filters.type) {
+    queryParams.append("type", filters.type);
+  }
+
+  queryParams.append("page", filters.page || 1);
+  queryParams.append("limit", filters.limit || 100);
+
+  const response = await fetch(
+    `${SELECTION_PERIOD_URL}?${queryParams.toString()}`,
+    {
+      method: "GET",
+      credentials: "include",
     }
-  });
-
-  const queryString = queryParams.toString();
-
-  const url = `${SELECTION_PERIOD_URL}${
-    queryString ? `?${queryString}` : ""
-  }`;
-
-  const response = await fetch(url, {
-    method: "GET",
-    credentials: "include",
-  });
+  );
 
   const data = await handleResponse(
     response,
     "Failed to fetch selection periods."
   );
 
-  return Array.isArray(data?.data)
-    ? data.data
-    : Array.isArray(data)
-      ? data
-      : [];
+  return Array.isArray(data?.data) ? data.data : [];
 };
 
 // GET /api/allocation-results/runs/:allocationRunId/results
 export const getAllocationResultsByRunId = async (allocationRunId) => {
+  if (!allocationRunId) {
+    throw new Error("Allocation run ID is required.");
+  }
+
   const response = await fetch(
     `${ALLOCATION_RESULTS_URL}/runs/${allocationRunId}/results`,
     {
@@ -143,6 +166,10 @@ export const submitAllocationRun = async (
   allocationRunId,
   comment = ""
 ) => {
+  if (!allocationRunId) {
+    throw new Error("Allocation run ID is required.");
+  }
+
   const response = await fetch(
     `${SUBMISSION_URL}/allocation-runs/${allocationRunId}/submit`,
     {
@@ -163,6 +190,10 @@ export const submitAllocationRun = async (
 
 // GET /api/allocation-submissions/allocation-runs/:allocationRunId/submissions
 export const getAllocationSubmissions = async (allocationRunId) => {
+  if (!allocationRunId) {
+    throw new Error("Allocation run ID is required.");
+  }
+
   const response = await fetch(
     `${SUBMISSION_URL}/allocation-runs/${allocationRunId}/submissions`,
     {
@@ -179,6 +210,10 @@ export const getAllocationSubmissions = async (allocationRunId) => {
 
 // GET /api/allocation-submissions/:submissionId
 export const getAllocationSubmissionById = async (submissionId) => {
+  if (!submissionId) {
+    throw new Error("Submission ID is required.");
+  }
+
   const response = await fetch(
     `${SUBMISSION_URL}/${submissionId}`,
     {
@@ -215,8 +250,10 @@ export const getAllAllocationSubmissions = async () => {
 
   historyRequests.forEach((request, index) => {
     if (request.status === "fulfilled") {
-      const { allocationRun, submissions: runSubmissions } =
-        request.value;
+      const {
+        allocationRun,
+        submissions: runSubmissions,
+      } = request.value;
 
       runSubmissions.forEach((submission) => {
         submissions.push({
@@ -227,7 +264,9 @@ export const getAllAllocationSubmissions = async () => {
     } else {
       failedRuns.push({
         allocationRunId: allocationRuns[index].id,
-        message: request.reason?.message || "Failed to load submissions.",
+        message:
+          request.reason?.message ||
+          "Failed to load submissions.",
       });
     }
   });

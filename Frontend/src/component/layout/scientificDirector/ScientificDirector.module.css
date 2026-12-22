@@ -1,6 +1,6 @@
 
 /* =========================
-   Main Layout
+   MAIN LAYOUT
 ========================= */
 
 .scientificDirectorLayout {
@@ -18,39 +18,41 @@
 }
 
 /* =========================
-   Sidebar
+   SIDEBAR
 ========================= */
 
 .scientificDirectorSidebar {
   width: 260px;
   min-width: 260px;
   height: 100vh;
-  min-height: 100vh;
   align-self: flex-start;
   position: sticky;
   top: 0;
+  z-index: 10;
 
   background: var(--primary-color);
   color: var(--text-white);
-  padding: 25px 18px;
+  padding: 20px 14px;
 
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
 }
 
 /* =========================
-   University Branding
+   UNIVERSITY BRANDING
 ========================= */
 
 .scientificDirectorBrand {
   display: flex;
-  flex-direction: row;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   position: relative;
-  padding-bottom: 25px;
+  padding-bottom: 20px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
@@ -64,10 +66,12 @@
 
 .brandInfo {
   min-width: 0;
+  flex: 1;
 }
 
 .brandInfo h2 {
   font-size: 19px;
+  line-height: 1.25;
   margin: 0 0 5px;
   color: var(--text-white);
 }
@@ -75,37 +79,38 @@
 .brandInfo span {
   display: block;
   font-size: 11px;
-  line-height: 1.5;
   color: rgba(255, 255, 255, 0.75);
 }
 
 /* =========================
-   Navigation
+   NAVIGATION
 ========================= */
 
 .scientificDirectorNavigation {
-  margin-top: 30px;
+  margin-top: 22px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
 }
 
 .navLink {
   display: flex;
   align-items: center;
   gap: 13px;
-  padding: 13px;
+  min-height: 46px;
+  padding: 11px 12px;
   border-radius: var(--radius-sm);
+
   color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
   font-size: 14px;
+
   transition: background 0.2s ease, color 0.2s ease;
 }
 
-.navLink span {
-  font-size: 19px;
-  min-width: 20px;
-  text-align: center;
+.navLink svg,
+.navParent svg {
+  flex-shrink: 0;
 }
 
 .navLink:hover {
@@ -124,23 +129,145 @@
 }
 
 /* =========================
-   Logout
+   DROPDOWN GROUPS
+========================= */
+
+.navGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.navParent {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 12px;
+
+  border: none;
+  border-radius: var(--radius-sm);
+
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.navParent:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-white);
+}
+
+.navParentActive {
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+.navParentLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.navChevron {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.navChevronOpen {
+  transform: rotate(180deg);
+}
+
+/* =========================
+   NESTED NAVIGATION
+========================= */
+
+.nestedNavigation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  padding-left: 16px;
+
+  transition:
+    max-height 0.4s ease,
+    opacity 0.3s ease,
+    visibility 0.4s ease;
+}
+
+.nestedNavigationOpen {
+  max-height: 300px;
+  opacity: 1;
+  visibility: visible;
+}
+
+.nestedNavLink {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 9px 12px;
+
+  border-left: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 12.5px;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    padding-left 0.3s ease;
+}
+
+.nestedNavLink:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-white);
+  padding-left: 16px;
+}
+
+.nestedActive {
+  background: rgba(255, 255, 255, 0.14);
+  border-left-color: var(--text-white);
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+/* =========================
+   LOGOUT
 ========================= */
 
 .scientificDirectorLogout {
   margin-top: auto;
+  min-height: 46px;
+
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
+
   padding: 13px;
   border: none;
   border-radius: var(--radius-sm);
+
   background: var(--danger-color);
   color: var(--text-white);
+
   cursor: pointer;
   font-family: inherit;
   font-size: 14px;
+
   transition: background 0.2s ease;
 }
 
@@ -149,26 +276,29 @@
 }
 
 /* =========================
-   Main Area
+   MAIN AREA
 ========================= */
 
 .scientificDirectorMain {
   flex: 1;
   min-width: 0;
+  width: 0;
 }
 
 /* =========================
-   Header
+   HEADER
 ========================= */
 
 .scientificDirectorHeader {
   min-height: var(--navbar-height);
   background: var(--bg-primary);
   padding: 0 30px;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 15px;
+
   border-bottom: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
 }
@@ -190,7 +320,7 @@
 }
 
 /* =========================
-   Scientific Director Profile
+   PROFILE
 ========================= */
 
 .scientificDirectorProfile {
@@ -206,29 +336,34 @@
   background: var(--primary-color);
   color: var(--text-white);
   border-radius: 50%;
+
   display: grid;
   place-items: center;
   font-weight: bold;
 }
 
-.scientificDirectorProfile strong,
-.scientificDirectorProfile span {
+.profileInfo {
+  min-width: 0;
+}
+
+.profileInfo strong,
+.profileInfo span {
   display: block;
 }
 
-.scientificDirectorProfile strong {
+.profileInfo strong {
   color: var(--primary-color);
   font-size: 13px;
 }
 
-.scientificDirectorProfile span {
+.profileInfo span {
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: 11px;
   margin-top: 3px;
 }
 
 /* =========================
-   Page Content
+   PAGE CONTENT
 ========================= */
 
 .scientificDirectorContent {
@@ -239,7 +374,7 @@
 }
 
 /* =========================
-   Mobile Controls
+   MOBILE CONTROLS
 ========================= */
 
 .sidebarToggle,
@@ -256,14 +391,18 @@
 }
 
 /* =========================
-   Tablet
+   TABLET
 ========================= */
 
-@media (max-width: 1024px) {
+@media (max-width: 1024px) and (min-width: 769px) {
   .scientificDirectorSidebar {
     width: 230px;
     min-width: 230px;
-    padding: 22px 14px;
+    padding: 18px 12px;
+  }
+
+  .brandInfo h2 {
+    font-size: 17px;
   }
 
   .scientificDirectorContent {
@@ -276,12 +415,15 @@
 }
 
 /* =========================
-   Mobile Sidebar
+   MOBILE DRAWER
 ========================= */
 
 @media (max-width: 768px) {
   .scientificDirectorLayout {
-    overflow-x: hidden;
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: clip;
   }
 
   .scientificDirectorSidebar {
@@ -289,47 +431,83 @@
     top: 0;
     left: 0;
     bottom: 0;
-    width: 270px;
-    min-width: 270px;
+
+    width: min(290px, 86vw);
+    min-width: 0;
+    height: 100vh;
     height: 100dvh;
-    min-height: 0;
+
     z-index: 1001;
 
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform 0.32s ease, visibility 0.32s ease;
 
     overflow-y: auto;
-    padding: 25px 18px;
+    overscroll-behavior: contain;
+    padding: 20px 14px;
+
     box-shadow: var(--shadow-md);
   }
 
   .sidebarOpen {
     transform: translateX(0);
+    visibility: visible;
   }
 
   .sidebarToggle {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
     color: var(--primary-color);
-    font-size: 25px;
-    padding: 5px;
+    border-radius: var(--radius-sm);
+  }
+
+  .sidebarToggle:hover {
+    background: var(--bg-secondary);
   }
 
   .sidebarClose {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
     position: absolute;
-    top: 0;
+    top: 4px;
     right: 0;
+
     color: var(--text-white);
-    font-size: 28px;
+    border-radius: var(--radius-sm);
+  }
+
+  .sidebarClose:hover {
+    background: rgba(255, 255, 255, 0.12);
   }
 
   .sidebarOverlay {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.45);
+
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+
+    background: rgba(0, 0, 0, 0.5);
     z-index: 1000;
+
+    cursor: pointer;
+    animation: overlayFadeIn 0.25s ease;
   }
 
   .scientificDirectorMain {
@@ -338,6 +516,10 @@
   }
 
   .scientificDirectorHeader {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
     min-height: 70px;
     padding: 0 18px;
     gap: 12px;
@@ -348,44 +530,61 @@
   }
 
   .scientificDirectorContent {
+    width: 100%;
+    max-width: none;
     padding: 22px 18px;
+  }
+
+  .navLink,
+  .navParent {
+    min-height: 48px;
+  }
+
+  .nestedNavLink {
+    min-height: 43px;
+    font-size: 13px;
+  }
+
+  .scientificDirectorLogout {
+    min-height: 48px;
   }
 }
 
 /* =========================
-   Small Mobile
+   SMALL MOBILE
 ========================= */
 
 @media (max-width: 480px) {
   .scientificDirectorHeader {
-    min-height: 65px;
-    padding: 0 12px;
-    gap: 8px;
+    min-height: 64px;
+    padding: 0 10px;
+    gap: 7px;
   }
 
   .sidebarToggle {
-    font-size: 23px;
-    padding: 3px;
+    width: 40px;
+    height: 42px;
   }
 
   .headerTitle h3 {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .headerTitle p {
     font-size: 10px;
+    margin-top: 3px;
   }
 
   .scientificDirectorProfile {
     gap: 7px;
   }
 
-  .scientificDirectorProfile strong {
-    font-size: 10px;
+  .profileInfo strong {
+    font-size: 11px;
   }
 
-  .scientificDirectorProfile span {
-    font-size: 8px;
+  .profileInfo span {
+    font-size: 9px;
   }
 
   .scientificDirectorAvatar {
@@ -399,26 +598,106 @@
   }
 
   .scientificDirectorSidebar {
-    width: min(270px, 85vw);
-    min-width: 0;
+    width: min(285px, 88vw);
+    padding: 18px 13px;
+  }
+
+  .scientificDirectorBrand {
+    gap: 10px;
+    padding-bottom: 17px;
+  }
+
+  .scientificDirectorLogo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brandInfo h2 {
+    font-size: 17px;
+  }
+
+  .scientificDirectorNavigation {
+    margin-top: 18px;
+    gap: 6px;
+  }
+
+  .navLink,
+  .navParent {
+    min-height: 48px;
+    font-size: 13px;
+  }
+
+  .nestedNavLink {
+    min-height: 44px;
+    font-size: 12px;
   }
 }
 
 /* =========================
-   Very Small Mobile
+   VERY SMALL MOBILE
 ========================= */
 
 @media (max-width: 350px) {
-  .scientificDirectorProfile strong {
+  .scientificDirectorHeader {
+    gap: 4px;
+    padding: 0 7px;
+  }
+
+  .sidebarToggle {
+    width: 36px;
+  }
+
+  .headerTitle h3 {
+    font-size: 13px;
+  }
+
+  .headerTitle p {
     font-size: 9px;
   }
 
-  .scientificDirectorHeader {
-    gap: 5px;
-    padding: 0 8px;
+  .profileInfo strong {
+    font-size: 10px;
+  }
+
+  .profileInfo span {
+    font-size: 8px;
+  }
+
+  .scientificDirectorAvatar {
+    width: 29px;
+    height: 29px;
   }
 
   .scientificDirectorContent {
     padding: 15px 8px;
+  }
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .nestedNavigation,
+  .nestedNavLink,
+  .navChevron,
+  .scientificDirectorSidebar,
+  .sidebarOverlay {
+    transition: none;
+    animation: none;
   }
 }

@@ -1,15 +1,157 @@
 
-import { useState } from "react";
-import { Outlet, NavLink, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import {
+  Outlet,
+  NavLink,
+  useNavigate,
+  useLocation,
+} from "react-router-dom";
+
+import {
+  LayoutDashboard,
+  Building2,
+  Users,
+  GraduationCap,
+  CalendarDays,
+  ClipboardList,
+  History,
+  Award,
+  Megaphone,
+  Settings,
+  LogOut,
+  Menu,
+  X,
+  ChevronDown,
+} from "lucide-react";
 
 import { authClient } from "../../../lib/auth-client";
 import Logo from "../../../assets/images/Logo.jpeg";
 
 import styles from "./ScientificDirector.module.css";
 
+const navigationItems = [
+  {
+    label: "Dashboard",
+    path: "/scientific-director/dashboard",
+    icon: LayoutDashboard,
+    end: true,
+  },
+  {
+    label: "Announcements",
+    path: "/scientific-director/announcements",
+    icon: Megaphone,
+  },
+  {
+    label: "Settings",
+    path: "/scientific-director/settings",
+    icon: Settings,
+  },
+];
+
+const academicItems = [
+  {
+    label: "Departments",
+    path: "/scientific-director/departments",
+  },
+  {
+    label: "Department Heads",
+    path: "/scientific-director/department-heads",
+  },
+  {
+    label: "Students",
+    path: "/scientific-director/students",
+  },
+];
+
+const selectionItems = [
+  {
+    label: "Selection Periods",
+    path: "/scientific-director/selection-periods",
+  },
+];
+
+const allocationItems = [
+  {
+    label: "Submission Management",
+    path: "/scientific-director/allocation-submissions",
+  },
+  {
+    label: "Review History",
+    path: "/scientific-director/allocation-review-history",
+  },
+  {
+    label: "Final Allocations",
+    path: "/scientific-director/final-allocations",
+  },
+];
+
 function ScientificDirectorLayout() {
-  const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [academicOpen, setAcademicOpen] = useState(false);
+  const [selectionOpen, setSelectionOpen] = useState(false);
+  const [allocationOpen, setAllocationOpen] = useState(false);
+
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const isAcademicActive = location.pathname.startsWith(
+    "/scientific-director/departments"
+  ) ||
+    location.pathname.startsWith(
+      "/scientific-director/department-heads"
+    ) ||
+    location.pathname.startsWith(
+      "/scientific-director/students"
+    );
+
+  const isSelectionActive = location.pathname.startsWith(
+    "/scientific-director/selection-periods"
+  );
+
+  const isAllocationActive =
+    location.pathname.startsWith(
+      "/scientific-director/allocation-submissions"
+    ) ||
+    location.pathname.startsWith(
+      "/scientific-director/allocation-review-history"
+    ) ||
+    location.pathname.startsWith(
+      "/scientific-director/final-allocations"
+    );
+
+  useEffect(() => {
+    if (isAcademicActive) setAcademicOpen(true);
+    if (isSelectionActive) setSelectionOpen(true);
+    if (isAllocationActive) setAllocationOpen(true);
+  }, [isAcademicActive, isSelectionActive, isAllocationActive]);
+
+  useEffect(() => {
+    if (!sidebarOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setSidebarOpen(false);
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [sidebarOpen]);
+
+  useEffect(() => {
+    setSidebarOpen(false);
+  }, [location.pathname]);
+
+  const closeSidebar = () => {
+    setSidebarOpen(false);
+  };
 
   const handleLogout = async () => {
     try {
@@ -20,73 +162,67 @@ function ScientificDirectorLayout() {
         return;
       }
 
+      closeSidebar();
       navigate("/login", { replace: true });
     } catch (error) {
       console.error("Logout failed:", error);
     }
   };
 
-  const closeSidebar = () => {
-    setSidebarOpen(false);
+  const renderNavigationLink = (item) => {
+    const Icon = item.icon;
+
+    return (
+      <NavLink
+        key={item.path}
+        to={item.path}
+        end={item.end}
+        onClick={closeSidebar}
+        className={({ isActive }) =>
+          `${styles.navLink} ${isActive ? styles.active : ""}`
+        }
+      >
+        <Icon size={19} />
+        <span>{item.label}</span>
+      </NavLink>
+    );
   };
 
-  const navigationItems = [
-    {
-      path: "/scientific-director/dashboard",
-      icon: "▦",
-      label: "Dashboard",
-    },
-    {
-      path: "/scientific-director/selection-periods",
-      icon: "◷",
-      label: "Selection Periods",
-    },
-    {
-      path: "/scientific-director/departments",
-      icon: "♙",
-      label: "Departments",
-    },
-    {
-      path: "/scientific-director/department-heads",
-      icon: "▤",
-      label: "Department Heads",
-    },
-    {
-      path: "/scientific-director/students",
-      icon: "♟",
-      label: "Students",
-    },
-    {
-      path: "/scientific-director/announcements",
-      icon: "▣",
-      label: "Announcements",
-    },
-    {
-      path: "/scientific-director/settings",
-      icon: "⚙",
-      label: "Settings",
-    },
-  ];
+  const renderNestedLinks = (items) =>
+    items.map((item) => (
+      <NavLink
+        key={item.path}
+        to={item.path}
+        onClick={closeSidebar}
+        className={({ isActive }) =>
+          `${styles.nestedNavLink} ${
+            isActive ? styles.nestedActive : ""
+          }`
+        }
+      >
+        <span>{item.label}</span>
+      </NavLink>
+    ));
 
   return (
     <div className={styles.scientificDirectorLayout}>
-      {/* Mobile Overlay */}
       {sidebarOpen && (
-        <div
+        <button
+          type="button"
           className={styles.sidebarOverlay}
           onClick={closeSidebar}
-          aria-hidden="true"
+          aria-label="Close navigation menu"
+          tabIndex={-1}
         />
       )}
 
-      {/* Scientific Director Sidebar */}
       <aside
         id="scientific-director-sidebar"
         className={`${styles.scientificDirectorSidebar} ${
           sidebarOpen ? styles.sidebarOpen : ""
         }`}
+        aria-label="Scientific Director navigation"
       >
-        {/* Branding */}
         <div className={styles.scientificDirectorBrand}>
           <img
             src={Logo}
@@ -105,54 +241,154 @@ function ScientificDirectorLayout() {
             onClick={closeSidebar}
             aria-label="Close sidebar"
           >
-            ×
+            <X size={22} />
           </button>
         </div>
 
-        {/* Navigation */}
         <nav className={styles.scientificDirectorNavigation}>
-          {navigationItems.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              end={item.path === "/scientific-director/dashboard"}
-              onClick={closeSidebar}
-              className={({ isActive }) =>
-                `${styles.navLink} ${
-                  isActive ? styles.active : ""
-                }`
+          {renderNavigationLink(navigationItems[0])}
+
+          {/* Academic Management */}
+          <div className={styles.navGroup}>
+            <button
+              type="button"
+              className={`${styles.navParent} ${
+                isAcademicActive ? styles.navParentActive : ""
+              }`}
+              onClick={() =>
+                setAcademicOpen((previous) => !previous)
               }
+              aria-expanded={academicOpen}
+              aria-controls="academic-navigation"
             >
-              <span>{item.icon}</span>
-              {item.label}
-            </NavLink>
-          ))}
+              <Building2 size={19} />
+
+              <span className={styles.navParentLabel}>
+                Academic
+              </span>
+
+              <ChevronDown
+                size={17}
+                className={`${styles.navChevron} ${
+                  academicOpen ? styles.navChevronOpen : ""
+                }`}
+              />
+            </button>
+
+            <div
+              id="academic-navigation"
+              className={`${styles.nestedNavigation} ${
+                academicOpen ? styles.nestedNavigationOpen : ""
+              }`}
+              aria-hidden={!academicOpen}
+              inert={!academicOpen}
+            >
+              {renderNestedLinks(academicItems)}
+            </div>
+          </div>
+
+          {/* Selection Management */}
+          <div className={styles.navGroup}>
+            <button
+              type="button"
+              className={`${styles.navParent} ${
+                isSelectionActive ? styles.navParentActive : ""
+              }`}
+              onClick={() =>
+                setSelectionOpen((previous) => !previous)
+              }
+              aria-expanded={selectionOpen}
+              aria-controls="selection-navigation"
+            >
+              <CalendarDays size={19} />
+
+              <span className={styles.navParentLabel}>
+                Selection
+              </span>
+
+              <ChevronDown
+                size={17}
+                className={`${styles.navChevron} ${
+                  selectionOpen ? styles.navChevronOpen : ""
+                }`}
+              />
+            </button>
+
+            <div
+              id="selection-navigation"
+              className={`${styles.nestedNavigation} ${
+                selectionOpen ? styles.nestedNavigationOpen : ""
+              }`}
+              aria-hidden={!selectionOpen}
+              inert={!selectionOpen}
+            >
+              {renderNestedLinks(selectionItems)}
+            </div>
+          </div>
+
+          {/* Allocation Management */}
+          <div className={styles.navGroup}>
+            <button
+              type="button"
+              className={`${styles.navParent} ${
+                isAllocationActive ? styles.navParentActive : ""
+              }`}
+              onClick={() =>
+                setAllocationOpen((previous) => !previous)
+              }
+              aria-expanded={allocationOpen}
+              aria-controls="allocation-navigation"
+            >
+              <ClipboardList size={19} />
+
+              <span className={styles.navParentLabel}>
+                Allocation
+              </span>
+
+              <ChevronDown
+                size={17}
+                className={`${styles.navChevron} ${
+                  allocationOpen ? styles.navChevronOpen : ""
+                }`}
+              />
+            </button>
+
+            <div
+              id="allocation-navigation"
+              className={`${styles.nestedNavigation} ${
+                allocationOpen ? styles.nestedNavigationOpen : ""
+              }`}
+              aria-hidden={!allocationOpen}
+              inert={!allocationOpen}
+            >
+              {renderNestedLinks(allocationItems)}
+            </div>
+          </div>
+
+          {navigationItems.slice(1).map(renderNavigationLink)}
         </nav>
 
-        {/* Logout */}
         <button
           type="button"
           className={styles.scientificDirectorLogout}
           onClick={handleLogout}
         >
-          <span>↪</span>
-          Logout
+          <LogOut size={19} />
+          <span>Logout</span>
         </button>
       </aside>
 
-      {/* Main Content */}
       <main className={styles.scientificDirectorMain}>
-        {/* Header */}
         <header className={styles.scientificDirectorHeader}>
           <button
             type="button"
             className={styles.sidebarToggle}
-            onClick={() => setSidebarOpen((prev) => !prev)}
-            aria-label="Toggle sidebar"
+            onClick={() => setSidebarOpen((previous) => !previous)}
+            aria-label={sidebarOpen ? "Close menu" : "Open menu"}
             aria-expanded={sidebarOpen}
             aria-controls="scientific-director-sidebar"
           >
-            {sidebarOpen ? "✕" : "☰"}
+            {sidebarOpen ? <X size={23} /> : <Menu size={23} />}
           </button>
 
           <div className={styles.headerTitle}>
@@ -160,18 +396,16 @@ function ScientificDirectorLayout() {
             <p>Wollega University</p>
           </div>
 
-          {/* Profile */}
           <div className={styles.scientificDirectorProfile}>
             <div className={styles.scientificDirectorAvatar}>S</div>
 
-            <div>
+            <div className={styles.profileInfo}>
               <strong>Scientific Director</strong>
               <span>SCIENTIFIC DIRECTOR</span>
             </div>
           </div>
         </header>
 
-        {/* Page Content */}
         <section className={styles.scientificDirectorContent}>
           <Outlet />
         </section>

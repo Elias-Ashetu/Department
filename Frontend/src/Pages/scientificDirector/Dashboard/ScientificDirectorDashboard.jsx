@@ -1,209 +1,405 @@
 
-import { Link } from "react-router-dom";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import {
   Building2,
   Users,
   GraduationCap,
-  Clock,
-  ArrowUpRight,
-  ClipboardList,
-  Megaphone,
-  Activity,
-  UserCheck,
+  CalendarDays,
+  ClipboardCheck,
+  History,
+  Award,
+  ArrowRight,
+  RefreshCw,
+  AlertCircle,
 } from "lucide-react";
 
-import styles from "./ScientificDirectorDashboard.module.css";
+import { getSelectionPeriods } from "../../../services/scientificDirector/selectionPeriodService";
 
-const statistics = [
-  {
-    title: "Total Departments",
-    value: "—",
-    description: "Departments under academic oversight",
-    icon: Building2,
-    color: "blue",
-  },
-  {
-    title: "Total Students",
-    value: "—",
-    description: "Students across departments",
-    icon: GraduationCap,
-    color: "green",
-  },
-  {
-    title: "Department Heads",
-    value: "—",
-    description: "Assigned department heads",
-    icon: UserCheck,
-    color: "purple",
-  },
-  {
-    title: "Pending Reviews",
-    value: "—",
-    description: "Academic reviews awaiting attention",
-    icon: Clock,
-    color: "orange",
-  },
-];
+import styles from "./ScientificDirectorDashboard.module.css";
 
 const quickLinks = [
   {
     title: "Departments",
-    description: "Monitor academic departments and their activities.",
+    description: "Manage university departments.",
     icon: Building2,
     path: "/scientific-director/departments",
   },
   {
     title: "Department Heads",
-    description: "Review department head assignments and information.",
+    description: "Manage department head assignments.",
     icon: Users,
     path: "/scientific-director/department-heads",
   },
   {
-    title: "Student Records",
-    description: "Monitor student information and academic progress.",
+    title: "Students",
+    description: "View student information.",
     icon: GraduationCap,
     path: "/scientific-director/students",
   },
   {
-    title: "Announcements",
-    description: "View and manage important academic announcements.",
-    icon: Megaphone,
-    path: "/scientific-director/announcements",
+    title: "Selection Periods",
+    description: "Create and manage selection periods.",
+    icon: CalendarDays,
+    path: "/scientific-director/selection-periods",
+  },
+  {
+    title: "Submission Management",
+    description: "Review coordinator allocation submissions.",
+    icon: ClipboardCheck,
+    path: "/scientific-director/allocation-submissions",
+  },
+  {
+    title: "Review History",
+    description: "Access allocation review records.",
+    icon: History,
+    path: "/scientific-director/allocation-review-history",
+  },
+  {
+    title: "Final Allocations",
+    description: "Manage approved final allocation versions.",
+    icon: Award,
+    path: "/scientific-director/final-allocations",
   },
 ];
 
-function ScientificDirectorDashboard() {
-  return (
-    <div className={styles.dashboard}>
+const statusLabels = {
+  DRAFT: "Draft",
+  UPCOMING: "Upcoming",
+  OPEN: "Open",
+  CLOSED: "Closed",
+  COMPLETED: "Completed",
+  CANCELLED: "Cancelled",
+};
 
-      {/* Page Header */}
-      <div className={styles.pageHeader}>
+const formatDate = (date) => {
+  if (!date) return "Not set";
+
+  const parsedDate = new Date(date);
+
+  if (Number.isNaN(parsedDate.getTime())) return "Not set";
+
+  return parsedDate.toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+};
+
+function ScientificDirectorDashboard() {
+  const navigate = useNavigate();
+
+  const [periods, setPeriods] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // ========================================
+  // FETCH SELECTION PERIODS
+  // ========================================
+
+  const fetchPeriods = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const response = await getSelectionPeriods({});
+
+      // Backend response:
+      // response.data.data = selection periods
+      // response.data.pagination = pagination
+
+      const periodsData = Array.isArray(response?.data?.data)
+        ? response.data.data
+        : Array.isArray(response?.data)
+          ? response.data
+          : [];
+
+      setPeriods(periodsData);
+    } catch (err) {
+      setError(
+        err.message || "Unable to load selection periods."
+      );
+
+      setPeriods([]);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchPeriods();
+  }, [fetchPeriods]);
+
+  // ========================================
+  // SELECTION PERIOD STATISTICS
+  // ========================================
+
+  const periodCounts = useMemo(() => ({
+    total: periods.length,
+
+    active: periods.filter(
+      (period) => period.status === "OPEN"
+    ).length,
+
+    upcoming: periods.filter(
+      (period) => period.status === "UPCOMING"
+    ).length,
+
+    completed: periods.filter(
+      (period) => period.status === "COMPLETED"
+    ).length,
+  }), [periods]);
+
+  // ========================================
+  // RECENT SELECTION PERIODS
+  // ========================================
+
+  const recentPeriods = useMemo(() => {
+    return [...periods]
+      .sort((a, b) => {
+        const dateA = new Date(
+          a.createdAt || a.preferenceStartDate || 0
+        );
+
+        const dateB = new Date(
+          b.createdAt || b.preferenceStartDate || 0
+        );
+
+        return dateB - dateA;
+      })
+      .slice(0, 5);
+  }, [periods]);
+
+  // ========================================
+  // RENDER
+  // ========================================
+
+  return (
+    <main className={styles.page}>
+      {/* WELCOME SECTION */}
+
+      <section className={styles.welcomeSection}>
         <div>
+          <span className={styles.eyebrow}>
+            SCIENTIFIC DIRECTOR
+          </span>
+
           <h1>Dashboard</h1>
+
           <p>
-            Welcome to the Scientific Director's Office.
-            Monitor academic departments, student progress,
-            and university academic activities.
+            Monitor academic selection activities and manage
+            the department placement process.
           </p>
         </div>
 
-        <div className={styles.directorBadge}>
-          <Building2 size={17} />
-          <span>Scientific Director</span>
-        </div>
-      </div>
+        <button
+          type="button"
+          className={styles.refreshButton}
+          onClick={fetchPeriods}
+          disabled={loading}
+        >
+          <RefreshCw
+            size={16}
+            className={loading ? styles.spinning : ""}
+          />
+          Refresh
+        </button>
+      </section>
 
-      {/* Statistics */}
-      <section className={styles.statisticsSection}>
-        <div className={styles.sectionHeader}>
+      {/* STATISTICS */}
+
+      <section className={styles.statsGrid}>
+        <div className={styles.statItem}>
+          <div className={styles.statIcon}>
+            <CalendarDays size={21} />
+          </div>
+
           <div>
-            <h2>Academic Overview</h2>
-            <p>
-              Overview of departments, students, and academic administration.
-            </p>
+            <span>Total Selection Periods</span>
+            <strong>
+              {loading ? "—" : periodCounts.total}
+            </strong>
           </div>
         </div>
 
-        <div className={styles.statisticsGrid}>
-          {statistics.map((item) => {
-            const Icon = item.icon;
+        <div className={styles.statItem}>
+          <div className={`${styles.statIcon} ${styles.activeIcon}`}>
+            <ClipboardCheck size={21} />
+          </div>
 
-            return (
-              <div
-                key={item.title}
-                className={styles.statCard}
-              >
-                <div className={styles.statTop}>
-                  <div
-                    className={`${styles.statIcon} ${styles[item.color]}`}
-                  >
-                    <Icon size={21} />
-                  </div>
-                </div>
+          <div>
+            <span>Open Periods</span>
+            <strong>
+              {loading ? "—" : periodCounts.active}
+            </strong>
+          </div>
+        </div>
 
-                <div className={styles.statInfo}>
-                  <h3>{item.value}</h3>
-                  <p>{item.title}</p>
-                  <span>{item.description}</span>
-                </div>
-              </div>
-            );
-          })}
+        <div className={styles.statItem}>
+          <div className={`${styles.statIcon} ${styles.upcomingIcon}`}>
+            <CalendarDays size={21} />
+          </div>
+
+          <div>
+            <span>Upcoming Periods</span>
+            <strong>
+              {loading ? "—" : periodCounts.upcoming}
+            </strong>
+          </div>
+        </div>
+
+        <div className={styles.statItem}>
+          <div className={`${styles.statIcon} ${styles.completedIcon}`}>
+            <Award size={21} />
+          </div>
+
+          <div>
+            <span>Completed Periods</span>
+            <strong>
+              {loading ? "—" : periodCounts.completed}
+            </strong>
+          </div>
         </div>
       </section>
 
-      {/* Quick Access */}
-      <section className={styles.quickAccessSection}>
+      {/* QUICK ACCESS */}
+
+      <section className={styles.contentSection}>
         <div className={styles.sectionHeader}>
           <div>
             <h2>Quick Access</h2>
-            <p>
-              Access frequently used academic management features.
-            </p>
+            <p>Navigate to your management activities.</p>
           </div>
         </div>
 
-        <div className={styles.quickAccessGrid}>
+        <div className={styles.quickLinksGrid}>
           {quickLinks.map((item) => {
             const Icon = item.icon;
 
             return (
-              <Link
+              <button
+                type="button"
                 key={item.title}
-                to={item.path}
-                className={styles.quickAccessCard}
+                className={styles.quickLink}
+                onClick={() => navigate(item.path)}
               >
-                <div className={styles.quickAccessIcon}>
-                  <Icon size={22} />
-                </div>
+                <span className={styles.quickLinkIcon}>
+                  <Icon size={20} />
+                </span>
 
-                <div className={styles.quickAccessInfo}>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </div>
+                <span className={styles.quickLinkContent}>
+                  <strong>{item.title}</strong>
+                  <small>{item.description}</small>
+                </span>
 
-                <ArrowUpRight
-                  size={19}
-                  className={styles.arrowIcon}
+                <ArrowRight
+                  size={17}
+                  className={styles.quickLinkArrow}
                 />
-              </Link>
+              </button>
             );
           })}
         </div>
       </section>
 
-      {/* Recent Activities */}
-      <section className={styles.activitySection}>
+      {/* RECENT SELECTION PERIODS */}
+
+      <section className={styles.contentSection}>
         <div className={styles.sectionHeader}>
           <div>
-            <h2>Recent Activities</h2>
+            <h2>Recent Selection Periods</h2>
             <p>
-              Recent academic and departmental activities.
+              Latest selection periods available in the system.
             </p>
           </div>
 
-          <Activity
-            size={20}
-            className={styles.activityHeaderIcon}
-          />
+          <button
+            type="button"
+            className={styles.viewAllButton}
+            onClick={() =>
+              navigate("/scientific-director/selection-periods")
+            }
+          >
+            View all <ArrowRight size={15} />
+          </button>
         </div>
 
-        <div className={styles.emptyActivity}>
-          <div className={styles.emptyActivityIcon}>
-            <ClipboardList size={27} />
+        {error && (
+          <div className={styles.errorMessage}>
+            <AlertCircle size={18} />
+            <span>{error}</span>
+
+            <button type="button" onClick={fetchPeriods}>
+              Try again
+            </button>
           </div>
+        )}
 
-          <h3>No Recent Activities</h3>
+        {!error && loading && (
+          <div className={styles.emptyState}>
+            Loading selection periods...
+          </div>
+        )}
 
-          <p>
-            Academic and departmental activities will appear
-            here when new records, reviews, or updates are available.
-          </p>
-        </div>
+        {!error && !loading && recentPeriods.length === 0 && (
+          <div className={styles.emptyState}>
+            <CalendarDays size={25} />
+
+            <strong>No selection periods found</strong>
+
+            <span>
+              Create a selection period to get started.
+            </span>
+
+            <button
+              type="button"
+              onClick={() =>
+                navigate(
+                  "/scientific-director/selection-periods/create"
+                )
+              }
+            >
+              Create Selection Period
+            </button>
+          </div>
+        )}
+
+        {!loading && recentPeriods.length > 0 && (
+          <div className={styles.periodList}>
+            {recentPeriods.map((period) => (
+              <div
+                className={styles.periodRow}
+                key={period.id}
+              >
+                <div className={styles.periodInfo}>
+                  <strong>
+                    {period.name || "Unnamed selection period"}
+                  </strong>
+
+                  <span>
+                    {period.type || "Selection"} ·{" "}
+                    {formatDate(period.preferenceStartDate)}
+                  </span>
+                </div>
+
+                <span
+                  className={`${styles.status} ${
+                    styles[
+                      (period.status || "draft").toLowerCase()
+                    ]
+                  }`}
+                >
+                  {statusLabels[period.status] ||
+                    period.status ||
+                    "Unknown"}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
-
-    </div>
+    </main>
   );
 }
 

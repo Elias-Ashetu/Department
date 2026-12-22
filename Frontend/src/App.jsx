@@ -89,6 +89,7 @@ import AllocationRunDetails from "./Pages/coordinator/allocationRunDetails/Alloc
 import AllocationExecutionResults from "./Pages/coordinator/allocationRunResults/AllocationExecutionResults.jsx";
 import AllocationSubmissions from "./Pages/coordinator/allocationSubmissions/allocationSubmissions/AllocationSubmissions.jsx";
 import SubmissionDetails from "./Pages/coordinator/allocationSubmissions/submissionDetails/SubmissionDetails.jsx";
+import FinalAllocations from "./Pages/scientificDirector/finalAllocations/FinalAllocations";
 // ==========================================
 // DEPARTMENT HEAD PAGES
 // ==========================================
@@ -107,7 +108,10 @@ import SelectionPeriod from "./Pages/scientificDirector/selectionPeriod/Selectio
 import CreateSelectionPeriod from "./Pages/scientificDirector/createSelectionPeriod/CreateSelectionPeriod.jsx";
 import SelectionPeriodDetails from "./Pages/scientificDirector/selectionPeriodDetails/SelectionPeriodDetails.jsx";
 import EditSelectionPeriod from "./Pages/scientificDirector/editSelectionPeriod/EditSelectionPeriod.jsx";
-
+import AllocationSubmission from "./Pages/scientificDirector/allocationSubmissions/AllocationSubmissions.jsx";
+import AllocationSubmissionDetails from "./Pages/scientificDirector/allocationSubmissions/AllocationSubmissionDetails";
+import AllocationReviewHistory from "./Pages/scientificDirector/allocationReviewHistory/AllocationReviewHistory";
+import FinalAllocationVersionDetails from "./Pages/scientificDirector/finalAllocations/FinalAllocationVersionDetails";
 // ==========================================
 // STUDENT PAGES
 // ==========================================
@@ -303,6 +307,30 @@ export function App() {
           <Route
             path="selection-periods/:id/edit"
             element={<EditSelectionPeriod />}
+          />
+          <Route
+            path="/scientific-director/allocation-submissions"
+            element={<AllocationSubmission />}
+          />
+          <Route
+            path="/scientific-director/allocation-submissions/:submissionId"
+            element={<AllocationSubmissionDetails />}
+          />
+          <Route
+            path="allocation-submissions/:submissionId"
+            element={<AllocationSubmissionDetails />}
+          />
+          <Route
+            path="/scientific-director/allocation-review-history"
+            element={<AllocationReviewHistory />}
+          />
+          <Route
+            path="/scientific-director/final-allocations"
+            element={<FinalAllocations />}
+          />
+          <Route
+            path="/scientific-director/final-allocations/:versionId"
+            element={<FinalAllocationVersionDetails />}
           />
         </Route>
       </Route>
