@@ -10,18 +10,15 @@ import {
 import {
   LayoutDashboard,
   Building2,
-  Users,
-  GraduationCap,
   CalendarDays,
   ClipboardList,
-  History,
-  Award,
   Megaphone,
   Settings,
   LogOut,
   Menu,
   X,
   ChevronDown,
+  SlidersHorizontal,
 } from "lucide-react";
 
 import { authClient } from "../../../lib/auth-client";
@@ -70,6 +67,24 @@ const selectionItems = [
   },
 ];
 
+const scoringItems = [
+  {
+    label: "Configuration",
+    path: "/scientific-director/scoring-configurations",
+    end: true,
+  },
+  {
+    label: "Create Configuration",
+    path: "/scientific-director/scoring-configurations/create",
+    end: true,
+  },
+  {
+    label: "Configuration Summary",
+    path: "/scientific-director/scoring-configurations/summary",
+    end: true,
+  },
+];
+
 const allocationItems = [
   {
     label: "Submission Management",
@@ -89,14 +104,16 @@ function ScientificDirectorLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [academicOpen, setAcademicOpen] = useState(false);
   const [selectionOpen, setSelectionOpen] = useState(false);
+  const [scoringOpen, setScoringOpen] = useState(false);
   const [allocationOpen, setAllocationOpen] = useState(false);
 
   const navigate = useNavigate();
   const location = useLocation();
 
-  const isAcademicActive = location.pathname.startsWith(
-    "/scientific-director/departments"
-  ) ||
+  const isAcademicActive =
+    location.pathname.startsWith(
+      "/scientific-director/departments"
+    ) ||
     location.pathname.startsWith(
       "/scientific-director/department-heads"
     ) ||
@@ -106,6 +123,10 @@ function ScientificDirectorLayout() {
 
   const isSelectionActive = location.pathname.startsWith(
     "/scientific-director/selection-periods"
+  );
+
+  const isScoringActive = location.pathname.startsWith(
+    "/scientific-director/scoring-configurations"
   );
 
   const isAllocationActive =
@@ -122,8 +143,14 @@ function ScientificDirectorLayout() {
   useEffect(() => {
     if (isAcademicActive) setAcademicOpen(true);
     if (isSelectionActive) setSelectionOpen(true);
+    if (isScoringActive) setScoringOpen(true);
     if (isAllocationActive) setAllocationOpen(true);
-  }, [isAcademicActive, isSelectionActive, isAllocationActive]);
+  }, [
+    isAcademicActive,
+    isSelectionActive,
+    isScoringActive,
+    isAllocationActive,
+  ]);
 
   useEffect(() => {
     if (!sidebarOpen) return;
@@ -193,6 +220,7 @@ function ScientificDirectorLayout() {
       <NavLink
         key={item.path}
         to={item.path}
+        end={item.end}
         onClick={closeSidebar}
         className={({ isActive }) =>
           `${styles.nestedNavLink} ${
@@ -326,6 +354,45 @@ function ScientificDirectorLayout() {
             </div>
           </div>
 
+          {/* Scoring Configuration */}
+          <div className={styles.navGroup}>
+            <button
+              type="button"
+              className={`${styles.navParent} ${
+                isScoringActive ? styles.navParentActive : ""
+              }`}
+              onClick={() =>
+                setScoringOpen((previous) => !previous)
+              }
+              aria-expanded={scoringOpen}
+              aria-controls="scoring-navigation"
+            >
+              <SlidersHorizontal size={19} />
+
+              <span className={styles.navParentLabel}>
+                Scoring Config
+              </span>
+
+              <ChevronDown
+                size={17}
+                className={`${styles.navChevron} ${
+                  scoringOpen ? styles.navChevronOpen : ""
+                }`}
+              />
+            </button>
+
+            <div
+              id="scoring-navigation"
+              className={`${styles.nestedNavigation} ${
+                scoringOpen ? styles.nestedNavigationOpen : ""
+              }`}
+              aria-hidden={!scoringOpen}
+              inert={!scoringOpen}
+            >
+              {renderNestedLinks(scoringItems)}
+            </div>
+          </div>
+
           {/* Allocation Management */}
           <div className={styles.navGroup}>
             <button
@@ -383,7 +450,9 @@ function ScientificDirectorLayout() {
           <button
             type="button"
             className={styles.sidebarToggle}
-            onClick={() => setSidebarOpen((previous) => !previous)}
+            onClick={() =>
+              setSidebarOpen((previous) => !previous)
+            }
             aria-label={sidebarOpen ? "Close menu" : "Open menu"}
             aria-expanded={sidebarOpen}
             aria-controls="scientific-director-sidebar"

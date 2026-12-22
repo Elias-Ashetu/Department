@@ -113,6 +113,15 @@ import AllocationSubmissionDetails from "./Pages/scientificDirector/allocationSu
 import AllocationReviewHistory from "./Pages/scientificDirector/allocationReviewHistory/AllocationReviewHistory";
 import FinalAllocationVersionDetails from "./Pages/scientificDirector/finalAllocations/FinalAllocationVersionDetails";
 // ==========================================
+//  SCORING CONFIGURATION
+// ==========================================
+import ScoringConfiguration from "./Pages/scientificDirector/scoringConfiguration/ScoringConfiguration.jsx";
+import CreateScoringConfig from "./Pages/scientificDirector/scoringConfiguration/createScoringConfig/CreateScoringConfig.jsx";
+import ScoringConfigDetails from "./Pages/scientificDirector/scoringConfiguration/scoringConfigDetails/ScoringConfigDetails.jsx";
+import UpdateScoringConfig from "./Pages/scientificDirector/scoringConfiguration/updateScoringConfig/UpdateScoringConfig.jsx";
+import ScoringConfigSummary from "./Pages/scientificDirector/scoringConfiguration/scoringConfigSummary/ScoringConfigSummary.jsx";
+
+// ==========================================
 // STUDENT PAGES
 // ==========================================
 import StudentDashboard from "./Pages/student/Dashboard/StudentDashboard.jsx";
@@ -331,6 +340,38 @@ export function App() {
           <Route
             path="/scientific-director/final-allocations/:versionId"
             element={<FinalAllocationVersionDetails />}
+          />
+         
+          {/* SCORING CONFIGURATION */}
+
+          <Route
+            path="scoring-configurations"
+            element={<ScoringConfiguration />}
+          />
+
+          <Route
+            path="scoring-configurations/create"
+            element={<CreateScoringConfig />}
+          />
+
+          <Route
+            path="scoring-configurations/summary"
+            element={<ScoringConfigSummary />}
+          />
+
+          <Route
+            path="scoring-configurations/:selectionPeriodId"
+            element={<ScoringConfigDetails />}
+          />
+
+          <Route
+            path="scoring-configurations/:selectionPeriodId/edit"
+            element={<UpdateScoringConfig />}
+          />
+
+          <Route
+            path="scoring-configurations/:selectionPeriodId/summary"
+            element={<ScoringConfigSummary />}
           />
         </Route>
       </Route>
