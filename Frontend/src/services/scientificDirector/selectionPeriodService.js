@@ -25,7 +25,11 @@ const request = async (url, options = {}) => {
         result.message ||
         "Something went wrong. Please try again.";
 
-      throw new Error(errorMessage);
+      const error = new Error(errorMessage);
+      error.status = response.status;
+      error.data = result;
+
+      throw error;
     }
 
     return result;
@@ -79,9 +83,16 @@ export const createSelectionPeriod = (periodData) => {
 
 /**
  * Update a selection period
- * Only DRAFT and UPCOMING are editable.
+ *
+ * PATCH /api/selection-periods/:id
+ *
+ * Only DRAFT and UPCOMING selection periods can be updated.
  */
 export const updateSelectionPeriod = (id, periodData) => {
+  if (!id) {
+    throw new Error("Selection period ID is required.");
+  }
+
   return request(`${BASE_URL}/${id}`, {
     method: "PATCH",
     body: JSON.stringify(periodData),

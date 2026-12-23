@@ -29,15 +29,12 @@
   position: sticky;
   top: 0;
   z-index: 10;
-
   background: var(--primary-color);
   color: var(--text-white);
   padding: 20px 14px;
-
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -101,13 +98,10 @@
   gap: 13px;
   min-height: 46px;
   padding: 11px 12px;
-
   border-radius: var(--radius-sm);
-
   color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
   font-size: 14px;
-
   transition:
     background 0.2s ease,
     color 0.2s ease;
@@ -146,12 +140,9 @@
 .navGroupHeader {
   width: 100%;
   min-height: 46px;
-
   display: flex;
   align-items: center;
-
   border-radius: var(--radius-sm);
-
   transition:
     background 0.2s ease,
     color 0.2s ease;
@@ -170,19 +161,14 @@
   flex: 1;
   min-width: 0;
   min-height: 46px;
-
   display: flex;
   align-items: center;
   gap: 13px;
-
   padding: 11px 0 11px 12px;
-
   border-radius: var(--radius-sm);
-
   color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
   font-size: 14px;
-
   transition:
     background 0.2s ease,
     color 0.2s ease;
@@ -205,19 +191,14 @@
   width: 38px;
   min-width: 38px;
   height: 42px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border: none;
   border-radius: var(--radius-sm);
-
   background: transparent;
   color: rgba(255, 255, 255, 0.9);
-
   cursor: pointer;
-
   transition: background 0.2s ease;
 }
 
@@ -242,14 +223,11 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-
   max-height: 0;
   overflow: hidden;
   opacity: 0;
   visibility: hidden;
-
   padding-left: 16px;
-
   transition:
     max-height 0.55s ease-in-out,
     opacity 0.4s ease-in-out,
@@ -257,7 +235,7 @@
 }
 
 .nestedNavigationOpen {
-  max-height: 240px;
+  max-height: 420px;
   opacity: 1;
   visibility: visible;
 }
@@ -269,22 +247,23 @@
 .subNavLink {
   display: flex;
   align-items: center;
-
+  gap: 9px;
   min-height: 40px;
   padding: 9px 12px;
-
   border-left: 2px solid rgba(255, 255, 255, 0.2);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-
   color: rgba(255, 255, 255, 0.75);
   text-decoration: none;
   font-size: 12.5px;
-
   transition:
     background 0.3s ease,
     color 0.3s ease,
     border-color 0.3s ease,
     padding-left 0.3s ease;
+}
+
+.subNavLink svg {
+  flex-shrink: 0;
 }
 
 .subNavLink:hover {
@@ -307,24 +286,18 @@
 .coordinatorLogout {
   margin-top: auto;
   min-height: 46px;
-
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-
   padding: 13px;
-
   border: none;
   border-radius: var(--radius-sm);
-
   background: var(--danger-color);
   color: var(--text-white);
-
   cursor: pointer;
   font-family: inherit;
   font-size: 14px;
-
   transition: background 0.2s ease;
 }
 
@@ -350,12 +323,10 @@
   min-height: var(--navbar-height);
   background: var(--bg-primary);
   padding: 0 30px;
-
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-
   border-bottom: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
 }
@@ -390,11 +361,9 @@
 .coordinatorAvatar {
   width: 38px;
   height: 38px;
-
   background: var(--primary-color);
   color: var(--text-white);
   border-radius: 50%;
-
   display: grid;
   place-items: center;
   font-weight: bold;
@@ -489,25 +458,19 @@
     top: 0;
     left: 0;
     bottom: 0;
-
     width: min(290px, 86vw);
     min-width: 0;
     height: 100vh;
     height: 100dvh;
-
     z-index: 1001;
-
     transform: translateX(-105%);
     visibility: hidden;
-
     transition:
       transform 0.32s ease,
       visibility 0.32s ease;
-
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 20px 14px;
-
     box-shadow: var(--shadow-md);
   }
 
@@ -521,11 +484,9 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-
     width: 44px;
     height: 44px;
     padding: 0;
-
     color: var(--primary-color);
     border-radius: var(--radius-sm);
   }
@@ -538,14 +499,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 40px;
     height: 40px;
-
     position: absolute;
     top: 4px;
     right: 0;
-
     color: var(--text-white);
     border-radius: var(--radius-sm);
   }
@@ -558,15 +516,12 @@
     display: block;
     position: fixed;
     inset: 0;
-
     width: 100%;
     height: 100%;
     padding: 0;
     border: none;
-
     background: rgba(0, 0, 0, 0.5);
     z-index: 1000;
-
     cursor: pointer;
     animation: overlayFadeIn 0.25s ease;
   }
@@ -580,7 +535,6 @@
     position: sticky;
     top: 0;
     z-index: 100;
-
     min-height: 70px;
     padding: 0 18px;
     gap: 12px;

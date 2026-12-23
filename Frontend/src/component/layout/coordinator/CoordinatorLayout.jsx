@@ -18,6 +18,13 @@ import {
   Menu,
   X,
   ChevronDown,
+  ListChecks,
+  Workflow,
+  Building2,
+  AlertTriangle,
+  FileCheck2,
+  History,
+  BarChart3,
 } from "lucide-react";
 
 import { authClient } from "../../../lib/auth-client";
@@ -64,6 +71,45 @@ const allocationItems = [
   },
 ];
 
+const allocationWorkflowItems = [
+  {
+    label: "Workflow Overview",
+    path: "/coordinator/allocation-workflow",
+    end: true,
+    icon: Workflow,
+  },
+  {
+    label: "Department Config",
+    path: "/coordinator/allocation-workflow/department-configurations",
+    end: true,
+    icon: Building2,
+  },
+  {
+    label: "Failed Allocation Runs",
+    path: "/coordinator/allocation-workflow/failed-runs",
+    end: true,
+    icon: AlertTriangle,
+  },
+  {
+    label: "Submission Overview",
+    path: "/coordinator/allocation-workflow/submissions",
+    end: true,
+    icon: FileCheck2,
+  },
+  {
+    label: "Publication History",
+    path: "/coordinator/allocation-workflow/publication-history",
+    end: true,
+    icon: History,
+  },
+  {
+    label: "Allocation Statistics",
+    path: "/coordinator/allocation-statistics",
+    end: true,
+    icon: BarChart3,
+  },
+];
+
 function CoordinatorLayout() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -72,6 +118,7 @@ function CoordinatorLayout() {
   const [studentsOpen, setStudentsOpen] = useState(false);
   const [academicOpen, setAcademicOpen] = useState(false);
   const [allocationOpen, setAllocationOpen] = useState(false);
+  const [workflowOpen, setWorkflowOpen] = useState(false);
 
   const { data: sessionData, isPending } = authClient.useSession();
 
@@ -88,6 +135,10 @@ function CoordinatorLayout() {
   const isAllocationActive =
     location.pathname.startsWith("/coordinator/allocation-runs") ||
     location.pathname.startsWith("/coordinator/allocation-submissions");
+
+  const isWorkflowActive =
+    location.pathname.startsWith("/coordinator/allocation-workflow") ||
+    location.pathname.startsWith("/coordinator/allocation-statistics");
 
   useEffect(() => {
     if (!isPending && !sessionData) {
@@ -107,7 +158,16 @@ function CoordinatorLayout() {
     if (isAllocationActive) {
       setAllocationOpen(true);
     }
-  }, [isStudentsActive, isAcademicActive, isAllocationActive]);
+
+    if (isWorkflowActive) {
+      setWorkflowOpen(true);
+    }
+  }, [
+    isStudentsActive,
+    isAcademicActive,
+    isAllocationActive,
+    isWorkflowActive,
+  ]);
 
   useEffect(() => {
     setSidebarOpen(false);
@@ -260,9 +320,7 @@ function CoordinatorLayout() {
               <button
                 type="button"
                 className={styles.submenuToggle}
-                onClick={() =>
-                  setStudentsOpen((previous) => !previous)
-                }
+                onClick={() => setStudentsOpen((previous) => !previous)}
                 aria-expanded={studentsOpen}
                 aria-controls="coordinator-students-submenu"
                 aria-label={
@@ -292,6 +350,19 @@ function CoordinatorLayout() {
             </div>
           </div>
 
+          {/* Student Preferences */}
+          <NavLink
+            to="/coordinator/student-preferences"
+            end
+            onClick={closeSidebar}
+            className={({ isActive }) =>
+              `${styles.navLink} ${isActive ? styles.active : ""}`
+            }
+          >
+            <ListChecks size={19} />
+            <span>Student Preferences</span>
+          </NavLink>
+
           {/* Academic Records */}
           <div className={styles.navGroup}>
             <div
@@ -316,9 +387,7 @@ function CoordinatorLayout() {
               <button
                 type="button"
                 className={styles.submenuToggle}
-                onClick={() =>
-                  setAcademicOpen((previous) => !previous)
-                }
+                onClick={() => setAcademicOpen((previous) => !previous)}
                 aria-expanded={academicOpen}
                 aria-controls="coordinator-academic-submenu"
                 aria-label={
@@ -372,9 +441,7 @@ function CoordinatorLayout() {
               <button
                 type="button"
                 className={styles.submenuToggle}
-                onClick={() =>
-                  setAllocationOpen((previous) => !previous)
-                }
+                onClick={() => setAllocationOpen((previous) => !previous)}
                 aria-expanded={allocationOpen}
                 aria-controls="coordinator-allocation-submenu"
                 aria-label={
@@ -401,6 +468,60 @@ function CoordinatorLayout() {
               inert={!allocationOpen}
             >
               {renderSubmenuLinks(allocationItems)}
+            </div>
+          </div>
+
+          {/* Allocation Workflow */}
+          <div className={styles.navGroup}>
+            <div
+              className={`${styles.navGroupHeader} ${
+                isWorkflowActive ? styles.navGroupHeaderActive : ""
+              }`}
+            >
+              <NavLink
+                to="/coordinator/allocation-workflow"
+                end
+                onClick={closeSidebar}
+                className={({ isActive }) =>
+                  `${styles.navParentLink} ${
+                    isActive ? styles.navParentLinkActive : ""
+                  }`
+                }
+              >
+                <Workflow size={19} />
+                <span>Allocation Workflow</span>
+              </NavLink>
+
+              <button
+                type="button"
+                className={styles.submenuToggle}
+                onClick={() => setWorkflowOpen((previous) => !previous)}
+                aria-expanded={workflowOpen}
+                aria-controls="coordinator-workflow-submenu"
+                aria-label={
+                  workflowOpen
+                    ? "Collapse Allocation Workflow"
+                    : "Expand Allocation Workflow"
+                }
+              >
+                <ChevronDown
+                  size={17}
+                  className={`${styles.navChevron} ${
+                    workflowOpen ? styles.navChevronOpen : ""
+                  }`}
+                />
+              </button>
+            </div>
+
+            <div
+              id="coordinator-workflow-submenu"
+              className={`${styles.nestedNavigation} ${
+                workflowOpen ? styles.nestedNavigationOpen : ""
+              }`}
+              aria-hidden={!workflowOpen}
+              inert={!workflowOpen}
+            >
+              {renderSubmenuLinks(allocationWorkflowItems)}
             </div>
           </div>
 
