@@ -123,7 +123,14 @@ import AllocationSubmissionDetails from "./Pages/scientificDirector/allocationSu
 import AllocationReviewHistory from "./Pages/scientificDirector/allocationReviewHistory/AllocationReviewHistory";
 import FinalAllocations from "./Pages/scientificDirector/finalAllocations/FinalAllocations";
 import FinalAllocationVersionDetails from "./Pages/scientificDirector/finalAllocations/FinalAllocationVersionDetails";
-
+import DepartmentReportsOverview from 
+"./Pages/scientificDirector/departmentReports/DepartmentReportsOverview.jsx";
+import DepartmentAllocationReport from 
+"./Pages/scientificDirector/departmentReports/departmentReportsOverview/DepartmentAllocationReport.jsx";
+import DepartmentCapacityReport from 
+"./Pages/scientificDirector/departmentReports/departmentCapacityReport/DepartmentCapacityReport.jsx";
+import DepartmentDetailReport from 
+"./Pages/scientificDirector/departmentReports/departmentDetailReport/DepartmentDetailReport.jsx";
 // Scoring Configuration
 import ScoringConfiguration from "./Pages/scientificDirector/scoringConfiguration/ScoringConfiguration.jsx";
 import CreateScoringConfig from "./Pages/scientificDirector/scoringConfiguration/createScoringConfig/CreateScoringConfig.jsx";
@@ -386,6 +393,22 @@ export function App() {
             path="scoring-configurations/:selectionPeriodId/summary"
             element={<ScoringConfigSummary />}
           />
+          <Route
+  path="department-reports"
+  element={<DepartmentReportsOverview />}
+/>
+<Route
+  path="department-reports/allocation"
+  element={<DepartmentAllocationReport />}
+/>
+<Route
+  path="department-reports/capacity"
+  element={<DepartmentCapacityReport />}
+/>
+<Route
+  path="department-reports/department/:departmentId"
+  element={<DepartmentDetailReport />}
+/>
         </Route>
       </Route>
 

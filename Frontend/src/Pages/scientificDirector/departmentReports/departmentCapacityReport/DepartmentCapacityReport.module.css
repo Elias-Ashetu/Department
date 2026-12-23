@@ -1,0 +1,767 @@
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  width: 100%;
+  padding-bottom: 2rem;
+  color: var(--text-primary, #172033);
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.heading {
+  min-width: 0;
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #0785a0;
+  font-size: 0.82rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.backButton:hover {
+  color: #005d75;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--secondary, #009fbd);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.heading h1 {
+  margin: 0;
+  color: var(--primary, #0d2b3a);
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.heading p {
+  max-width: 720px;
+  margin: 0.55rem 0 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.refreshButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 0.55rem;
+  min-height: 40px;
+  padding: 0.6rem 1rem;
+  border: 1px solid #d7e1e7;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--primary, #0d2b3a);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.refreshButton:hover:not(:disabled) {
+  border-color: var(--secondary, #009fbd);
+  color: var(--secondary, #009fbd);
+}
+
+.refreshButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error */
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid #f0caca;
+  border-radius: 9px;
+  background: #fff8f8;
+  color: #b42318;
+  font-size: 0.85rem;
+}
+
+.errorBanner span {
+  flex: 1;
+  min-width: 0;
+}
+
+.errorBanner button {
+  border: none;
+  background: transparent;
+  color: #b42318;
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+/* Selection period */
+
+.filterSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.15rem;
+  border: 1px solid #e5ebef;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.filterHeading h2,
+.sectionHeading h2,
+.occupancyHeader h2 {
+  margin: 0;
+  color: var(--primary, #0d2b3a);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.filterHeading p,
+.sectionHeading p,
+.occupancyHeader p {
+  margin: 0.35rem 0 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.periodField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 520px;
+}
+
+.periodField label {
+  color: #536273;
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+
+.periodField select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.5rem 2rem 0.5rem 0.65rem;
+  border: 1px solid #dce5ea;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--primary, #0d2b3a);
+  font: inherit;
+  font-size: 0.86rem;
+  outline: none;
+}
+
+.periodField select:focus {
+  border-color: var(--secondary, #009fbd);
+  box-shadow: 0 0 0 3px rgba(0, 159, 189, 0.1);
+}
+
+.periodField select:disabled {
+  background: #f6f8f9;
+  cursor: not-allowed;
+}
+
+.periodMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.periodType,
+.periodStatus {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.periodType {
+  background: #e8f4f7;
+  color: #087d98;
+}
+
+.periodStatus {
+  background: #f0f5f7;
+  color: #536273;
+}
+
+.closed,
+.completed {
+  background: #e8f6ee;
+  color: #16804a;
+}
+
+.open {
+  background: #e8f4f7;
+  color: #087d98;
+}
+
+.upcoming {
+  background: #fff5e5;
+  color: #b7791f;
+}
+
+.cancelled {
+  background: #fff0f0;
+  color: #b42318;
+}
+
+.academicYear {
+  color: var(--text-secondary, #64748b);
+  font-size: 0.78rem;
+}
+
+/* Published version */
+
+.reportContext {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid #dcebe3;
+  border-radius: 9px;
+  background: #f7fcf9;
+}
+
+.reportContext > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.contextLabel {
+  color: #64748b;
+  font-size: 0.74rem;
+}
+
+.reportContext strong {
+  color: var(--primary, #0d2b3a);
+  font-size: 0.9rem;
+}
+
+.publishedStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #16804a;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* Summary */
+
+.summarySection,
+.departmentSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.summaryCard {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  min-height: 112px;
+  padding: 1.05rem;
+  border: 1px solid #e5ebef;
+  border-radius: 10px;
+  background: #fff;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.summaryCard:hover {
+  border-color: #c5dce4;
+  transform: translateY(-2px);
+}
+
+.summaryIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  border-radius: 10px;
+  background: #e8f4f7;
+  color: #087d98;
+}
+
+.capacityIcon {
+  background: #e8f6ee;
+  color: #16804a;
+}
+
+.allocatedIcon {
+  background: #edf3ff;
+  color: #4169a8;
+}
+
+.remainingIcon {
+  background: #fff5e5;
+  color: #b7791f;
+}
+
+.summaryContent {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.25rem;
+}
+
+.summaryContent > span {
+  color: var(--text-secondary, #64748b);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.summaryContent strong {
+  color: var(--primary, #0d2b3a);
+  font-size: 1.55rem;
+  font-weight: 750;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryContent small {
+  color: #8794a2;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+/* Overall occupancy */
+
+.occupancySection {
+  padding: 1.25rem;
+  border: 1px solid #e5ebef;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.occupancyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.occupancyValue {
+  color: var(--primary, #0d2b3a);
+  font-size: 1.55rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressTrack,
+.miniProgressTrack {
+  overflow: hidden;
+  height: 10px;
+  border-radius: 20px;
+  background: #edf1f4;
+}
+
+.progressTrack {
+  margin-top: 1.15rem;
+}
+
+.progressFill,
+.miniProgressFill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.low {
+  background: #0d91b0;
+}
+
+.medium {
+  background: #d69a32;
+}
+
+.high {
+  background: #16804a;
+}
+
+.full {
+  background: #0b6840;
+}
+
+.progressLegend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+  color: var(--text-secondary, #64748b);
+  font-size: 0.76rem;
+}
+
+.progressLegend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.allocatedDot,
+.remainingDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.allocatedDot {
+  background: #16804a;
+}
+
+.remainingDot {
+  background: #cbd5df;
+}
+
+/* Department table */
+
+.departmentCount {
+  color: #64748b;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.tableToolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: min(100%, 380px);
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border: 1px solid #dce5ea;
+  border-radius: 8px;
+  background: #fff;
+  color: #8492a0;
+}
+
+.searchBox:focus-within {
+  border-color: var(--secondary, #009fbd);
+  box-shadow: 0 0 0 3px rgba(0, 159, 189, 0.08);
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--primary, #0d2b3a);
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.searchBox input::placeholder {
+  color: #98a4af;
+}
+
+.tableContainer {
+  overflow-x: auto;
+  width: 100%;
+  border: 1px solid #e5ebef;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  padding: 0.9rem 1rem;
+  background: #f7f9fa;
+  color: #536273;
+  font-size: 0.73rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.9rem 1rem;
+  border-top: 1px solid #edf1f4;
+  color: #536273;
+  font-size: 0.79rem;
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background: #fbfdfe;
+}
+
+/* Clickable department rows */
+
+.clickableRow {
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.table tbody .clickableRow:hover {
+  background: #edf7fa;
+}
+
+.clickableRow:focus-visible {
+  outline: 2px solid var(--secondary, #009fbd);
+  outline-offset: -2px;
+  background: #edf7fa;
+}
+
+.numericCell {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.departmentName {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 140px;
+}
+
+.departmentName strong {
+  color: var(--primary, #0d2b3a);
+  font-size: 0.8rem;
+  font-weight: 650;
+  transition: color 0.18s ease;
+}
+
+.clickableRow:hover .departmentName strong {
+  color: var(--secondary, #009fbd);
+}
+
+.departmentName span {
+  color: #8794a2;
+  font-size: 0.72rem;
+}
+
+.tableOccupancy {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 120px;
+}
+
+.miniProgressTrack {
+  flex: 1;
+  min-width: 45px;
+  height: 7px;
+}
+
+.tableOccupancy > span {
+  min-width: 42px;
+  color: #536273;
+  font-size: 0.72rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.departmentStatus {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.active {
+  background: #e8f6ee;
+  color: #16804a;
+}
+
+.inactive {
+  background: #fff0f0;
+  color: #b42318;
+}
+
+/* Loading and empty states */
+
+.loadingState,
+.emptyTable,
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 3rem 1.5rem;
+  border: 1px solid #e5ebef;
+  border-radius: 10px;
+  background: #fff;
+  color: #8794a2;
+  text-align: center;
+}
+
+.loadingState {
+  flex-direction: row;
+  min-height: 150px;
+  font-size: 0.85rem;
+}
+
+.emptyTable h3,
+.emptyState h2 {
+  margin: 0;
+  color: var(--primary, #0d2b3a);
+  font-size: 0.95rem;
+}
+
+.emptyTable p,
+.emptyState p {
+  max-width: 440px;
+  margin: 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .summaryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    gap: 1.3rem;
+  }
+
+  .pageHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .refreshButton {
+    align-self: flex-start;
+  }
+
+  .summaryGrid {
+    gap: 0.7rem;
+  }
+
+  .summaryCard {
+    min-height: 100px;
+    padding: 0.85rem;
+    gap: 0.6rem;
+  }
+
+  .summaryIcon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .summaryContent strong {
+    font-size: 1.35rem;
+  }
+
+  .occupancySection {
+    padding: 1rem;
+  }
+
+  .occupancyHeader {
+    align-items: flex-start;
+  }
+
+  .occupancyValue {
+    font-size: 1.3rem;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+  }
+
+  .tableToolbar {
+    justify-content: stretch;
+  }
+
+  .searchBox {
+    width: 100%;
+  }
+
+  .reportContext {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .summaryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .summaryCard {
+    min-height: 85px;
+  }
+
+  .periodMeta {
+    align-items: flex-start;
+  }
+
+  .progressLegend {
+    flex-direction: column;
+  }
+}

@@ -9,7 +9,6 @@ import {
 
 import {
   LayoutDashboard,
-  Building2,
   CalendarDays,
   ClipboardList,
   Megaphone,
@@ -19,6 +18,7 @@ import {
   X,
   ChevronDown,
   SlidersHorizontal,
+  FileBarChart,
 } from "lucide-react";
 
 import { authClient } from "../../../lib/auth-client";
@@ -34,6 +34,15 @@ const navigationItems = [
     end: true,
   },
   {
+    label: "Department Report",
+    path: "/scientific-director/department-reports",
+    icon: FileBarChart,
+    end: true,
+  },
+];
+
+const bottomNavigationItems = [
+  {
     label: "Announcements",
     path: "/scientific-director/announcements",
     icon: Megaphone,
@@ -42,21 +51,6 @@ const navigationItems = [
     label: "Settings",
     path: "/scientific-director/settings",
     icon: Settings,
-  },
-];
-
-const academicItems = [
-  {
-    label: "Departments",
-    path: "/scientific-director/departments",
-  },
-  {
-    label: "Department Heads",
-    path: "/scientific-director/department-heads",
-  },
-  {
-    label: "Students",
-    path: "/scientific-director/students",
   },
 ];
 
@@ -102,24 +96,12 @@ const allocationItems = [
 
 function ScientificDirectorLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [academicOpen, setAcademicOpen] = useState(false);
   const [selectionOpen, setSelectionOpen] = useState(false);
   const [scoringOpen, setScoringOpen] = useState(false);
   const [allocationOpen, setAllocationOpen] = useState(false);
 
   const navigate = useNavigate();
   const location = useLocation();
-
-  const isAcademicActive =
-    location.pathname.startsWith(
-      "/scientific-director/departments"
-    ) ||
-    location.pathname.startsWith(
-      "/scientific-director/department-heads"
-    ) ||
-    location.pathname.startsWith(
-      "/scientific-director/students"
-    );
 
   const isSelectionActive = location.pathname.startsWith(
     "/scientific-director/selection-periods"
@@ -141,12 +123,10 @@ function ScientificDirectorLayout() {
     );
 
   useEffect(() => {
-    if (isAcademicActive) setAcademicOpen(true);
     if (isSelectionActive) setSelectionOpen(true);
     if (isScoringActive) setScoringOpen(true);
     if (isAllocationActive) setAllocationOpen(true);
   }, [
-    isAcademicActive,
     isSelectionActive,
     isScoringActive,
     isAllocationActive,
@@ -274,46 +254,8 @@ function ScientificDirectorLayout() {
         </div>
 
         <nav className={styles.scientificDirectorNavigation}>
-          {renderNavigationLink(navigationItems[0])}
-
-          {/* Academic Management */}
-          <div className={styles.navGroup}>
-            <button
-              type="button"
-              className={`${styles.navParent} ${
-                isAcademicActive ? styles.navParentActive : ""
-              }`}
-              onClick={() =>
-                setAcademicOpen((previous) => !previous)
-              }
-              aria-expanded={academicOpen}
-              aria-controls="academic-navigation"
-            >
-              <Building2 size={19} />
-
-              <span className={styles.navParentLabel}>
-                Academic
-              </span>
-
-              <ChevronDown
-                size={17}
-                className={`${styles.navChevron} ${
-                  academicOpen ? styles.navChevronOpen : ""
-                }`}
-              />
-            </button>
-
-            <div
-              id="academic-navigation"
-              className={`${styles.nestedNavigation} ${
-                academicOpen ? styles.nestedNavigationOpen : ""
-              }`}
-              aria-hidden={!academicOpen}
-              inert={!academicOpen}
-            >
-              {renderNestedLinks(academicItems)}
-            </div>
-          </div>
+          {/* Main Navigation */}
+          {navigationItems.map(renderNavigationLink)}
 
           {/* Selection Management */}
           <div className={styles.navGroup}>
@@ -432,7 +374,10 @@ function ScientificDirectorLayout() {
             </div>
           </div>
 
-          {navigationItems.slice(1).map(renderNavigationLink)}
+          {/* Bottom Navigation */}
+          <div className={styles.sidebarBottomNavigation}>
+            {bottomNavigationItems.map(renderNavigationLink)}
+          </div>
         </nav>
 
         <button
@@ -466,7 +411,9 @@ function ScientificDirectorLayout() {
           </div>
 
           <div className={styles.scientificDirectorProfile}>
-            <div className={styles.scientificDirectorAvatar}>S</div>
+            <div className={styles.scientificDirectorAvatar}>
+              S
+            </div>
 
             <div className={styles.profileInfo}>
               <strong>Scientific Director</strong>

@@ -1,0 +1,614 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  width: 100%;
+  padding-bottom: 2rem;
+  color: var(--text-primary, #172033);
+}
+
+/* Header */
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.heading {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  color: var(--secondary, #009fbd);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heading h1 {
+  margin: 0;
+  color: var(--primary, #0d2b3a);
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.heading p {
+  max-width: 700px;
+  margin: 0.55rem 0 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.refreshButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 40px;
+  padding: 0.6rem 1rem;
+  border: 1px solid #d7e1e7;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--primary, #0d2b3a);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.refreshButton:hover:not(:disabled) {
+  border-color: var(--secondary, #009fbd);
+  color: var(--secondary, #009fbd);
+}
+
+.refreshButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error */
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid #f0caca;
+  border-radius: 9px;
+  background: #fff8f8;
+  color: #b42318;
+  font-size: 0.85rem;
+}
+
+.errorBanner span {
+  flex: 1;
+  min-width: 0;
+}
+
+.errorBanner button {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: #b42318;
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+/* Section headings */
+
+.sectionHeading,
+.summaryHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sectionHeading h2,
+.summaryHeading h2 {
+  margin: 0;
+  color: var(--primary, #0d2b3a);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.sectionHeading p,
+.summaryHeading p {
+  margin: 0.35rem 0 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+/* University overview */
+
+.summarySection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.globalLabel {
+  flex-shrink: 0;
+  padding: 0.4rem 0.7rem;
+  border-radius: 20px;
+  background: #edf5f7;
+  color: #087d98;
+  font-size: 0.7rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.summaryCard {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+  min-height: 112px;
+  padding: 1.1rem;
+  border: 1px solid #e5ebef;
+  border-radius: 11px;
+  background: #fff;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.summaryCard:hover {
+  border-color: #c5dce4;
+  transform: translateY(-2px);
+}
+
+.summaryIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 10px;
+  background: #e8f4f7;
+  color: #087d98;
+}
+
+.successIcon {
+  background: #e8f6ee;
+  color: #16804a;
+}
+
+.campusIcon {
+  background: #edf3ff;
+  color: #4169a8;
+}
+
+.schoolIcon {
+  background: #f2edff;
+  color: #7655b4;
+}
+
+.summaryContent {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.25rem;
+}
+
+.summaryContent > span {
+  color: var(--text-secondary, #64748b);
+  font-size: 0.79rem;
+  font-weight: 500;
+}
+
+.summaryContent strong {
+  color: var(--primary, #0d2b3a);
+  font-size: 1.65rem;
+  font-weight: 750;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryContent small {
+  color: #8794a2;
+  font-size: 0.74rem;
+}
+
+/* Selection period */
+
+.periodSection,
+.reportsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.periodSelector {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding: 1.15rem;
+  border: 1px solid #e5ebef;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.periodField {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 220px;
+}
+
+.periodField label {
+  color: #536273;
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+
+.periodField select {
+  width: 100%;
+  max-width: 480px;
+  min-height: 42px;
+  padding: 0.5rem 2rem 0.5rem 0.7rem;
+  border: 1px solid #dce5ea;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--primary, #0d2b3a);
+  font: inherit;
+  font-size: 0.86rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.periodField select:focus {
+  border-color: var(--secondary, #009fbd);
+  box-shadow: 0 0 0 3px rgba(0, 159, 189, 0.1);
+}
+
+.periodField select:disabled {
+  background: #f6f8f9;
+  cursor: not-allowed;
+}
+
+.selectedPeriodInfo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.periodType,
+.periodStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.periodType {
+  background: #e8f4f7;
+  color: #087d98;
+}
+
+.periodStatus {
+  background: #f0f5f7;
+  color: #536273;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.closed,
+.completed {
+  background: #e8f6ee;
+  color: #16804a;
+}
+
+.closed .statusDot,
+.completed .statusDot {
+  background: #16804a;
+}
+
+.open {
+  background: #e8f4f7;
+  color: #087d98;
+}
+
+.open .statusDot {
+  background: #0d91b0;
+}
+
+.upcoming {
+  background: #fff5e5;
+  color: #b7791f;
+}
+
+.upcoming .statusDot {
+  background: #b7791f;
+}
+
+.cancelled {
+  background: #fff0f0;
+  color: #b42318;
+}
+
+.cancelled .statusDot {
+  background: #b42318;
+}
+
+.academicYear {
+  color: var(--text-secondary, #64748b);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.periodError {
+  margin: 0;
+  color: #b45309;
+  font-size: 0.82rem;
+}
+
+/* Report cards */
+
+.reportGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.1rem;
+}
+
+.reportCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 245px;
+  padding: 1.35rem;
+  border: 1px solid #e1e9ed;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.reportCard:hover {
+  transform: translateY(-3px);
+  border-color: #a9d2dd;
+  box-shadow: 0 9px 24px rgba(13, 43, 58, 0.08);
+}
+
+.reportCard:focus-visible {
+  outline: 3px solid rgba(0, 159, 189, 0.25);
+  outline-offset: 3px;
+  border-color: var(--secondary, #009fbd);
+}
+
+.disabledCard {
+  opacity: 0.58;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.disabledCard:hover {
+  border-color: #e1e9ed;
+  box-shadow: none;
+  transform: none;
+}
+
+.reportCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.reportIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 47px;
+  height: 47px;
+  border-radius: 11px;
+}
+
+.allocationIcon {
+  background: #e8f4f7;
+  color: #087d98;
+}
+
+.capacityIcon {
+  background: #e8f6ee;
+  color: #16804a;
+}
+
+.reportNumber {
+  color: #aab6bf;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.reportContent {
+  flex: 1;
+  padding: 1.1rem 0 1.25rem;
+}
+
+.reportContent h3 {
+  margin: 0 0 0.55rem;
+  color: var(--primary, #0d2b3a);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.reportContent p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+/* Full-width report action */
+
+.reportLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 43px;
+  margin-top: auto;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #d7e8ed;
+  border-radius: 8px;
+  background: #f5fafb;
+  color: #087d98;
+  font-size: 0.83rem;
+  font-weight: 650;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.reportCard:hover .reportLink {
+  border-color: var(--secondary, #009fbd);
+  background: var(--secondary, #009fbd);
+  color: #fff;
+}
+
+.reportLink svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.reportCard:hover .reportLink svg {
+  transform: translateX(3px);
+}
+
+.reportHint {
+  margin: -0.2rem 0 0;
+  color: #8794a2;
+  font-size: 0.78rem;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .summaryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    gap: 1.4rem;
+  }
+
+  .topBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .refreshButton {
+    align-self: flex-start;
+  }
+
+  .summaryGrid {
+    gap: 0.7rem;
+  }
+
+  .summaryCard {
+    min-height: 100px;
+    padding: 0.9rem;
+    gap: 0.65rem;
+  }
+
+  .summaryIcon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .summaryContent strong {
+    font-size: 1.4rem;
+  }
+
+  .reportGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .reportCard {
+    min-height: 220px;
+  }
+
+  .periodSelector {
+    align-items: stretch;
+  }
+
+  .periodField {
+    flex-basis: 100%;
+  }
+
+  .periodField select {
+    max-width: none;
+  }
+
+  .selectedPeriodInfo {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .summaryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .summaryCard {
+    min-height: 85px;
+  }
+
+  .summaryHeading {
+    align-items: flex-start;
+  }
+
+  .globalLabel {
+    font-size: 0.65rem;
+  }
+}
