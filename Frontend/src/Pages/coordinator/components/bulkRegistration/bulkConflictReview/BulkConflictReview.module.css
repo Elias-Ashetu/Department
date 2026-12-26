@@ -1,0 +1,142 @@
+.bulkConflictSection {
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.bulkSectionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.bulkSectionHeading h2 {
+  margin: 0 0 6px;
+  color: #172554;
+  font-size: 18px;
+}
+
+.bulkSectionHeading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.bulkConflictCount {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bulkConflictList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bulkConflictCard {
+  padding: 16px;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  background: #fffaf5;
+}
+
+.bulkConflictInformation > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bulkConflictInformation strong {
+  color: #1e293b;
+}
+
+.bulkConflictInformation span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.bulkConflictInformation p {
+  margin: 9px 0;
+  color: #475569;
+  font-size: 13px;
+}
+
+.bulkConflictError {
+  color: #b91c1c !important;
+}
+
+.bulkConflictActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.bulkDecisionButton {
+  padding: 8px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.bulkDecisionButton:hover:not(:disabled) {
+  background: #f8fafc;
+}
+
+.bulkDecisionButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.selectedSkip {
+  border-color: #d97706;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.bulkCurrentDecision {
+  margin-top: 12px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.bulkCurrentDecision strong {
+  color: #334155;
+}
+
+@media (max-width: 600px) {
+  .bulkConflictSection {
+    padding: 16px;
+  }
+
+  .bulkSectionHeading {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bulkConflictInformation > div {
+    flex-direction: column;
+    gap: 5px;
+  }
+}

@@ -1,0 +1,242 @@
+
+/* Main process section */
+.bulkActionsSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.bulkActionsInformation {
+  min-width: 0;
+}
+
+.bulkActionsSection h2 {
+  margin: 0 0 7px;
+  color: #172554;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.bulkActionsSection p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.bulkWarningMessage {
+  margin-top: 7px !important;
+  color: #b45309 !important;
+}
+
+/* Main process button */
+.bulkPrimaryButton {
+  flex-shrink: 0;
+  padding: 12px 19px;
+  border: none;
+  border-radius: 7px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.bulkPrimaryButton:hover:not(:disabled) {
+  background: #1e40af;
+}
+
+.bulkPrimaryButton:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Confirmation overlay */
+.confirmationOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+/* Confirmation modal */
+.confirmationModal {
+  width: 100%;
+  max-width: 460px;
+  padding: 28px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+  animation: modalAppear 0.2s ease-out;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Confirmation icon */
+.confirmationIcon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.confirmationIcon span {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+/* Modal text */
+.confirmationModal h2 {
+  margin: 0 0 10px;
+  color: #172554;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.confirmationModal > p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Record information */
+.confirmationDetails {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.confirmationDetails > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.confirmationDetails span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.confirmationDetails strong {
+  color: #172554;
+  font-size: 21px;
+}
+
+.confirmationModal .confirmationNote {
+  margin-top: 17px;
+  padding: 11px 13px;
+  border-radius: 7px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 12px;
+}
+
+/* Modal buttons */
+.confirmationActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.cancelButton,
+.confirmProcessButton {
+  padding: 11px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cancelButton {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+}
+
+.cancelButton:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.confirmProcessButton {
+  border: 1px solid #1d4ed8;
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.confirmProcessButton:hover:not(:disabled) {
+  background: #1e40af;
+}
+
+.cancelButton:disabled,
+.confirmProcessButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.bulkCompletedMessage {
+  color: #166534 !important;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  .bulkActionsSection {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .bulkPrimaryButton {
+    width: 100%;
+  }
+
+  .confirmationModal {
+    padding: 22px;
+  }
+
+  .confirmationModal h2 {
+    font-size: 19px;
+  }
+
+  .confirmationActions {
+    flex-direction: column-reverse;
+  }
+
+  .cancelButton,
+  .confirmProcessButton {
+    width: 100%;
+  }
+}
