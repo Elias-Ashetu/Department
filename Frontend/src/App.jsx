@@ -84,6 +84,8 @@ import CoordinatorDashboard from "./Pages/coordinator/dashboard/CoordinatorDashb
 import StudentManagement from "./Pages/coordinator/students/studentManagement/StudentManagement.jsx";
 import StudentRegistration from "./Pages/coordinator/students/studentRegistration/StudentRegistration.jsx";
 import StudentDetails from "./Pages/coordinator/students/studentDetails/StudentDetails.jsx";
+import BulkRegistration from "./Pages/coordinator/students/bulkRegistration/BulkRegistration.jsx";
+
 import StudentEdit from "./Pages/coordinator/students/studentEdit/StudentEdit.jsx";
 import AllocationRuns from "./Pages/coordinator/allocationRuns/AllocationRuns.jsx";
 import AllocationRunDetails from "./Pages/coordinator/allocationRunDetails/AllocationRunDetails.jsx";
@@ -92,16 +94,18 @@ import AllocationSubmissions from "./Pages/coordinator/allocationSubmissions/all
 import SubmissionDetails from "./Pages/coordinator/allocationSubmissions/submissionDetails/SubmissionDetails.jsx";
 import StudentPreferences from "./Pages/coordinator/studentPreferences/StudentPreferences.jsx";
 import AllocationWorkflow from "./Pages/coordinator/allocationWorkflow/AllocationWorkflow.jsx";
-import DepartmentConfig from 
-"./Pages/coordinator/allocationWorkflow/departmentConfig/DepartmentConfig.jsx";
-import FailedAllocationRuns from
- "./Pages/coordinator/allocationWorkflow/failedRuns/FailedAllocationRuns.jsx";
- import SubmissionOverview from
-  "./Pages/coordinator/allocationWorkflow/submissionOverview/SubmissionOverview.jsx";
-  import PublicationHistory from
-   "./Pages/coordinator/allocationWorkflow/publicationHistory/PublicationHistory.jsx";
-   import AllocationStatistics from
-    "./Pages/coordinator/allocationWorkflow/allocationStatistics/AllocationStatistics.jsx";
+import DepartmentConfig from "./Pages/coordinator/allocationWorkflow/departmentConfig/DepartmentConfig.jsx";
+import FailedAllocationRuns from "./Pages/coordinator/allocationWorkflow/failedRuns/FailedAllocationRuns.jsx";
+import SubmissionOverview from "./Pages/coordinator/allocationWorkflow/submissionOverview/SubmissionOverview.jsx";
+import PublicationHistory from "./Pages/coordinator/allocationWorkflow/publicationHistory/PublicationHistory.jsx";
+import AllocationStatistics from "./Pages/coordinator/allocationWorkflow/allocationStatistics/AllocationStatistics.jsx";
+import BulkImportDetails from "./Pages/coordinator/students/bulkRegistration/bulkImportDetails/BulkImportDetails.jsx";
+import BulkGpaImport from "./Pages/coordinator/academicRecords/bulkGpaImport/BulkGpaImport.jsx";
+import BulkGpaImportDetails from "./Pages/coordinator/academicRecords/bulkGpaImportDetails/BulkGpaImportDetails.jsx";
+import StudentAcademicResults from 
+"./Pages/coordinator/academicRecords/studentAcademicResults/StudentAcademicResults.jsx";
+import StudentAcademicRecordDetails from 
+"./Pages/coordinator/academicRecords/studentAcademicRecordDetails/StudentAcademicRecordDetails.jsx";
 // ==========================================
 // DEPARTMENT HEAD PAGES
 // ==========================================
@@ -123,14 +127,10 @@ import AllocationSubmissionDetails from "./Pages/scientificDirector/allocationSu
 import AllocationReviewHistory from "./Pages/scientificDirector/allocationReviewHistory/AllocationReviewHistory";
 import FinalAllocations from "./Pages/scientificDirector/finalAllocations/FinalAllocations";
 import FinalAllocationVersionDetails from "./Pages/scientificDirector/finalAllocations/FinalAllocationVersionDetails";
-import DepartmentReportsOverview from 
-"./Pages/scientificDirector/departmentReports/DepartmentReportsOverview.jsx";
-import DepartmentAllocationReport from 
-"./Pages/scientificDirector/departmentReports/departmentReportsOverview/DepartmentAllocationReport.jsx";
-import DepartmentCapacityReport from 
-"./Pages/scientificDirector/departmentReports/departmentCapacityReport/DepartmentCapacityReport.jsx";
-import DepartmentDetailReport from 
-"./Pages/scientificDirector/departmentReports/departmentDetailReport/DepartmentDetailReport.jsx";
+import DepartmentReportsOverview from "./Pages/scientificDirector/departmentReports/DepartmentReportsOverview.jsx";
+import DepartmentAllocationReport from "./Pages/scientificDirector/departmentReports/departmentReportsOverview/DepartmentAllocationReport.jsx";
+import DepartmentCapacityReport from "./Pages/scientificDirector/departmentReports/departmentCapacityReport/DepartmentCapacityReport.jsx";
+import DepartmentDetailReport from "./Pages/scientificDirector/departmentReports/departmentDetailReport/DepartmentDetailReport.jsx";
 // Scoring Configuration
 import ScoringConfiguration from "./Pages/scientificDirector/scoringConfiguration/ScoringConfiguration.jsx";
 import CreateScoringConfig from "./Pages/scientificDirector/scoringConfiguration/createScoringConfig/CreateScoringConfig.jsx";
@@ -147,19 +147,6 @@ import SubmittedPreferences from "./Pages/student/myPreferences/submittedPrefere
 import PreferenceHistory from "./Pages/student/myPreferences/preferenceHistory/PreferenceHistory.jsx";
 import LatePreferenceRequest from "./Pages/student/myPreferences/latePreferenceRequest/LatePreferenceRequest.jsx";
 import PlacementResult from "./Pages/student/myPreferences/placementResult/PlacementResult.jsx";
-
-// ==========================================
-// TEMPORARY WORKFLOW PAGE
-// Replace these placeholders as the actual pages are implemented.
-// ==========================================
-function WorkflowPagePlaceholder({ title, description }) {
-  return (
-    <div style={{ padding: "12px 0" }}>
-      <h2 style={{ marginBottom: "8px" }}>{title}</h2>
-      <p style={{ color: "#64748b", margin: 0 }}>{description}</p>
-    </div>
-  );
-}
 
 // ==========================================
 // APP ROUTES
@@ -247,6 +234,12 @@ export function App() {
           <Route path="students" element={<StudentManagement />} />
           <Route path="students/new" element={<StudentRegistration />} />
           <Route path="students/register" element={<StudentRegistration />} />
+          <Route path="students/bulk-register" element={<BulkRegistration />} />
+          <Route
+            path="students/bulk-register/:batchId"
+            element={<BulkImportDetails />}
+          />
+
           <Route
             path="students/:universityStudentId/edit"
             element={<StudentEdit />}
@@ -256,6 +249,16 @@ export function App() {
             element={<StudentDetails />}
           />
 
+          {/* Bulk GPA Import */}
+          <Route
+            path="academic-records/bulk-gpa-import"
+            element={<BulkGpaImport />}
+          />
+
+          <Route
+            path="academic-records/bulk-gpa-import/:batchId"
+            element={<BulkGpaImportDetails />}
+          />
           {/* Allocation Management */}
           <Route path="allocation-runs" element={<AllocationRuns />} />
           <Route
@@ -280,25 +283,34 @@ export function App() {
 
           {/* Allocation Workflow */}
           <Route path="allocation-workflow" element={<AllocationWorkflow />} />
-  <Route
-  path="allocation-workflow/department-configurations"
-  element={<DepartmentConfig />}
-/>
           <Route
-  path="allocation-workflow/failed-runs"
-  element={<FailedAllocationRuns />}
-/>
+            path="allocation-workflow/department-configurations"
+            element={<DepartmentConfig />}
+          />
           <Route
-  path="allocation-workflow/submissions"
-  element={<SubmissionOverview />}
+            path="allocation-workflow/failed-runs"
+            element={<FailedAllocationRuns />}
+          />
+          <Route
+            path="allocation-workflow/submissions"
+            element={<SubmissionOverview />}
+          />
+          <Route
+            path="allocation-workflow/publication-history"
+            element={<PublicationHistory />}
+          />
+          <Route
+            path="allocation-statistics"
+            element={<AllocationStatistics />}
+          />
+          <Route
+  path="academic-records/student-results"
+  element={<StudentAcademicResults />}
 />
-         <Route
-  path="allocation-workflow/publication-history"
-  element={<PublicationHistory />}
-/>
-        <Route
-  path="allocation-statistics"
-  element={<AllocationStatistics />}
+
+<Route
+  path="academic-records/student-results/:id"
+  element={<StudentAcademicRecordDetails />}
 />
         </Route>
       </Route>
@@ -324,8 +336,6 @@ export function App() {
           />
         </Route>
       </Route>
-
-
 
       {/* SCIENTIFIC DIRECTOR ROUTES */}
       <Route
@@ -394,21 +404,21 @@ export function App() {
             element={<ScoringConfigSummary />}
           />
           <Route
-  path="department-reports"
-  element={<DepartmentReportsOverview />}
-/>
-<Route
-  path="department-reports/allocation"
-  element={<DepartmentAllocationReport />}
-/>
-<Route
-  path="department-reports/capacity"
-  element={<DepartmentCapacityReport />}
-/>
-<Route
-  path="department-reports/department/:departmentId"
-  element={<DepartmentDetailReport />}
-/>
+            path="department-reports"
+            element={<DepartmentReportsOverview />}
+          />
+          <Route
+            path="department-reports/allocation"
+            element={<DepartmentAllocationReport />}
+          />
+          <Route
+            path="department-reports/capacity"
+            element={<DepartmentCapacityReport />}
+          />
+          <Route
+            path="department-reports/department/:departmentId"
+            element={<DepartmentDetailReport />}
+          />
         </Route>
       </Route>
 

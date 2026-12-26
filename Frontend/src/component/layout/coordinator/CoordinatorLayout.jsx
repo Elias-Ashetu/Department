@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+
 import {
   Outlet,
   NavLink,
@@ -53,8 +54,13 @@ const studentItems = [
 const academicItems = [
   {
     label: "Semester GPA Import",
-    path: "/coordinator/academic-records/import-gpa",
+    path: "/coordinator/academic-records/bulk-gpa-import",
     end: true,
+  },
+  {
+    label: "Student Academic Results",
+    path: "/coordinator/academic-records/student-results",
+    end: false,
   },
 ];
 
@@ -363,59 +369,51 @@ function CoordinatorLayout() {
             <span>Student Preferences</span>
           </NavLink>
 
-          {/* Academic Records */}
-          <div className={styles.navGroup}>
-            <div
-              className={`${styles.navGroupHeader} ${
-                isAcademicActive ? styles.navGroupHeaderActive : ""
-              }`}
-            >
-              <NavLink
-                to="/coordinator/academic-records"
-                end
-                onClick={closeSidebar}
-                className={({ isActive }) =>
-                  `${styles.navParentLink} ${
-                    isActive ? styles.navParentLinkActive : ""
-                  }`
-                }
-              >
-                <GraduationCap size={19} />
-                <span>Academic Records</span>
-              </NavLink>
+{/* Academic Records */}
+<div className={styles.navGroup}>
+  <button
+    type="button"
+    className={`${styles.navGroupHeader} ${
+      isAcademicActive ? styles.navGroupHeaderActive : ""
+    }`}
+    onClick={() => setAcademicOpen((previous) => !previous)}
+    aria-expanded={academicOpen}
+    aria-controls="coordinator-academic-submenu"
+    style={{
+      width: "100%",
+      background: "transparent",
+      color: "inherit",
+      border: "none",
+      boxShadow: "none",
+      cursor: "pointer",
+      textAlign: "left",
+      font: "inherit",
+    }}
+  >
+    <div className={styles.navParentLink}>
+      <GraduationCap size={19} />
+      <span>Academic Records</span>
+    </div>
 
-              <button
-                type="button"
-                className={styles.submenuToggle}
-                onClick={() => setAcademicOpen((previous) => !previous)}
-                aria-expanded={academicOpen}
-                aria-controls="coordinator-academic-submenu"
-                aria-label={
-                  academicOpen
-                    ? "Collapse Academic Records"
-                    : "Expand Academic Records"
-                }
-              >
-                <ChevronDown
-                  size={17}
-                  className={`${styles.navChevron} ${
-                    academicOpen ? styles.navChevronOpen : ""
-                  }`}
-                />
-              </button>
-            </div>
+    <ChevronDown
+      size={17}
+      className={`${styles.navChevron} ${
+        academicOpen ? styles.navChevronOpen : ""
+      }`}
+    />
+  </button>
 
-            <div
-              id="coordinator-academic-submenu"
-              className={`${styles.nestedNavigation} ${
-                academicOpen ? styles.nestedNavigationOpen : ""
-              }`}
-              aria-hidden={!academicOpen}
-              inert={!academicOpen}
-            >
-              {renderSubmenuLinks(academicItems)}
-            </div>
-          </div>
+  <div
+    id="coordinator-academic-submenu"
+    className={`${styles.nestedNavigation} ${
+      academicOpen ? styles.nestedNavigationOpen : ""
+    }`}
+    aria-hidden={!academicOpen}
+    inert={!academicOpen}
+  >
+    {renderSubmenuLinks(academicItems)}
+  </div>
+</div>
 
           {/* Allocation Management */}
           <div className={styles.navGroup}>
