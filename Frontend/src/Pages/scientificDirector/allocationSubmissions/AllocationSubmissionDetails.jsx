@@ -34,7 +34,10 @@ const formatDate = (value) => {
 
   return Number.isNaN(date.getTime())
     ? "—"
-    : date.toLocaleString();
+    : date.toLocaleString(undefined, {
+        dateStyle: "medium",
+        timeStyle: "short",
+      });
 };
 
 const normalizeStatus = (status) =>
@@ -44,10 +47,8 @@ const getDisplayStatus = (status) => {
   switch (normalizeStatus(status)) {
     case "SUBMITTED":
       return "PENDING REVIEW";
-
     case "UNDER_REVIEW":
       return "UNDER REVIEW";
-
     default:
       return normalizeStatus(status).replaceAll("_", " ");
   }
@@ -97,8 +98,26 @@ const getStatusIcon = (status) => {
   }
 };
 
+// Handles Axios responses and API envelopes such as:
+// { success: true, data: { ... } }
+// { success: true, data: { submission: { ... } } }
+const unwrapApiData = (response) => {
+  let result = response?.data ?? response;
+
+  if (
+    result &&
+    typeof result === "object" &&
+    result.success === true &&
+    result.data !== undefined
+  ) {
+    result = result.data;
+  }
+
+  return result;
+};
+
 const unwrapSubmission = (response) => {
-  const result = response?.data ?? response;
+  const result = unwrapApiData(response);
 
   if (!result || typeof result !== "object") {
     return null;
@@ -108,13 +127,25 @@ const unwrapSubmission = (response) => {
 };
 
 const unwrapSelectionPeriod = (response) => {
-  const result = response?.data ?? response;
+  const result = unwrapApiData(response);
 
   if (!result || typeof result !== "object") {
     return null;
   }
 
   return result.selectionPeriod ?? result;
+};
+
+const getReviewerName = (review) => {
+  const reviewer = review?.reviewer || review?.reviewedBy || {};
+
+  return (
+    reviewer.name ||
+    reviewer.username ||
+    reviewer.id ||
+    review?.reviewerId ||
+    "—"
+  );
 };
 
 function AllocationSubmissionDetails() {
@@ -136,10 +167,6 @@ function AllocationSubmissionDetails() {
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-
-  // ========================================
-  // FETCH SUBMISSION DETAILS
-  // ========================================
 
   const fetchSubmission = useCallback(
     async (showRefresh = false) => {
@@ -165,7 +192,7 @@ function AllocationSubmissionDetails() {
 
         if (!result?.id) {
           throw new Error(
-            "The submission details could not be extracted from the API response."
+            "Submission details could not be found in the API response."
           );
         }
 
@@ -188,14 +215,12 @@ function AllocationSubmissionDetails() {
     fetchSubmission();
   }, [fetchSubmission]);
 
-  // ========================================
-  // FETCH SELECTION PERIOD
-  // ========================================
-
   const selectionPeriodId =
     submission?.allocationRun?.selectionPeriodId;
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchSelectionPeriod = async () => {
       if (!selectionPeriodId) {
         setSelectionPeriod(null);
@@ -210,41 +235,52 @@ function AllocationSubmissionDetails() {
 
         const period = unwrapSelectionPeriod(response);
 
-        setSelectionPeriod(period);
+        if (!cancelled) {
+          setSelectionPeriod(period);
+        }
       } catch (err) {
-        console.error(
-          "Selection period loading error:",
-          err
-        );
+        console.error("Selection period loading error:", err);
 
-        setSelectionPeriod(null);
+        if (!cancelled) {
+          setSelectionPeriod(null);
+        }
       } finally {
-        setLoadingSelectionPeriod(false);
+        if (!cancelled) {
+          setLoadingSelectionPeriod(false);
+        }
       }
     };
 
     fetchSelectionPeriod();
+
+    return () => {
+      cancelled = true;
+    };
   }, [selectionPeriodId]);
 
-  // ========================================
-  // DERIVED DATA
-  // ========================================
+  const snapshot = useMemo(() => {
+    const rows = submission?.submittedResultsSnapshot;
 
-  const snapshot = useMemo(
-    () =>
-      Array.isArray(submission?.submittedResultsSnapshot)
-        ? submission.submittedResultsSnapshot
-        : [],
-    [submission]
-  );
+    return Array.isArray(rows) ? rows : [];
+  }, [submission]);
 
-  const reviews = useMemo(
-    () =>
-      Array.isArray(submission?.reviews)
-        ? submission.reviews
-        : [],
-    [submission]
-  );
+  const reviews = useMemo(() => {
+    const rows = submission?.reviews;
+
+    if (!Array.isArray(rows)) return [];
+
+    return [...rows].sort((a, b) => {
+      const dateA = new Date(
+        a.reviewedAt || a.createdAt || 0
+      ).getTime();
+
+      const dateB = new Date(
+        b.reviewedAt || b.createdAt || 0
+      ).getTime();
+
+      return dateB - dateA;
+    });
+  }, [submission]);
 
   const snapshotSummary = useMemo(() => {
     const allocated = snapshot.filter(
@@ -258,10 +294,6 @@ function AllocationSubmissionDetails() {
     };
   }, [snapshot]);
 
-  // ========================================
-  // OPEN REVIEW CONFIRMATION
-  // ========================================
-
   const handleReview = (decision) => {
     if (
       ["RETURNED", "REJECTED"].includes(decision) &&
@@ -274,6 +306,7 @@ function AllocationSubmissionDetails() {
     }
 
     setError("");
+    setSuccess("");
 
     const messages = {
       APPROVED:
@@ -292,10 +325,6 @@ function AllocationSubmissionDetails() {
       message: messages[decision],
     });
   };
-
-  // ========================================
-  // CONFIRM REVIEW DECISION
-  // ========================================
 
   const confirmReview = async () => {
     if (!confirmation || reviewing) return;
@@ -329,10 +358,6 @@ function AllocationSubmissionDetails() {
     }
   };
 
-  // ========================================
-  // LOADING STATE
-  // ========================================
-
   if (loading) {
     return (
       <div className={styles.state}>
@@ -342,10 +367,6 @@ function AllocationSubmissionDetails() {
     );
   }
 
-  // ========================================
-  // ERROR STATE
-  // ========================================
-
   if (!submission) {
     return (
       <div className={styles.page}>
@@ -353,9 +374,7 @@ function AllocationSubmissionDetails() {
           type="button"
           className={styles.backButton}
           onClick={() =>
-            navigate(
-              "/scientific-director/allocation-submissions"
-            )
+            navigate("/scientific-director/allocation-submissions")
           }
         >
           <ArrowLeft size={17} />
@@ -379,10 +398,6 @@ function AllocationSubmissionDetails() {
     );
   }
 
-  // ========================================
-  // SUBMISSION DATA
-  // ========================================
-
   const allocationRun = submission.allocationRun || {};
   const submitter = submission.submitter || {};
   const finalVersion = submission.finalAllocationVersion;
@@ -392,8 +407,7 @@ function AllocationSubmissionDetails() {
   const selectionPeriodName =
     selectionPeriod?.name ||
     selectionPeriod?.periodName ||
-    selectionPeriod?.title ||
-    "Name unavailable";
+    selectionPeriod?.title;
 
   const canReview = [
     "SUBMITTED",
@@ -402,17 +416,13 @@ function AllocationSubmissionDetails() {
 
   return (
     <div className={styles.page}>
-      {/* HEADER */}
-
       <div className={styles.header}>
         <div>
           <button
             type="button"
             className={styles.backButton}
             onClick={() =>
-              navigate(
-                "/scientific-director/allocation-submissions"
-              )
+              navigate("/scientific-director/allocation-submissions")
             }
           >
             <ArrowLeft size={17} />
@@ -447,8 +457,6 @@ function AllocationSubmissionDetails() {
         </div>
       </div>
 
-      {/* FEEDBACK */}
-
       {error && (
         <div className={styles.errorMessage}>
           <AlertCircle size={17} />
@@ -462,8 +470,6 @@ function AllocationSubmissionDetails() {
           {success}
         </div>
       )}
-
-      {/* SUBMISSION INFORMATION */}
 
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
@@ -493,14 +499,16 @@ function AllocationSubmissionDetails() {
             )}
           />
 
-          <InfoItem
-            label="Selection Period"
-            value={
-              loadingSelectionPeriod
-                ? "Loading selection period..."
-                : selectionPeriodName
-            }
-          />
+          {selectionPeriodId && (
+            <InfoItem
+              label="Selection Period"
+              value={
+                loadingSelectionPeriod
+                  ? "Loading..."
+                  : selectionPeriodName || "—"
+              }
+            />
+          )}
 
           <InfoItem
             label="Review Status"
@@ -513,8 +521,6 @@ function AllocationSubmissionDetails() {
           />
         </div>
 
-        {/* SUBMITTER */}
-
         <div className={styles.submitter}>
           <div className={styles.submitterHeading}>
             <strong>Submitted By</strong>
@@ -523,18 +529,19 @@ function AllocationSubmissionDetails() {
           <div className={styles.infoGrid}>
             <InfoItem
               label="Name"
-              value={submitter.name || "Name not available"}
+              value={
+                submitter.name ||
+                submitter.username ||
+                "—"
+              }
             />
 
-            <InfoItem
-              label="Email"
-              value={submitter.email || "Email not available"}
-            />
-
-            <InfoItem
-              label="Role"
-              value={submitter.role || "—"}
-            />
+            {submitter.username && submitter.name && (
+              <InfoItem
+                label="Username"
+                value={submitter.username}
+              />
+            )}
           </div>
         </div>
 
@@ -546,8 +553,6 @@ function AllocationSubmissionDetails() {
           </p>
         </div>
       </section>
-
-      {/* SUBMITTED RESULTS SNAPSHOT */}
 
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
@@ -609,13 +614,15 @@ function AllocationSubmissionDetails() {
               <tbody>
                 {snapshot.map((item, index) => (
                   <tr
-                    key={`${item.studentId || "student"}-${index}`}
+                    key={`${item.universityStudentId || item.studentId || "student"}-${index}`}
                   >
                     <td>{index + 1}</td>
 
                     <td>
                       <strong>
-                        {item.universityStudentId || "—"}
+                        {item.universityStudentId ||
+                          item.studentId ||
+                          "—"}
                       </strong>
                     </td>
 
@@ -632,7 +639,7 @@ function AllocationSubmissionDetails() {
                     </td>
 
                     <td>
-                      {item.preferenceRank
+                      {item.preferenceRank != null
                         ? `Preference ${item.preferenceRank}`
                         : "—"}
                     </td>
@@ -645,7 +652,7 @@ function AllocationSubmissionDetails() {
                           item.status
                         )}`}
                       >
-                        {item.status || "UNKNOWN"}
+                        {getDisplayStatus(item.status)}
                       </span>
                     </td>
                   </tr>
@@ -655,8 +662,6 @@ function AllocationSubmissionDetails() {
           </div>
         )}
       </section>
-
-      {/* REVIEW HISTORY */}
 
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
@@ -673,8 +678,7 @@ function AllocationSubmissionDetails() {
             <Clock size={23} />
             <strong>No review decisions yet</strong>
             <span>
-              Review decisions will appear here after the Scientific Director
-              reviews this submission.
+              Review decisions will appear here after the submission is reviewed.
             </span>
           </div>
         ) : (
@@ -698,9 +702,7 @@ function AllocationSubmissionDetails() {
                     </span>
                   </div>
 
-                  <p>
-                    Reviewer ID: {review.reviewerId || "—"}
-                  </p>
+                  <p>Reviewer: {getReviewerName(review)}</p>
 
                   <p>
                     {review.comments?.trim() ||
@@ -709,7 +711,7 @@ function AllocationSubmissionDetails() {
 
                   <span className={styles.reviewDate}>
                     <CalendarDays size={14} />
-                    {formatDate(review.createdAt)}
+                    {formatDate(review.reviewedAt || review.createdAt)}
                   </span>
                 </div>
               );
@@ -718,15 +720,13 @@ function AllocationSubmissionDetails() {
         )}
       </section>
 
-      {/* FINAL ALLOCATION VERSION */}
+      {finalVersion && (
+        <section className={styles.section}>
+          <div className={styles.sectionHeader}>
+            <CheckCircle2 size={19} />
+            <h2>Final Allocation Version</h2>
+          </div>
 
-      <section className={styles.section}>
-        <div className={styles.sectionHeader}>
-          <CheckCircle2 size={19} />
-          <h2>Final Allocation Version</h2>
-        </div>
-
-        {finalVersion ? (
           <div className={styles.infoGrid}>
             <InfoItem
               label="Version ID"
@@ -744,17 +744,8 @@ function AllocationSubmissionDetails() {
               value={finalVersion.status || "—"}
             />
           </div>
-        ) : (
-          <div className={styles.empty}>
-            <Clock size={22} />
-            <span>
-              No final allocation version is associated with this submission yet.
-            </span>
-          </div>
-        )}
-      </section>
-
-      {/* REVIEW DECISION */}
+        </section>
+      )}
 
       {canReview && (
         <section className={styles.reviewSection}>
@@ -819,8 +810,6 @@ function AllocationSubmissionDetails() {
           )}
         </section>
       )}
-
-      {/* CONFIRMATION MODAL */}
 
       {confirmation && (
         <div

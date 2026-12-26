@@ -10,7 +10,8 @@ const getErrorMessage = (result) => {
       .map((error) =>
         typeof error === "string"
           ? error
-          : error.message || `${error.field || "Error"}: ${error.message || ""}`
+          : error.message ||
+            `${error.field || "Error"}: ${error.message || ""}`
       )
       .join(", ");
   }
@@ -36,7 +37,7 @@ const request = async (url, options = {}) => {
 
     const result = await response.json().catch(() => ({}));
 
-    if (!response.ok) {
+    if (!response.ok || result?.success === false) {
       throw new Error(getErrorMessage(result));
     }
 
@@ -45,6 +46,29 @@ const request = async (url, options = {}) => {
     console.error("Allocation Submission API Error:", error);
     throw error;
   }
+};
+
+// Extract an array from supported API response structures.
+const extractArray = (response, keys = []) => {
+  const candidates = [
+    response,
+    response?.data,
+    response?.data?.data,
+  ];
+
+  for (const candidate of candidates) {
+    if (Array.isArray(candidate)) {
+      return candidate;
+    }
+
+    for (const key of keys) {
+      if (Array.isArray(candidate?.[key])) {
+        return candidate[key];
+      }
+    }
+  }
+
+  return [];
 };
 
 /**
@@ -58,6 +82,10 @@ export const getAllocationRuns = () => {
  * GET /api/allocation-submissions/allocation-runs/:allocationRunId/submissions
  */
 export const getSubmissionsByRunId = (allocationRunId) => {
+  if (!allocationRunId) {
+    throw new Error("Allocation run ID is required.");
+  }
+
   return request(
     `${SUBMISSIONS_URL}/allocation-runs/${allocationRunId}/submissions`
   );
@@ -65,27 +93,26 @@ export const getSubmissionsByRunId = (allocationRunId) => {
 
 /**
  * GET /api/allocation-submissions/:submissionId
- *
- * Returns:
- * {
- *   success: true,
- *   message: "...",
- *   data: { ...submission }
- * }
  */
 export const getAllocationSubmissionById = (submissionId) => {
+  if (!submissionId) {
+    throw new Error("Submission ID is required.");
+  }
+
   return request(`${SUBMISSIONS_URL}/${submissionId}`);
 };
 
 /**
  * PATCH /api/allocation-submissions/:submissionId/review
- *
- * decision: APPROVED | RETURNED | REJECTED
  */
 export const reviewAllocationSubmission = (
   submissionId,
   reviewData
 ) => {
+  if (!submissionId) {
+    throw new Error("Submission ID is required.");
+  }
+
   return request(`${SUBMISSIONS_URL}/${submissionId}/review`, {
     method: "PATCH",
     body: JSON.stringify(reviewData),
@@ -94,30 +121,36 @@ export const reviewAllocationSubmission = (
 
 /**
  * Aggregate submissions belonging to allocation runs.
- *
- * There is no documented global submissions endpoint.
  */
 export const getAllAllocationSubmissions = async () => {
   const runsResponse = await getAllocationRuns();
 
-  const runs = Array.isArray(runsResponse?.data)
-    ? runsResponse.data
-    : [];
+  const runs = extractArray(runsResponse, ["runs"]);
 
   const results = await Promise.allSettled(
     runs.map(async (run) => {
       const response = await getSubmissionsByRunId(run.id);
 
-      const submissions = Array.isArray(
-        response?.data?.submissions
-      )
-        ? response.data.submissions
-        : [];
+      // Supports:
+      // { data: { submissions: [] } }
+      // { data: [] }
+      // { submissions: [] }
+      // { data: { data: [] } }
+      const runSubmissions = extractArray(response, [
+        "submissions",
+        "allocationSubmissions",
+        "items",
+      ]);
 
-      return submissions.map((submission) => ({
+      const responseData =
+        response?.data?.data ?? response?.data ?? response;
+
+      const allocationRun =
+        responseData?.allocationRun || run;
+
+      return runSubmissions.map((submission) => ({
         ...submission,
-        allocationRun:
-          response.data.allocationRun || run,
+        allocationRun,
       }));
     })
   );
@@ -130,8 +163,8 @@ export const getAllAllocationSubmissions = async () => {
       submissions.push(...result.value);
     } else {
       failedRuns.push({
-        runId: runs[index].id,
-        runNumber: runs[index].runNumber,
+        runId: runs[index]?.id,
+        runNumber: runs[index]?.runNumber,
         error:
           result.reason?.message ||
           "Unable to load submissions.",
@@ -141,8 +174,8 @@ export const getAllAllocationSubmissions = async () => {
 
   submissions.sort(
     (a, b) =>
-      new Date(b.submittedAt || b.createdAt || 0) -
-      new Date(a.submittedAt || a.createdAt || 0)
+      new Date(b.submittedAt || b.createdAt || 0).getTime() -
+      new Date(a.submittedAt || a.createdAt || 0).getTime()
   );
 
   return {

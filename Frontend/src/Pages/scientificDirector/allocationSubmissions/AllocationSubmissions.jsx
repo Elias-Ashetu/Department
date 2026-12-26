@@ -19,16 +19,29 @@ import styles from "./AllocationSubmissions.module.css";
 
 const statusOptions = [
   "ALL",
-  "PENDING",
+  "SUBMITTED",
+  "UNDER_REVIEW",
   "APPROVED",
   "RETURNED",
   "REJECTED",
 ];
 
-const getStatusClass = (status) => {
-  const normalized = (status || "PENDING").toLowerCase();
+const normalizeStatus = (status) =>
+  String(status || "UNKNOWN").toUpperCase();
 
+const getStatusClass = (status) => {
+  const normalized = normalizeStatus(status).toLowerCase();
   return styles[normalized] || styles.defaultStatus;
+};
+
+const getSubmitterName = (submission) => {
+  const submitter = submission?.submitter || {};
+
+  return (
+    submitter.name ||
+    submitter.username ||
+    "—"
+  );
 };
 
 const formatDate = (date) => {
@@ -48,17 +61,11 @@ const AllocationSubmission = () => {
   const navigate = useNavigate();
 
   const [submissions, setSubmissions] = useState([]);
-  const [failedRuns, setFailedRuns] = useState([]);
-
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("ALL");
-
-  // ========================================
-  // FETCH SUBMISSIONS
-  // ========================================
 
   const fetchSubmissions = useCallback(async () => {
     try {
@@ -67,14 +74,19 @@ const AllocationSubmission = () => {
 
       const result = await getAllAllocationSubmissions();
 
-      setSubmissions(result.submissions || []);
-      setFailedRuns(result.failedRuns || []);
+      // The service should return { submissions, pagination }.
+      const records = Array.isArray(result?.submissions)
+        ? result.submissions
+        : Array.isArray(result?.data)
+          ? result.data
+          : [];
+
+      setSubmissions(records);
     } catch (err) {
       setError(
         err.message || "Unable to load allocation submissions."
       );
       setSubmissions([]);
-      setFailedRuns([]);
     } finally {
       setLoading(false);
     }
@@ -84,59 +96,47 @@ const AllocationSubmission = () => {
     fetchSubmissions();
   }, [fetchSubmissions]);
 
-  // ========================================
-  // FILTER SUBMISSIONS
-  // ========================================
-
   const filteredSubmissions = useMemo(() => {
     const searchValue = search.trim().toLowerCase();
 
     return submissions.filter((submission) => {
+      const submissionStatus = normalizeStatus(submission.status);
+
       const matchesStatus =
-        status === "ALL" || submission.status === status;
+        status === "ALL" || submissionStatus === status;
+
+      const searchableValues = [
+        submission.submissionNumber,
+        submission.allocationRun?.runNumber,
+        submission.submitter?.name,
+        submission.submitter?.username,
+        submission.comment,
+      ];
 
       const matchesSearch =
         !searchValue ||
-        submission.submissionNumber
-          ?.toString()
-          .toLowerCase()
-          .includes(searchValue) ||
-        submission.allocationRun?.runNumber
-          ?.toString()
-          .toLowerCase()
-          .includes(searchValue) ||
-        submission.submittedBy?.name
-          ?.toLowerCase()
-          .includes(searchValue) ||
-        submission.comment?.toLowerCase().includes(searchValue);
+        searchableValues.some((value) =>
+          String(value ?? "").toLowerCase().includes(searchValue)
+        );
 
       return matchesStatus && matchesSearch;
     });
   }, [submissions, search, status]);
 
-  // ========================================
-  // SUMMARY
-  // ========================================
+  const summary = useMemo(() => {
+    const count = (value) =>
+      submissions.filter(
+        (item) => normalizeStatus(item.status) === value
+      ).length;
 
-  const summary = useMemo(() => ({
-    total: submissions.length,
-    pending: submissions.filter(
-      (item) => item.status === "PENDING"
-    ).length,
-    approved: submissions.filter(
-      (item) => item.status === "APPROVED"
-    ).length,
-    returned: submissions.filter(
-      (item) => item.status === "RETURNED"
-    ).length,
-    rejected: submissions.filter(
-      (item) => item.status === "REJECTED"
-    ).length,
-  }), [submissions]);
-
-  // ========================================
-  // RENDER
-  // ========================================
+    return {
+      total: submissions.length,
+      pending: count("SUBMITTED") + count("UNDER_REVIEW"),
+      approved: count("APPROVED"),
+      returned: count("RETURNED"),
+      rejected: count("REJECTED"),
+    };
+  }, [submissions]);
 
   return (
     <main className={styles.page}>
@@ -167,8 +167,6 @@ const AllocationSubmission = () => {
         </button>
       </header>
 
-      {/* SUMMARY */}
-
       <section className={styles.summaryGrid}>
         <div className={styles.summaryItem}>
           <span>Total Submissions</span>
@@ -196,24 +194,6 @@ const AllocationSubmission = () => {
         </div>
       </section>
 
-      {/* PARTIAL LOAD WARNING */}
-
-      {failedRuns.length > 0 && (
-        <div className={styles.warningMessage}>
-          <AlertCircle size={18} />
-
-          <div>
-            <strong>Some allocation runs could not be loaded.</strong>
-            <p>
-              {failedRuns.length} run(s) failed. The submission list
-              may be incomplete.
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* FILTERS */}
-
       <section className={styles.filterSection}>
         <div className={styles.searchBox}>
           <Search size={17} />
@@ -235,13 +215,11 @@ const AllocationSubmission = () => {
             <option key={option} value={option}>
               {option === "ALL"
                 ? "All statuses"
-                : option.replace("_", " ")}
+                : option.replaceAll("_", " ")}
             </option>
           ))}
         </select>
       </section>
-
-      {/* ERROR */}
 
       {error && (
         <div className={styles.errorMessage}>
@@ -253,8 +231,6 @@ const AllocationSubmission = () => {
           </button>
         </div>
       )}
-
-      {/* TABLE */}
 
       <section className={styles.tableSection}>
         <div className={styles.tableHeader}>
@@ -298,13 +274,13 @@ const AllocationSubmission = () => {
                       </span>
                     </td>
 
-                    <td>
-                      {submission.submittedBy?.name ||
-                        submission.submittedBy?.email ||
-                        "—"}
-                    </td>
+                    <td>{getSubmitterName(submission)}</td>
 
-                    <td>{formatDate(submission.createdAt)}</td>
+                    <td>
+                      {formatDate(
+                        submission.submittedAt || submission.createdAt
+                      )}
+                    </td>
 
                     <td>
                       <span
@@ -312,7 +288,10 @@ const AllocationSubmission = () => {
                           submission.status
                         )}`}
                       >
-                        {submission.status || "UNKNOWN"}
+                        {normalizeStatus(submission.status).replaceAll(
+                          "_",
+                          " "
+                        )}
                       </span>
                     </td>
 

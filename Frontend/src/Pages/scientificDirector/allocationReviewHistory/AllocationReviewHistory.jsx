@@ -70,14 +70,27 @@ const formatDate = (date) => {
   });
 };
 
-const unwrapData = (response) => {
+// Supports an Axios response, an API envelope, or already-unwrapped data.
+const unwrapResponse = (response) => {
   let result = response?.data ?? response;
 
-  if (result?.data !== undefined) {
+  if (result?.success === true && result.data !== undefined) {
     result = result.data;
   }
 
   return result;
+};
+
+const getReviewer = (review) => {
+  const reviewer = review?.reviewer || review?.reviewedBy || {};
+
+  return (
+    reviewer.name ||
+    reviewer.username ||
+    reviewer.id ||
+    review?.reviewerId ||
+    "—"
+  );
 };
 
 const AllocationReviewHistory = () => {
@@ -91,89 +104,120 @@ const AllocationReviewHistory = () => {
   const [search, setSearch] = useState("");
   const [decision, setDecision] = useState("ALL");
 
-  // ========================================
-  // FETCH REVIEW HISTORY
-  // ========================================
+const fetchReviewHistory = useCallback(async () => {
+  try {
+    setLoading(true);
+    setError("");
+    setFailedSubmissions([]);
 
-  const fetchReviewHistory = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError("");
-      setFailedSubmissions([]);
+    const response = await getAllAllocationSubmissions();
+    // Handle the service's { submissions, pagination } response.
+    const result = response?.data ?? response;
 
-      const submissionResult = await getAllAllocationSubmissions();
-      const submissions = submissionResult?.submissions || [];
+    const submissions = Array.isArray(result?.submissions)
+      ? result.submissions
+      : Array.isArray(result?.data)
+        ? result.data
+        : Array.isArray(result)
+          ? result
+          : [];
 
-      const detailResults = await Promise.allSettled(
-        submissions.map(async (submission) => {
-          const response = await getAllocationSubmissionById(
-            submission.id
-          );
+    const collectedReviews = [];
+    const submissionsNeedingDetails = [];
 
-          const detail = unwrapData(response);
-          const submissionDetail =
-            detail?.submission ?? detail;
-
-          const submissionReviews = Array.isArray(
-            submissionDetail?.reviews
-          )
-            ? submissionDetail.reviews
-            : [];
-
-          return submissionReviews.map((review) => ({
+    // First use reviews already included in GET all submissions.
+    submissions.forEach((submission) => {
+      if (Array.isArray(submission.reviews)) {
+        collectedReviews.push(
+          ...submission.reviews.map((review) => ({
             ...review,
-            submissionId: submissionDetail.id || submission.id,
-            submissionNumber:
-              submissionDetail.submissionNumber ??
-              submission.submissionNumber,
-            allocationRun:
-              submissionDetail.allocationRun ??
-              submission.allocationRun,
-          }));
-        })
-      );
+            submissionId: submission.id,
+            submissionNumber: submission.submissionNumber,
+            allocationRun: submission.allocationRun,
+          }))
+        );
+      } else {
+        submissionsNeedingDetails.push(submission);
+      }
+    });
 
-      const collectedReviews = [];
-      const failed = [...(submissionResult?.failedRuns || [])];
+    // Only fetch details when the list response has no reviews field.
+    const detailResults = await Promise.allSettled(
+      submissionsNeedingDetails.map(async (submission) => {
+        const response = await getAllocationSubmissionById(
+          submission.id
+        );
 
-      detailResults.forEach((result, index) => {
-        if (result.status === "fulfilled") {
-          collectedReviews.push(...result.value);
-        } else {
-          failed.push({
-            id: submissions[index]?.id,
-            submissionNumber:
-              submissions[index]?.submissionNumber,
-            message: result.reason?.message,
-          });
+        let detail = response?.data ?? response;
+
+        if (detail?.success === true && detail.data !== undefined) {
+          detail = detail.data;
         }
-      });
 
-      collectedReviews.sort(
-        (a, b) =>
-          new Date(b.createdAt || 0).getTime() -
-          new Date(a.createdAt || 0).getTime()
-      );
+        const submissionDetail =
+          detail?.submission ?? detail;
 
-      setReviews(collectedReviews);
-      setFailedSubmissions(failed);
-    } catch (err) {
-      setError(
-        err.message || "Unable to load allocation review history."
-      );
-      setReviews([]);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+        const submissionReviews = Array.isArray(
+          submissionDetail?.reviews
+        )
+          ? submissionDetail.reviews
+          : [];
+
+        return submissionReviews.map((review) => ({
+          ...review,
+          submissionId: submissionDetail?.id || submission.id,
+          submissionNumber:
+            submissionDetail?.submissionNumber ??
+            submission.submissionNumber,
+          allocationRun:
+            submissionDetail?.allocationRun ??
+            submission.allocationRun,
+        }));
+      })
+    );
+
+    const failed = [];
+
+    detailResults.forEach((item, index) => {
+      if (item.status === "fulfilled") {
+        collectedReviews.push(...item.value);
+      } else {
+        failed.push({
+          id: submissionsNeedingDetails[index]?.id,
+          message: item.reason?.message || "Failed to load submission details.",
+        });
+      }
+    });
+
+    collectedReviews.sort((a, b) => {
+      const dateA = new Date(
+        a.reviewedAt || a.createdAt || 0
+      ).getTime();
+
+      const dateB = new Date(
+        b.reviewedAt || b.createdAt || 0
+      ).getTime();
+
+      return dateB - dateA;
+    });
+
+    setReviews(collectedReviews);
+    setFailedSubmissions(failed);
+  } catch (err) {
+    setError(
+      err.message || "Unable to load allocation review history."
+    );
+    setReviews([]);
+    setFailedSubmissions([]);
+  } finally {
+    setLoading(false);
+  }
+}, []);
+
 
   useEffect(() => {
     fetchReviewHistory();
   }, [fetchReviewHistory]);
-
-  // ========================================
-  // FILTER REVIEW HISTORY
-  // ========================================
 
   const filteredReviews = useMemo(() => {
     const searchValue = search.trim().toLowerCase();
@@ -184,52 +228,40 @@ const AllocationReviewHistory = () => {
       const matchesDecision =
         decision === "ALL" || reviewDecision === decision;
 
+      const searchableValues = [
+        review.submissionNumber,
+        review.allocationRun?.runNumber,
+        getReviewer(review),
+        review.reviewerId,
+        review.comments,
+        reviewDecision,
+      ];
+
       const matchesSearch =
         !searchValue ||
-        String(review.submissionNumber ?? "")
-          .toLowerCase()
-          .includes(searchValue) ||
-        String(review.allocationRun?.runNumber ?? "")
-          .toLowerCase()
-          .includes(searchValue) ||
-        String(review.reviewerId ?? "")
-          .toLowerCase()
-          .includes(searchValue) ||
-        String(review.comments ?? "")
-          .toLowerCase()
-          .includes(searchValue) ||
-        reviewDecision.toLowerCase().includes(searchValue);
+        searchableValues.some((value) =>
+          String(value ?? "").toLowerCase().includes(searchValue)
+        );
 
       return matchesDecision && matchesSearch;
     });
   }, [reviews, search, decision]);
 
-  // ========================================
-  // SUMMARY
-  // ========================================
-
   const summary = useMemo(
     () => ({
       total: reviews.length,
       approved: reviews.filter(
-        (review) =>
-          normalizeDecision(review.decision) === "APPROVED"
+        (review) => normalizeDecision(review.decision) === "APPROVED"
       ).length,
       returned: reviews.filter(
-        (review) =>
-          normalizeDecision(review.decision) === "RETURNED"
+        (review) => normalizeDecision(review.decision) === "RETURNED"
       ).length,
       rejected: reviews.filter(
-        (review) =>
-          normalizeDecision(review.decision) === "REJECTED"
+        (review) => normalizeDecision(review.decision) === "REJECTED"
       ).length,
     }),
     [reviews]
   );
-
-  // ========================================
-  // RENDER
-  // ========================================
 
   return (
     <main className={styles.page}>
@@ -261,8 +293,6 @@ const AllocationReviewHistory = () => {
         </button>
       </header>
 
-      {/* SUMMARY */}
-
       <section className={styles.summaryGrid}>
         <div className={styles.summaryItem}>
           <span>Total Reviews</span>
@@ -285,8 +315,6 @@ const AllocationReviewHistory = () => {
         </div>
       </section>
 
-      {/* PARTIAL LOAD WARNING */}
-
       {failedSubmissions.length > 0 && (
         <div className={styles.warningMessage}>
           <AlertCircle size={18} />
@@ -300,8 +328,6 @@ const AllocationReviewHistory = () => {
           </div>
         </div>
       )}
-
-      {/* FILTERS */}
 
       <section className={styles.filterSection}>
         <div className={styles.searchBox}>
@@ -322,15 +348,11 @@ const AllocationReviewHistory = () => {
         >
           {decisionOptions.map((option) => (
             <option key={option} value={option}>
-              {option === "ALL"
-                ? "All decisions"
-                : option}
+              {option === "ALL" ? "All decisions" : option}
             </option>
           ))}
         </select>
       </section>
-
-      {/* ERROR */}
 
       {error && (
         <div className={styles.errorMessage}>
@@ -342,8 +364,6 @@ const AllocationReviewHistory = () => {
           </button>
         </div>
       )}
-
-      {/* REVIEW HISTORY TABLE */}
 
       <section className={styles.tableSection}>
         <div className={styles.tableHeader}>
@@ -363,7 +383,7 @@ const AllocationReviewHistory = () => {
               <tr>
                 <th>Submission</th>
                 <th>Allocation Run</th>
-                <th>Reviewer ID</th>
+                <th>Reviewer</th>
                 <th>Decision</th>
                 <th>Comments</th>
                 <th>Review Date</th>
@@ -374,8 +394,8 @@ const AllocationReviewHistory = () => {
             <tbody>
               {!loading &&
                 !error &&
-                filteredReviews.map((review) => (
-                  <tr key={review.id}>
+                filteredReviews.map((review, index) => (
+                  <tr key={review.id || `${review.submissionId}-${index}`}>
                     <td>
                       <strong>
                         #{review.submissionNumber ?? "—"}
@@ -390,7 +410,7 @@ const AllocationReviewHistory = () => {
 
                     <td>
                       <span className={styles.reviewerId}>
-                        {review.reviewerId || "—"}
+                        {getReviewer(review)}
                       </span>
                     </td>
 
@@ -417,7 +437,9 @@ const AllocationReviewHistory = () => {
                       </span>
                     </td>
 
-                    <td>{formatDate(review.createdAt)}</td>
+                    <td>
+                      {formatDate(review.reviewedAt || review.createdAt)}
+                    </td>
 
                     <td>
                       <button
