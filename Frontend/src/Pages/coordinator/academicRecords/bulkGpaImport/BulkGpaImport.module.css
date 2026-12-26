@@ -1,0 +1,188 @@
+
+.page {
+  width: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  box-sizing: border-box;
+}
+
+.pageHeader h1 {
+  margin: 0 0 8px;
+  color: #1f2937;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.pageHeader p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.errorMessage {
+  padding: 13px 16px;
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.historySection {
+  width: 100%;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.sectionHeader h2 {
+  margin: 0 0 6px;
+  color: #1f2937;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.sectionHeader p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.refreshButton,
+.viewButton {
+  padding: 9px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.refreshButton:hover,
+.viewButton:hover {
+  background: #f3f4f6;
+}
+
+.refreshButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.historyTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.historyTable th {
+  padding: 13px 14px;
+  color: #6b7280;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.historyTable td {
+  padding: 15px 14px;
+  color: #4b5563;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 13px;
+}
+
+.historyTable tbody tr:hover {
+  background: #fafafa;
+}
+
+.fileName {
+  color: #1f2937 !important;
+  font-weight: 600;
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ready {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.completed {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.completedWithErrors {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.failed {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.defaultStatus {
+  color: #4b5563;
+  background: #f3f4f6;
+}
+
+.message,
+.emptyMessage {
+  padding: 28px 12px;
+  color: #6b7280;
+  text-align: center;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .pageHeader h1 {
+    font-size: 22px;
+  }
+
+  .historySection {
+    padding: 16px;
+  }
+
+  .sectionHeader {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .sectionHeader {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,240 @@
+
+.conflictSection {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 24px;
+}
+
+.sectionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.sectionHeading h2 {
+  margin: 0 0 6px;
+  color: #172033;
+  font-size: 19px;
+}
+
+.sectionHeading p {
+  margin: 0;
+  max-width: 650px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.conflictCount {
+  padding: 7px 12px;
+  background: #fff7ed;
+  color: #c2410c;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.emptyMessage {
+  padding: 22px;
+  background: #f8fafc;
+  border-radius: 8px;
+  color: #64748b;
+  font-size: 14px;
+  text-align: center;
+}
+
+.conflictList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.conflictCard {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 18px;
+  background: #ffffff;
+}
+
+.conflictHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+
+.conflictHeader h3 {
+  margin: 0 0 5px;
+  color: #1e293b;
+  font-size: 16px;
+}
+
+.conflictHeader p {
+  margin: 0 0 6px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.rowNumber {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.existingBadge {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.conflictError {
+  padding: 10px 12px;
+  margin: 0 0 16px;
+  border-radius: 7px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.comparisonGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.comparisonCard {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.comparisonCard h4 {
+  margin: 0 0 13px;
+  color: #334155;
+  font-size: 13px;
+}
+
+.dataRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 12px;
+}
+
+.dataRow:last-child {
+  border-bottom: none;
+}
+
+.dataRow span {
+  color: #64748b;
+  overflow-wrap: anywhere;
+}
+
+.dataRow strong {
+  color: #1e293b;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.noExistingData {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.currentDecision {
+  margin-top: 14px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.currentDecision strong {
+  color: #1e293b;
+}
+
+.conflictActions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.decisionButton {
+  padding: 10px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.decisionButton:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.decisionButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.selectedUpdate {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.selectedSkip {
+  border-color: #d97706;
+  background: #fffbeb;
+  color: #b45309;
+}
+
+@media (max-width: 700px) {
+  .comparisonGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .conflictSection,
+  .conflictCard {
+    padding: 15px;
+  }
+
+  .conflictHeader {
+    flex-direction: column;
+  }
+
+  .conflictActions {
+    flex-direction: column;
+  }
+
+  .decisionButton {
+    width: 100%;
+  }
+}

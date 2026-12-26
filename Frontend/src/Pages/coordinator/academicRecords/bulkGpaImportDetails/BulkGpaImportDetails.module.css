@@ -1,0 +1,79 @@
+
+.page {
+  width: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-sizing: border-box;
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pageHeader h1 {
+  margin: 14px 0 6px;
+  color: #1f2937;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.pageHeader p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.backButton {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+  padding: 9px 15px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.backButton:hover {
+  background: #f3f4f6;
+}
+
+.errorMessage,
+.successMessage {
+  padding: 13px 16px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.errorMessage {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.successMessage {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.message {
+  color: #6b7280;
+  text-align: center;
+  padding: 40px 0;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 16px;
+    gap: 18px;
+  }
+
+  .pageHeader h1 {
+    font-size: 22px;
+  }
+}
