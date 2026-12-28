@@ -102,10 +102,8 @@ import AllocationStatistics from "./Pages/coordinator/allocationWorkflow/allocat
 import BulkImportDetails from "./Pages/coordinator/students/bulkRegistration/bulkImportDetails/BulkImportDetails.jsx";
 import BulkGpaImport from "./Pages/coordinator/academicRecords/bulkGpaImport/BulkGpaImport.jsx";
 import BulkGpaImportDetails from "./Pages/coordinator/academicRecords/bulkGpaImportDetails/BulkGpaImportDetails.jsx";
-import StudentAcademicResults from 
-"./Pages/coordinator/academicRecords/studentAcademicResults/StudentAcademicResults.jsx";
-import StudentAcademicRecordDetails from 
-"./Pages/coordinator/academicRecords/studentAcademicRecordDetails/StudentAcademicRecordDetails.jsx";
+import StudentAcademicResults from "./Pages/coordinator/academicRecords/studentAcademicResults/StudentAcademicResults.jsx";
+import StudentAcademicRecordDetails from "./Pages/coordinator/academicRecords/studentAcademicRecordDetails/StudentAcademicRecordDetails.jsx";
 // ==========================================
 // DEPARTMENT HEAD PAGES
 // ==========================================
@@ -113,7 +111,8 @@ import DepartmentHeadDashboard from "./Pages/departmentHead/Dashboard/Department
 import MyConfigurations from "./Pages/departmentHead/departmentConfiguration/myConfigurations/MyConfigurations.jsx";
 import DepartmentConfiguration from "./Pages/departmentHead/departmentConfiguration/DepartmentConfiguration.jsx";
 import ConfigurationDetailsPage from "./Pages/departmentHead/departmentConfiguration/configurationDetails/ConfigurationDetailsPage.jsx";
-
+import AllocationResults from "./Pages/dean/allocationResults/AllocationResults.jsx";
+import DepartmentAllocationResults from "./Pages/dean/allocationResults/departmentResults/DepartmentAllocationResults.jsx";
 // ==========================================
 // SCIENTIFIC DIRECTOR PAGES
 // ==========================================
@@ -222,6 +221,11 @@ export function App() {
             path="department-configurations/:id"
             element={<ConfigurationDetails />}
           />
+          <Route path="allocation-results" element={<AllocationResults />} />
+          <Route
+            path="allocation-results/departments/:departmentId"
+            element={<DepartmentAllocationResults />}
+          />
         </Route>
       </Route>
 
@@ -304,14 +308,14 @@ export function App() {
             element={<AllocationStatistics />}
           />
           <Route
-  path="academic-records/student-results"
-  element={<StudentAcademicResults />}
-/>
+            path="academic-records/student-results"
+            element={<StudentAcademicResults />}
+          />
 
-<Route
-  path="academic-records/student-results/:id"
-  element={<StudentAcademicRecordDetails />}
-/>
+          <Route
+            path="academic-records/student-results/:id"
+            element={<StudentAcademicRecordDetails />}
+          />
         </Route>
       </Route>
 

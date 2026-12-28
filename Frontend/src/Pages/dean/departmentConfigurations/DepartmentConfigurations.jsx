@@ -1,17 +1,16 @@
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  Search,
   RefreshCw,
   ChevronLeft,
   ChevronRight,
   AlertCircle,
-  Eye,
+  Search,
+  X,
 } from "lucide-react";
 
 import { getDepartmentConfigurations } from "../../../services/dean/departmentConfigurationService";
-
 import styles from "./DepartmentConfigurations.module.css";
 
 const STATUS_OPTIONS = [
@@ -25,10 +24,34 @@ const STATUS_OPTIONS = [
 const formatStatus = (status) =>
   status?.replaceAll("_", " ") || "UNKNOWN";
 
-const formatDate = (date) => {
-  if (!date) return "—";
+const getDepartmentName = (item) => {
+  const department = item.department;
 
-  return new Date(date).toLocaleDateString();
+  if (typeof department === "string") {
+    return department;
+  }
+
+  return (
+    department?.name ||
+    department?.departmentName ||
+    item.departmentName ||
+    "Department name unavailable"
+  );
+};
+
+const getSelectionPeriodName = (item) => {
+  const period = item.selectionPeriod;
+
+  if (typeof period === "string") {
+    return period;
+  }
+
+  return (
+    period?.name ||
+    period?.periodName ||
+    item.selectionPeriodName ||
+    "Selection period name unavailable"
+  );
 };
 
 function DepartmentConfigurations() {
@@ -43,14 +66,9 @@ function DepartmentConfigurations() {
     totalPages: 1,
   });
 
-  const [filters, setFilters] = useState({
-    selectionPeriodId: "",
-    departmentId: "",
-    status: "PENDING_APPROVAL",
-  });
-
   const [searchDepartment, setSearchDepartment] = useState("");
   const [searchPeriod, setSearchPeriod] = useState("");
+  const [status, setStatus] = useState("ALL");
 
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -68,9 +86,6 @@ function DepartmentConfigurations() {
         }
 
         const result = await getDepartmentConfigurations({
-          selectionPeriodId: filters.selectionPeriodId,
-          departmentId: filters.departmentId,
-          status: filters.status === "ALL" ? "" : filters.status,
           page,
           limit: pagination.limit,
           sortBy: "createdAt",
@@ -95,39 +110,43 @@ function DepartmentConfigurations() {
         setRefreshing(false);
       }
     },
-    [filters, pagination.limit]
+    [pagination.limit]
   );
 
   useEffect(() => {
     fetchConfigurations(1);
   }, [fetchConfigurations]);
 
-  const handleFilter = (event) => {
-    event.preventDefault();
+  // Automatic filtering of currently loaded records
+  const filteredConfigurations = useMemo(() => {
+    const departmentQuery = searchDepartment.trim().toLowerCase();
+    const periodQuery = searchPeriod.trim().toLowerCase();
 
-    setFilters({
-      selectionPeriodId: searchPeriod.trim(),
-      departmentId: searchDepartment.trim(),
-      status: filters.status,
+    return configurations.filter((item) => {
+      const departmentName = getDepartmentName(item).toLowerCase();
+      const periodName = getSelectionPeriodName(item).toLowerCase();
+
+      const matchesDepartment =
+        !departmentQuery || departmentName.includes(departmentQuery);
+
+      const matchesPeriod =
+        !periodQuery || periodName.includes(periodQuery);
+
+      const matchesStatus =
+        status === "ALL" || item.status === status;
+
+      return (
+        matchesDepartment &&
+        matchesPeriod &&
+        matchesStatus
+      );
     });
-  };
-
-  const handleStatusChange = (event) => {
-    setFilters((prev) => ({
-      ...prev,
-      status: event.target.value,
-    }));
-  };
+  }, [configurations, searchDepartment, searchPeriod, status]);
 
   const handleReset = () => {
     setSearchDepartment("");
     setSearchPeriod("");
-
-    setFilters({
-      selectionPeriodId: "",
-      departmentId: "",
-      status: "PENDING_APPROVAL",
-    });
+    setStatus("ALL");
   };
 
   const handlePageChange = (page) => {
@@ -147,12 +166,21 @@ function DepartmentConfigurations() {
   };
 
   const handleView = (configuration) => {
+    if (!configuration?.id) return;
+
     navigate(
       `/dean/department-configurations/${configuration.id}`,
       {
         state: { configuration },
       }
     );
+  };
+
+  const handleRowKeyDown = (event, configuration) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      handleView(configuration);
+    }
   };
 
   return (
@@ -195,68 +223,77 @@ function DepartmentConfigurations() {
         </div>
       </div>
 
-      {/* Filters */}
-      <form className={styles.filters} onSubmit={handleFilter}>
+      {/* Automatic Search and Filters */}
+      <div className={styles.filters}>
         <div className={styles.filterHeader}>
-          <h3>Filter Configurations</h3>
+          <h3>Search Configurations</h3>
 
           <button
             type="button"
             onClick={handleReset}
             className={styles.resetButton}
           >
-            Reset Filters
+            <X size={14} />
+            Clear Filters
           </button>
         </div>
 
         <div className={styles.filterGrid}>
           <div className={styles.filterField}>
-            <label htmlFor="departmentId">Department ID</label>
-            <input
-              id="departmentId"
-              type="text"
-              placeholder="Enter department ID"
-              value={searchDepartment}
-              onChange={(e) => setSearchDepartment(e.target.value)}
-            />
+            <label htmlFor="departmentSearch">
+              Department Name
+            </label>
+
+            <div className={styles.searchInputWrapper}>
+              <Search size={16} />
+
+              <input
+                id="departmentSearch"
+                type="text"
+                placeholder="Search department name..."
+                value={searchDepartment}
+                onChange={(e) => setSearchDepartment(e.target.value)}
+              />
+            </div>
           </div>
 
           <div className={styles.filterField}>
-            <label htmlFor="selectionPeriodId">
-              Selection Period ID
+            <label htmlFor="periodSearch">
+              Selection Period Name
             </label>
-            <input
-              id="selectionPeriodId"
-              type="text"
-              placeholder="Enter selection period ID"
-              value={searchPeriod}
-              onChange={(e) => setSearchPeriod(e.target.value)}
-            />
+
+            <div className={styles.searchInputWrapper}>
+              <Search size={16} />
+
+              <input
+                id="periodSearch"
+                type="text"
+                placeholder="Search selection period..."
+                value={searchPeriod}
+                onChange={(e) => setSearchPeriod(e.target.value)}
+              />
+            </div>
           </div>
 
           <div className={styles.filterField}>
             <label htmlFor="status">Approval Status</label>
+
             <select
               id="status"
-              value={filters.status}
-              onChange={handleStatusChange}
+              value={status}
+              onChange={(e) => setStatus(e.target.value)}
             >
-              {STATUS_OPTIONS.map((status) => (
-                <option key={status} value={status}>
-                  {status === "ALL"
+              {STATUS_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {option === "ALL"
                     ? "All Statuses"
-                    : formatStatus(status)}
+                    : formatStatus(option)}
                 </option>
               ))}
             </select>
           </div>
-
-          <button type="submit" className={styles.searchButton}>
-            <Search size={17} />
-            Apply Filters
-          </button>
         </div>
-      </form>
+      </div>
 
       {/* Error */}
       {error && (
@@ -270,63 +307,73 @@ function DepartmentConfigurations() {
       <div className={styles.tableContainer}>
         <div className={styles.tableHeader}>
           <h3>Department Configurations</h3>
-          <span>{pagination.total} records found</span>
+
+          <span>
+            {loading
+              ? "Loading..."
+              : `${filteredConfigurations.length} records shown`}
+          </span>
         </div>
 
         {loading ? (
           <div className={styles.message}>
             Loading configurations...
           </div>
-        ) : configurations.length === 0 ? (
+        ) : filteredConfigurations.length === 0 ? (
           <div className={styles.message}>
-            No department configurations found.
+            {configurations.length === 0
+              ? "No department configurations found."
+              : "No configurations match your search."}
           </div>
         ) : (
           <div className={styles.tableScroll}>
             <table>
               <thead>
                 <tr>
-                  <th>Department ID</th>
-                  <th>Selection Period ID</th>
+                  <th>Department</th>
+                  <th>Selection Period</th>
                   <th>Proposed Capacity</th>
                   <th>Approved Capacity</th>
                   <th>Female Quota</th>
                   <th>Status</th>
-                  <th>Submitted Date</th>
-                  <th>Action</th>
                 </tr>
               </thead>
 
               <tbody>
-                {configurations.map((item) => (
-                  <tr key={item.id}>
-                    <td>{item.departmentId}</td>
-                    <td>{item.selectionPeriodId}</td>
+                {filteredConfigurations.map((item) => (
+                  <tr
+                    key={item.id}
+                    className={styles.clickableRow}
+                    onClick={() => handleView(item)}
+                    onKeyDown={(event) =>
+                      handleRowKeyDown(event, item)
+                    }
+                    tabIndex={0}
+                    role="link"
+                    aria-label={`View configuration for ${getDepartmentName(item)}`}
+                  >
+                    <td>{getDepartmentName(item)}</td>
+
+                    <td>{getSelectionPeriodName(item)}</td>
+
                     <td>{item.proposedCapacity ?? "—"}</td>
+
                     <td>{item.approvedCapacity ?? "—"}</td>
+
                     <td>
                       {item.femaleQuotaPercentage != null
                         ? `${item.femaleQuotaPercentage}%`
                         : "—"}
                     </td>
+
                     <td>
                       <span
-                        className={`${styles.status} ${styles[item.status]}`}
+                        className={`${styles.status} ${
+                          styles[item.status] || ""
+                        }`}
                       >
                         {formatStatus(item.status)}
                       </span>
-                    </td>
-                    <td>{formatDate(item.createdAt)}</td>
-                    <td>
-                      <button
-                        type="button"
-                        className={styles.viewButton}
-                        onClick={() => handleView(item)}
-                        title="View configuration"
-                      >
-                        <Eye size={16} />
-                        View
-                      </button>
                     </td>
                   </tr>
                 ))}

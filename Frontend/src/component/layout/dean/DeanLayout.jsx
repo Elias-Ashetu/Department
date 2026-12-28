@@ -35,6 +35,11 @@ function DeanLayout() {
       label: "Dashboard",
     },
     {
+  path: "/dean/allocation-results",
+  icon: "▤",
+  label: "Allocation Results",
+},
+    {
       path: "/dean/department",
       icon: "♙",
       label: "Departments",

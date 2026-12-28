@@ -24,8 +24,7 @@
   font-size: 14px;
 }
 
-.refreshButton,
-.searchButton {
+.refreshButton {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -83,7 +82,7 @@
   color: var(--primary-color);
 }
 
-/* Filters */
+/* Automatic Search and Filters */
 
 .filters {
   background: var(--bg-primary);
@@ -108,6 +107,9 @@
 }
 
 .resetButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   border: none;
   background: transparent;
   color: var(--primary-color);
@@ -118,7 +120,7 @@
 
 .filterGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   align-items: end;
 }
@@ -127,6 +129,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .filterField label {
@@ -155,9 +158,21 @@
   border-color: var(--primary-color);
 }
 
-.searchButton {
-  height: 42px;
-  white-space: nowrap;
+.searchInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchInputWrapper > svg {
+  position: absolute;
+  left: 11px;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.searchInputWrapper input {
+  padding-left: 36px;
 }
 
 /* Error */
@@ -223,8 +238,18 @@
   color: var(--text-primary);
 }
 
-.tableScroll tbody tr:hover {
+.clickableRow {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.clickableRow:hover {
   background: var(--bg-secondary);
+}
+
+.clickableRow:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -2px;
 }
 
 .status {
@@ -253,18 +278,6 @@
 .REJECTED {
   background: #fee2e2;
   color: #991b1b;
-}
-
-.viewButton {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  border: none;
-  background: transparent;
-  color: var(--primary-color);
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 12px;
 }
 
 .message {
@@ -336,12 +349,9 @@
     grid-template-columns: 1fr;
   }
 
-  .searchButton {
-    width: 100%;
-  }
-
   .filterHeader {
     align-items: flex-start;
+    gap: 10px;
   }
 
   .pagination {
