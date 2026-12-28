@@ -5,6 +5,7 @@ const BASE_URL = `${API_URL}/api/allocation-runs`;
 const SELECTION_PERIOD_URL = `${API_URL}/api/selection-periods`;
 const ALLOCATION_RESULTS_URL = `${API_URL}/api/allocation-results`;
 const SUBMISSION_URL = `${API_URL}/api/allocation-submissions`;
+const ADJUSTMENTS_URL = `${API_URL}/api/allocation-adjustments`;
 
 /* -------------------- RESPONSE HELPERS -------------------- */
 
@@ -52,6 +53,22 @@ const apiRequest = async (url, options = {}) => {
   return handleResponse(response, "API request failed.");
 };
 
+const buildQueryParams = (filters = {}) => {
+  const params = new URLSearchParams();
+
+  Object.entries(filters).forEach(([key, value]) => {
+    if (
+      value !== undefined &&
+      value !== null &&
+      value !== ""
+    ) {
+      params.append(key, value);
+    }
+  });
+
+  return params.toString();
+};
+
 /* -------------------- NORMALIZERS -------------------- */
 
 const normalizeArray = (value) => {
@@ -72,7 +89,6 @@ const normalizeArray = (value) => {
 
 const normalizeSubmissionResponse = (response, run) => {
   const data = response?.data ?? response;
-
   const submissions = normalizeArray(data);
 
   const allocationRun =
@@ -91,10 +107,7 @@ const normalizeSubmissionResponse = (response, run) => {
 
 // GET /api/allocation-runs
 export const getAllocationRuns = async () => {
-  const data = await apiRequest(
-    BASE_URL,
-    { method: "GET" }
-  );
+  const data = await apiRequest(BASE_URL);
 
   return normalizeArray(data);
 };
@@ -135,25 +148,16 @@ export const executeAllocationRun = async (runId) => {
 
 // GET /api/selection-periods
 export const getSelectionPeriods = async (filters = {}) => {
-  const params = new URLSearchParams();
-
-  if (filters.academicYearId) {
-    params.append("academicYearId", filters.academicYearId);
-  }
-
-  if (filters.status) {
-    params.append("status", filters.status);
-  }
-
-  if (filters.type) {
-    params.append("type", filters.type);
-  }
-
-  params.append("page", filters.page || 1);
-  params.append("limit", filters.limit || 100);
+  const params = buildQueryParams({
+    academicYearId: filters.academicYearId,
+    status: filters.status,
+    type: filters.type,
+    page: filters.page || 1,
+    limit: filters.limit || 100,
+  });
 
   const data = await apiRequest(
-    `${SELECTION_PERIOD_URL}?${params.toString()}`
+    `${SELECTION_PERIOD_URL}?${params}`
   );
 
   return normalizeArray(data);
@@ -162,15 +166,197 @@ export const getSelectionPeriods = async (filters = {}) => {
 /* -------------------- ALLOCATION RESULTS -------------------- */
 
 // GET /api/allocation-results/runs/:allocationRunId/results
+// Supports pagination.
 export const getAllocationResultsByRunId = async (
-  allocationRunId
+  allocationRunId,
+  filters = {}
 ) => {
   if (!allocationRunId) {
     throw new Error("Allocation run ID is required.");
   }
 
+  const params = buildQueryParams({
+    page: filters.page || 1,
+    limit: filters.limit || 20,
+  });
+
   return apiRequest(
-    `${ALLOCATION_RESULTS_URL}/runs/${allocationRunId}/results`
+    `${ALLOCATION_RESULTS_URL}/runs/${allocationRunId}/results?${params}`
+  );
+};
+
+/* -------------------- ALLOCATION ADJUSTMENTS -------------------- */
+
+// GET /api/allocation-adjustments/runs/:allocationRunId/candidates
+export const getAllocationAdjustmentCandidates = async (
+  allocationRunId,
+  filters = {}
+) => {
+  if (!allocationRunId) {
+    throw new Error("Allocation run ID is required.");
+  }
+
+  const params = buildQueryParams({
+    departmentId: filters.departmentId,
+    status: filters.status,
+    search: filters.search,
+  });
+
+  const query = params ? `?${params}` : "";
+
+  return apiRequest(
+    `${ADJUSTMENTS_URL}/runs/${allocationRunId}/candidates${query}`
+  );
+};
+
+// GET /api/allocation-adjustments/runs/:allocationRunId/students/:studentId/details
+export const getAllocationAdjustmentStudentDetails = async (
+  allocationRunId,
+  studentId
+) => {
+  if (!allocationRunId || !studentId) {
+    throw new Error(
+      "Allocation run ID and student ID are required."
+    );
+  }
+
+  return apiRequest(
+    `${ADJUSTMENTS_URL}/runs/${allocationRunId}/students/${studentId}/details`
+  );
+};
+
+// PATCH /api/allocation-adjustments/runs/:allocationRunId/students/:studentId/adjust
+export const adjustStudentDepartment = async (
+  allocationRunId,
+  studentId,
+  newDepartmentId,
+  reason
+) => {
+  if (!allocationRunId || !studentId || !newDepartmentId) {
+    throw new Error(
+      "Allocation run ID, student ID and new department ID are required."
+    );
+  }
+
+  if (!reason?.trim()) {
+    throw new Error("Please provide an adjustment reason.");
+  }
+
+  return apiRequest(
+    `${ADJUSTMENTS_URL}/runs/${allocationRunId}/students/${studentId}/adjust`,
+    {
+      method: "PATCH",
+      body: JSON.stringify({
+        newDepartmentId,
+        reason: reason.trim(),
+      }),
+    }
+  );
+};
+
+// PATCH /api/allocation-adjustments/runs/:allocationRunId/students/:studentId/reallocate
+export const reallocateStudent = async (
+  allocationRunId,
+  studentId,
+  departmentId,
+  reason
+) => {
+  if (!allocationRunId || !studentId || !departmentId) {
+    throw new Error(
+      "Allocation run ID, student ID and department ID are required."
+    );
+  }
+
+  if (!reason?.trim()) {
+    throw new Error("Please provide a reallocation reason.");
+  }
+
+  return apiRequest(
+    `${ADJUSTMENTS_URL}/runs/${allocationRunId}/students/${studentId}/reallocate`,
+    {
+      method: "PATCH",
+      body: JSON.stringify({
+        departmentId,
+        reason: reason.trim(),
+      }),
+    }
+  );
+};
+
+// PATCH /api/allocation-adjustments/runs/:allocationRunId/students/:studentId/unallocate
+export const unallocateStudent = async (
+  allocationRunId,
+  studentId,
+  reason
+) => {
+  if (!allocationRunId || !studentId) {
+    throw new Error(
+      "Allocation run ID and student ID are required."
+    );
+  }
+
+  if (!reason?.trim()) {
+    throw new Error("Please provide an unallocation reason.");
+  }
+
+  return apiRequest(
+    `${ADJUSTMENTS_URL}/runs/${allocationRunId}/students/${studentId}/unallocate`,
+    {
+      method: "PATCH",
+      body: JSON.stringify({
+        reason: reason.trim(),
+      }),
+    }
+  );
+};
+
+/* -------------------- ADJUSTMENT HISTORY -------------------- */
+
+// GET /api/allocation-adjustments/history
+export const getAllocationAdjustmentHistory = async (
+  filters = {}
+) => {
+  const params = buildQueryParams({
+    allocationRunId: filters.allocationRunId,
+    studentId: filters.studentId,
+    departmentId: filters.departmentId,
+    adjustedBy: filters.adjustedBy,
+  });
+
+  const query = params ? `?${params}` : "";
+
+  return apiRequest(
+    `${ADJUSTMENTS_URL}/history${query}`
+  );
+};
+
+// GET /api/allocation-adjustments/students/:studentId/history
+export const getStudentAdjustmentHistory = async (
+  studentId,
+  allocationRunId
+) => {
+  if (!studentId) {
+    throw new Error("Student ID is required.");
+  }
+
+  const params = buildQueryParams({ allocationRunId });
+  const query = params ? `?${params}` : "";
+
+  return apiRequest(
+    `${ADJUSTMENTS_URL}/students/${studentId}/history${query}`
+  );
+};
+
+// GET /api/allocation-adjustments/history/:adjustmentId
+export const getAllocationAdjustmentById = async (
+  adjustmentId
+) => {
+  if (!adjustmentId) {
+    throw new Error("Adjustment ID is required.");
+  }
+
+  return apiRequest(
+    `${ADJUSTMENTS_URL}/history/${adjustmentId}`
   );
 };
 
@@ -215,7 +401,9 @@ export const getAllocationSubmissionById = async (
     throw new Error("Submission ID is required.");
   }
 
-  return apiRequest(`${SUBMISSION_URL}/${submissionId}`);
+  return apiRequest(
+    `${SUBMISSION_URL}/${submissionId}`
+  );
 };
 
 /* -------------------- ALL SUBMISSION HISTORY -------------------- */
@@ -260,13 +448,6 @@ export const getAllAllocationSubmissions = async () => {
       new Date(b.submittedAt || b.createdAt || 0) -
       new Date(a.submittedAt || a.createdAt || 0)
   );
-
-  console.log("ALLOCATION SUBMISSIONS RESPONSE:", {
-    totalRuns: allocationRuns.length,
-    totalSubmissions: submissions.length,
-    submissions,
-    failedRuns,
-  });
 
   return {
     submissions,

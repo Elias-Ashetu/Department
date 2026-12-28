@@ -1,4 +1,3 @@
-
 /* =========================
    MAIN LAYOUT
 ========================= */
@@ -713,9 +712,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .nestedNavigation,
-  .subNavLink,
-  .navChevron,
-  .coordinatorSidebar,
+  .subNavLink, 
+  .navChevron, 
+  .coordinatorSidebar, 
   .sidebarOverlay {
     transition: none;
     animation: none;

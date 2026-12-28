@@ -1,29 +1,22 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-
 import {
   ArrowLeft,
   RefreshCw,
-  Loader2,
+  SlidersHorizontal,
+  ChevronLeft,
+  ChevronRight,
   AlertCircle,
-  CheckCircle2,
-  ClipboardList,
+  CheckCircle,
 } from "lucide-react";
 
-import {
-  getAllocationResultsByRunId,
-} from "../../../services/coordinator/allocationRunService";
-
-import AllocationExecutionSummary 
-from "../components/allocation/allocationResults/executionSummary/ExecutionSummary";
-
-import AllocationResultsTable 
-from "../components/allocation/allocationResults/allocationResultsTable/AllocationResultsTable.jsx";
-
+import { getAllocationResultsByRunId } from "../../../services/coordinator/allocationRunService";
 import styles from "./AllocationExecutionResults.module.css";
 
-function AllocationExecutionResults() {
+const PAGE_LIMIT = 20;
+
+const AllocationExecutionResults = () => {
   const { runId } = useParams();
   const navigate = useNavigate();
 
@@ -31,203 +24,343 @@ function AllocationExecutionResults() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
+  const [page, setPage] = useState(1);
 
-  const fetchAllocationResults = useCallback(
-    async (isRefresh = false) => {
-      try {
-        if (isRefresh) {
-          setRefreshing(true);
-        } else {
-          setLoading(true);
-        }
+  const fetchResults = useCallback(async (currentPage = page) => {
+    try {
+      setError("");
+      setLoading(!resultsData);
+      setRefreshing(!!resultsData);
 
-        setError("");
+      const response = await getAllocationResultsByRunId(runId, {
+        page: currentPage,
+        limit: PAGE_LIMIT,
+      });
 
-        const data = await getAllocationResultsByRunId(runId);
+      const payload =
+        response?.data?.data ??
+        response?.data ??
+        response;
 
-        setResultsData(data);
-      } catch (err) {
-        setError(
-          err.message || "Failed to load allocation results."
+      if (payload?.success === false) {
+        throw new Error(
+          payload.message || "Failed to retrieve allocation results."
         );
-      } finally {
-        setLoading(false);
-        setRefreshing(false);
       }
-    },
-    [runId]
-  );
+
+      const allocationData = payload?.allocationRun
+        ? payload
+        : payload?.data;
+
+      if (!allocationData?.allocationRun) {
+        throw new Error("Invalid allocation results response.");
+      }
+
+      setResultsData(allocationData);
+    } catch (err) {
+      setError(
+        err?.response?.data?.message ||
+        err?.message ||
+        "Unable to load allocation results."
+      );
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  }, [runId, page, resultsData]);
 
   useEffect(() => {
-    if (runId) {
-      fetchAllocationResults();
-    } else {
-      setError("Allocation run ID is missing.");
-      setLoading(false);
-    }
-  }, [runId, fetchAllocationResults]);
+    fetchResults(page);
+  }, [runId, page]);
 
-  const handleBack = () => {
-    navigate(`/coordinator/allocation-runs/${runId}`);
+  const handleRefresh = () => {
+    fetchResults(page);
   };
 
-  if (loading) {
+  const handlePageChange = (newPage) => {
+    if (
+      newPage < 1 ||
+      newPage > (resultsData?.pagination?.totalPages || 1)
+    ) {
+      return;
+    }
+
+    setPage(newPage);
+  };
+
+  const allocationRun = resultsData?.allocationRun;
+  const summary = resultsData?.summary;
+  const pagination = resultsData?.pagination;
+  const results = resultsData?.results || [];
+
+  if (loading && !resultsData) {
     return (
-      <main className={styles.page}>
-        <div className={styles.loadingState}>
-          <Loader2 size={28} className={styles.spinner} />
-          <p>Loading allocation results...</p>
-        </div>
-      </main>
+      <div className={styles.loadingState}>
+        <RefreshCw className={styles.spin} size={28} />
+        <p>Loading allocation results...</p>
+      </div>
     );
   }
 
   if (error && !resultsData) {
     return (
-      <main className={styles.page}>
+      <div className={styles.errorState}>
+        <AlertCircle size={28} />
+        <h3>Unable to load results</h3>
+        <p>{error}</p>
         <button
           type="button"
-          className={styles.backButton}
-          onClick={handleBack}
+          onClick={() => fetchResults(page)}
         >
-          <ArrowLeft size={17} />
-          Back to Allocation Run
+          Try Again
         </button>
-
-        <div className={styles.errorState}>
-          <AlertCircle size={30} />
-          <h2>Unable to Load Allocation Results</h2>
-          <p>{error}</p>
-
-          <button
-            type="button"
-            onClick={() => fetchAllocationResults()}
-          >
-            Try Again
-          </button>
-        </div>
-      </main>
+      </div>
     );
   }
 
-  const allocationRun = resultsData?.allocationRun || {};
-  const summary = resultsData?.summary || {};
-
-  const results = Array.isArray(resultsData?.results)
-    ? resultsData.results
-    : [];
-
-  const isCompleted = allocationRun.status === "COMPLETED";
-
   return (
-    <main className={styles.page}>
-      <div className={styles.pageHeader}>
-        <div>
-          <button
-            type="button"
-            className={styles.backButton}
-            onClick={handleBack}
-          >
-            <ArrowLeft size={17} />
-            Back to Allocation Run
-          </button>
-
-          <h1>Allocation Execution Results</h1>
-
-          <p>
-            View allocated and unallocated students and their
-            department placement details.
-          </p>
-        </div>
+    <div className={styles.page}>
+      {/* HEADER */}
+      <header className={styles.header}>
+        <button
+          type="button"
+          className={styles.backButton}
+          onClick={() =>
+            navigate(`/coordinator/allocation-runs/${runId}`)
+          }
+        >
+          <ArrowLeft size={18} />
+          Back to Allocation Run
+        </button>
 
         <div className={styles.headerActions}>
           <button
             type="button"
             className={styles.refreshButton}
-            onClick={() => fetchAllocationResults(true)}
+            onClick={handleRefresh}
             disabled={refreshing}
           >
-            {refreshing ? (
-              <Loader2 size={17} className={styles.spinner} />
-            ) : (
-              <RefreshCw size={17} />
-            )}
+            <RefreshCw
+              size={16}
+              className={refreshing ? styles.spin : ""}
+            />
             Refresh
           </button>
-        </div>
-      </div>
 
+          <button
+            type="button"
+            className={styles.adjustButton}
+            onClick={() =>
+              navigate(
+                `/coordinator/allocation-runs/${runId}/adjustments`
+              )
+            }
+          >
+            <SlidersHorizontal size={17} />
+            Adjust Allocations
+          </button>
+        </div>
+      </header>
+
+      {/* ERROR NOTIFICATION */}
       {error && (
-        <div className={styles.errorMessage}>
+        <div className={styles.inlineError}>
           <AlertCircle size={18} />
-          <span>{error}</span>
+          {error}
         </div>
       )}
 
-      <section className={styles.successBanner}>
-        <div className={styles.successIcon}>
-          {isCompleted ? (
-            <CheckCircle2 size={23} />
-          ) : (
-            <ClipboardList size={23} />
-          )}
+      {/* COMPLETION BANNER */}
+      <section className={styles.completedBanner}>
+        <div className={styles.completedIcon}>
+          <CheckCircle size={24} />
         </div>
 
-        <div>
-          <h2>
-            {isCompleted
-              ? "Allocation Completed"
-              : `Allocation Run ${allocationRun.status || "Details"}`}
-          </h2>
-
+        <div className={styles.completedContent}>
+          <h2>Allocation Completed Successfully</h2>
           <p>
-            {allocationRun.runNumber
-              ? `Allocation Run #${allocationRun.runNumber}`
-              : "Allocation execution results"}
-
-            {allocationRun.algorithmVersion
-              ? ` · Algorithm Version ${allocationRun.algorithmVersion}`
-              : ""}
+            Run #{allocationRun?.runNumber} · {allocationRun?.status}
           </p>
         </div>
       </section>
 
+      {/* RUN INFORMATION */}
+      <section className={styles.runInformation}>
+        <div className={styles.informationItem}>
+          <span>Run Number</span>
+          <strong>#{allocationRun?.runNumber}</strong>
+        </div>
+
+        <div className={styles.informationItem}>
+          <span>Run ID</span>
+          <strong>{allocationRun?.id}</strong>
+        </div>
+
+        <div className={styles.informationItem}>
+          <span>Completed At</span>
+          <strong>
+            {allocationRun?.completedAt
+              ? new Date(allocationRun.completedAt).toLocaleString()
+              : "N/A"}
+          </strong>
+        </div>
+
+        <div className={styles.informationItem}>
+          <span>Algorithm Version</span>
+          <strong>
+            {allocationRun?.algorithmVersion || "N/A"}
+          </strong>
+        </div>
+      </section>
+
+      {/* SUMMARY */}
       <section className={styles.summarySection}>
         <div className={styles.sectionHeading}>
-          <h2>Execution Summary</h2>
-          <p>Overview of the allocation results.</p>
+          <div>
+            <h3>Allocation Summary</h3>
+            <p>Overview of the allocation execution results.</p>
+          </div>
         </div>
 
-        <AllocationExecutionSummary summary={summary} />
+        <div className={styles.summaryGrid}>
+          <div className={styles.summaryCard}>
+            <span>Total Students</span>
+            <strong>{summary?.totalResults ?? 0}</strong>
+          </div>
+
+          <div className={`${styles.summaryCard} ${styles.allocated}`}>
+            <span>Allocated Students</span>
+            <strong>{summary?.allocatedStudents ?? 0}</strong>
+          </div>
+
+          <div className={`${styles.summaryCard} ${styles.unallocated}`}>
+            <span>Unallocated Students</span>
+            <strong>{summary?.unallocatedStudents ?? 0}</strong>
+          </div>
+
+          <div className={styles.summaryCard}>
+            <span>Allocation Rate</span>
+            <strong>{summary?.allocationRate ?? 0}%</strong>
+          </div>
+        </div>
       </section>
 
+      {/* RESULTS TABLE */}
       <section className={styles.resultsSection}>
-        <div className={styles.sectionHeading}>
-          <h2>Allocation Results</h2>
-          <p>
-            Detailed student allocation records and department
-            placements.
-          </p>
+        <div className={styles.resultsHeading}>
+          <div>
+            <h3>Allocation Results</h3>
+            <p>
+              Showing {results.length} of{" "}
+              {pagination?.totalResults ?? 0} students
+            </p>
+          </div>
         </div>
 
-        <AllocationResultsTable results={results} />
+        <div className={styles.tableWrapper}>
+          <table className={styles.resultsTable}>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Student ID</th>
+                <th>Department</th>
+                <th>Preference Rank</th>
+                <th>Total Score</th>
+                <th>Allocation Method</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {results.length > 0 ? (
+                results.map((item, index) => (
+                  <tr key={item.id}>
+                    <td>
+                      {(page - 1) * PAGE_LIMIT + index + 1}
+                    </td>
+
+                    <td className={styles.studentId}>
+                      {item.student?.universityStudentId ||
+                        item.studentId ||
+                        "N/A"}
+                    </td>
+
+                    <td>
+                      <div className={styles.departmentCell}>
+                        <strong>
+                          {item.department?.name || "N/A"}
+                        </strong>
+                        <small>
+                          {item.department?.code || ""}
+                        </small>
+                      </div>
+                    </td>
+
+                    <td>{item.preferenceRank ?? "N/A"}</td>
+
+                    <td className={styles.scoreCell}>
+                      {item.totalScore ?? "N/A"}
+                    </td>
+
+                    <td>
+                      {item.allocationMethod || "N/A"}
+                    </td>
+
+                    <td>
+                      <span
+                        className={`${styles.allocationStatus} ${
+                          item.status?.toLowerCase() === "allocated"
+                            ? styles.statusAllocated
+                            : styles.statusUnallocated
+                        }`}
+                      >
+                        {item.status || "N/A"}
+                      </span>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan="7" className={styles.emptyResults}>
+                    No allocation results found.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        {/* PAGINATION */}
+        {pagination?.totalPages > 1 && (
+          <div className={styles.pagination}>
+            <span>
+              Page {pagination.page} of {pagination.totalPages}
+            </span>
+
+            <div className={styles.paginationActions}>
+              <button
+                type="button"
+                onClick={() => handlePageChange(page - 1)}
+                disabled={page <= 1}
+              >
+                <ChevronLeft size={17} />
+                Previous
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handlePageChange(page + 1)}
+                disabled={page >= pagination.totalPages}
+              >
+                Next
+                <ChevronRight size={17} />
+              </button>
+            </div>
+          </div>
+        )}
       </section>
-
-      <div className={styles.footerActions}>
-        <button type="button" onClick={handleBack}>
-          View Allocation Run Details
-        </button>
-
-        <button
-          type="button"
-          className={styles.secondaryButton}
-          onClick={() => navigate("/coordinator/allocation-runs")}
-        >
-          All Allocation Runs
-        </button>
-      </div>
-    </main>
+    </div>
   );
-}
+};
 
 export default AllocationExecutionResults;

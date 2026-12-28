@@ -90,6 +90,9 @@ import StudentEdit from "./Pages/coordinator/students/studentEdit/StudentEdit.js
 import AllocationRuns from "./Pages/coordinator/allocationRuns/AllocationRuns.jsx";
 import AllocationRunDetails from "./Pages/coordinator/allocationRunDetails/AllocationRunDetails.jsx";
 import AllocationExecutionResults from "./Pages/coordinator/allocationRunResults/AllocationExecutionResults.jsx";
+import AllocationAdjustments from"./Pages/coordinator/allocationRunResults/allocationAdjustment/AllocationAdjustments.jsx";
+import AllocationDetails from "./Pages/coordinator/allocationRunResults/allocationAdjustment/AllocationDetails.jsx";
+import StudentAdjustmentHistory from "./Pages/coordinator/allocationRunResults/allocationAdjustment/StudentAdjustmentHistory.jsx";
 import AllocationSubmissions from "./Pages/coordinator/allocationSubmissions/allocationSubmissions/AllocationSubmissions.jsx";
 import SubmissionDetails from "./Pages/coordinator/allocationSubmissions/submissionDetails/SubmissionDetails.jsx";
 import StudentPreferences from "./Pages/coordinator/studentPreferences/StudentPreferences.jsx";
@@ -273,6 +276,18 @@ export function App() {
             path="allocation-runs/:runId/results"
             element={<AllocationExecutionResults />}
           />
+          <Route
+  path="/coordinator/allocation-runs/:runId/adjustments"
+  element={<AllocationAdjustments />}
+/>
+<Route
+  path="/coordinator/allocation-adjustments/:runId/students/:studentId/history"
+  element={<StudentAdjustmentHistory />}
+/>
+<Route
+  path="/coordinator/allocation-adjustments/:runId/students/:studentId"
+  element={<AllocationDetails />}
+/>
           <Route
             path="allocation-submissions"
             element={<AllocationSubmissions />}
