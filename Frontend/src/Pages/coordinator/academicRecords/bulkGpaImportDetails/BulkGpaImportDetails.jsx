@@ -17,7 +17,9 @@ import {
 import styles from "./BulkGpaImportDetails.module.css";
 
 export default function BulkGpaImportDetails() {
-  const { batchId } = useParams();
+  const { batchId, id } = useParams();
+  const currentBatchId = batchId || id;
+
   const navigate = useNavigate();
 
   const [batch, setBatch] = useState(null);
@@ -29,18 +31,23 @@ export default function BulkGpaImportDetails() {
   const [success, setSuccess] = useState("");
 
   const loadDetails = useCallback(async () => {
-    if (!batchId) {
-      setError("Import batch ID is missing.");
+    if (
+      !currentBatchId ||
+      currentBatchId === "undefined" ||
+      currentBatchId === "null"
+    ) {
+      setError("Import batch ID is missing. Please return to import history.");
       setLoading(false);
       return;
     }
 
     try {
+      setLoading(true);
       setError("");
 
       const [batchData, rowData] = await Promise.all([
-        getGpaImportBatch(batchId),
-        getGpaImportRows(batchId),
+        getGpaImportBatch(currentBatchId),
+        getGpaImportRows(currentBatchId),
       ]);
 
       setBatch(batchData);
@@ -50,7 +57,7 @@ export default function BulkGpaImportDetails() {
     } finally {
       setLoading(false);
     }
-  }, [batchId]);
+  }, [currentBatchId]);
 
   useEffect(() => {
     loadDetails();
@@ -62,9 +69,9 @@ export default function BulkGpaImportDetails() {
       setError("");
       setSuccess("");
 
-      await setGpaImportDecision(batchId, rowId, decision);
+      await setGpaImportDecision(currentBatchId, rowId, decision);
 
-      const updatedRows = await getGpaImportRows(batchId);
+      const updatedRows = await getGpaImportRows(currentBatchId);
       setRows(updatedRows);
 
       setSuccess("Conflict decision saved successfully.");
@@ -81,16 +88,16 @@ export default function BulkGpaImportDetails() {
       setError("");
       setSuccess("");
 
-      const result = await processGpaImport(batchId);
+      const result = await processGpaImport(currentBatchId);
 
-      // Reload authoritative batch and row information after processing.
       const [updatedBatch, updatedRows] = await Promise.all([
-        getGpaImportBatch(batchId),
-        getGpaImportRows(batchId),
+        getGpaImportBatch(currentBatchId),
+        getGpaImportRows(currentBatchId),
       ]);
 
       setBatch(updatedBatch);
       setRows(updatedRows);
+
       setSuccess(result?.message || "GPA import processed successfully.");
 
       return true;
@@ -105,7 +112,9 @@ export default function BulkGpaImportDetails() {
   if (loading) {
     return (
       <div className={styles.page}>
-        <p className={styles.message}>Loading GPA import details...</p>
+        <p className={styles.message}>
+          Loading GPA import details...
+        </p>
       </div>
     );
   }
@@ -113,7 +122,10 @@ export default function BulkGpaImportDetails() {
   if (!batch && error) {
     return (
       <div className={styles.page}>
-        <div className={styles.errorMessage}>{error}</div>
+        <div className={styles.errorMessage} role="alert">
+          {error}
+        </div>
+
         <button
           type="button"
           className={styles.backButton}

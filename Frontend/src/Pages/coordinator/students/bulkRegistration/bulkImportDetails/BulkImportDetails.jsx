@@ -16,6 +16,17 @@ import BulkRegActions from "../../../components/bulkRegistration/bulkRegActions/
 
 import styles from "./BulkImportDetails.module.css";
 
+function getStatistics(batch, resultStatistics) {
+  const source = resultStatistics || batch?.statistics || batch || {};
+
+  return {
+    totalRows: source.totalRows ?? 0,
+    successfulRows: source.successfulRows ?? 0,
+    failedRows: source.failedRows ?? 0,
+    skippedRows: source.skippedRows ?? 0,
+  };
+}
+
 export default function BulkImportDetails() {
   const { batchId } = useParams();
   const navigate = useNavigate();
@@ -31,6 +42,12 @@ export default function BulkImportDetails() {
   const [resultStatistics, setResultStatistics] = useState(null);
 
   const loadDetails = useCallback(async () => {
+    if (!batchId) {
+      setError("Import batch ID is missing.");
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
     setError("");
 
@@ -40,13 +57,19 @@ export default function BulkImportDetails() {
         getStudentImportRows(batchId),
       ]);
 
-      setBatch(batchData);
-      setRows(rowData);
-
-      // Use final batch statistics if the backend provides them.
-      if (batchData.statistics) {
-        setResultStatistics(batchData.statistics);
+      if (!batchData?.id) {
+        throw new Error("Import batch was not found.");
       }
+
+      setBatch(batchData);
+      setRows(Array.isArray(rowData) ? rowData : []);
+
+      setResultStatistics({
+        totalRows: batchData.totalRows ?? 0,
+        successfulRows: batchData.successfulRows ?? 0,
+        failedRows: batchData.failedRows ?? 0,
+        skippedRows: batchData.skippedRows ?? 0,
+      });
     } catch (err) {
       setError(err.message || "Failed to load import details.");
     } finally {
@@ -55,11 +78,18 @@ export default function BulkImportDetails() {
   }, [batchId]);
 
   useEffect(() => {
+    setBatch(null);
+    setRows([]);
+    setResultStatistics(null);
+    setSuccess("");
     loadDetails();
   }, [loadDetails]);
 
+  const status = String(batch?.status || "").toUpperCase();
+  const isReady = status === "READY";
+
   const handleDecision = async (rowId, decision) => {
-    if (!batch?.id || batch.status !== "READY") return;
+    if (!batch?.id || !isReady) return;
 
     setSavingRowId(rowId);
     setError("");
@@ -73,8 +103,8 @@ export default function BulkImportDetails() {
 
       setSuccess(
         decision === "UPDATE"
-          ? "Update decision saved."
-          : "Skip decision saved."
+          ? "Update decision saved successfully."
+          : "Skip decision saved successfully."
       );
     } catch (err) {
       setError(err.message || "Failed to save conflict decision.");
@@ -83,64 +113,72 @@ export default function BulkImportDetails() {
     }
   };
 
-  
-const handleProcess = async () => {
-  if (!batch?.id || batch.status !== "READY") {
-    setError("Only READY imports can be processed.");
-    return;
-  }
-
-  const unresolved = rows.filter(
-    (row) => row.requiresDecision && !row.decision
-  );
-
-  if (unresolved.length > 0) {
-    setError("Please resolve all existing student conflicts first.");
-    return;
-  }
-
-  setProcessing(true);
-  setError("");
-  setSuccess("");
-
-  try {
-    const result = await processStudentImport(batch.id);
-
-    setResultStatistics(result.statistics || null);
-
-    if (result.batch) {
-      setBatch(result.batch);
+  const handleProcess = async () => {
+    if (!batch?.id || !isReady) {
+      setError("Only READY imports can be processed.");
+      return;
     }
 
-    await loadDetails();
+    const unresolved = rows.filter(
+      (row) => row.requiresDecision && !row.decision
+    );
 
-    setSuccess("Student registration import processed successfully.");
-  } catch (err) {
-    setError(err.message || "Failed to process student registration.");
-  } finally {
-    setProcessing(false);
-  }
-};
+    if (unresolved.length > 0) {
+      setError("Please resolve all existing student conflicts first.");
+      return;
+    }
 
+    setProcessing(true);
+    setError("");
+    setSuccess("");
 
-  // Prefer processing statistics; otherwise use statistics
-  // supplied by the batch details endpoint.
-  const displayedStatistics =
-    resultStatistics || batch?.statistics || null;
+    try {
+      const result = await processStudentImport(batch.id);
+
+      if (result?.batch) {
+        setBatch(result.batch);
+      }
+
+      if (result?.statistics) {
+        setResultStatistics(result.statistics);
+      }
+
+      await loadDetails();
+
+      setSuccess("Student registration import processed successfully.");
+    } catch (err) {
+      setError(err.message || "Failed to process student registration.");
+    } finally {
+      setProcessing(false);
+    }
+  };
+
+  const displayedStatistics = getStatistics(
+    batch,
+    resultStatistics
+  );
 
   return (
     <div className={styles.detailsPage}>
       <header className={styles.pageHeader}>
         <div>
-          <span className={styles.pageEyebrow}>STUDENT MANAGEMENT</span>
+          <span className={styles.pageEyebrow}>
+            STUDENT MANAGEMENT
+          </span>
+
           <h1>Import Details</h1>
-          <p>Review and manage your student registration import.</p>
+
+          <p>
+            Review and manage your student registration import.
+          </p>
         </div>
 
         <button
           type="button"
           className={styles.backButton}
-          onClick={() => navigate("/coordinator/students/bulk-register")}
+          onClick={() =>
+            navigate("/coordinator/students/bulk-register")
+          }
         >
           Back to imports
         </button>
@@ -166,47 +204,37 @@ const handleProcess = async () => {
         <>
           <BulkImportSummary batch={batch} />
 
-          {displayedStatistics && (
-            <section className={styles.resultSection}>
-              <h2>Final processing results</h2>
+          <section className={styles.resultSection}>
+            <h2>Import processing statistics</h2>
 
-              <div className={styles.resultGrid}>
-                <div>
-                  <span>Total rows</span>
-                  <strong>
-                    {displayedStatistics.totalRows ?? 0}
-                  </strong>
-                </div>
-
-                <div>
-                  <span>Successful</span>
-                  <strong>
-                    {displayedStatistics.successfulRows ?? 0}
-                  </strong>
-                </div>
-
-                <div>
-                  <span>Failed</span>
-                  <strong>
-                    {displayedStatistics.failedRows ?? 0}
-                  </strong>
-                </div>
-
-                <div>
-                  <span>Skipped</span>
-                  <strong>
-                    {displayedStatistics.skippedRows ?? 0}
-                  </strong>
-                </div>
+            <div className={styles.resultGrid}>
+              <div>
+                <span>Total rows</span>
+                <strong>{displayedStatistics.totalRows}</strong>
               </div>
-            </section>
-          )}
+
+              <div>
+                <span>Successful</span>
+                <strong>{displayedStatistics.successfulRows}</strong>
+              </div>
+
+              <div>
+                <span>Failed</span>
+                <strong>{displayedStatistics.failedRows}</strong>
+              </div>
+
+              <div>
+                <span>Skipped</span>
+                <strong>{displayedStatistics.skippedRows}</strong>
+              </div>
+            </div>
+          </section>
 
           <BulkConflictReview
             rows={rows}
             onDecision={handleDecision}
             savingRowId={savingRowId}
-            disabled={processing || batch.status !== "READY"}
+            disabled={processing || !isReady}
           />
 
           <BulkStudentPreview rows={rows} />
@@ -220,7 +248,7 @@ const handleProcess = async () => {
         </>
       ) : (
         <p className={styles.loadingMessage}>
-          Import not found.
+          Import not found. {error}
         </p>
       )}
     </div>

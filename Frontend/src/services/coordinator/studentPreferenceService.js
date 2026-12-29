@@ -17,7 +17,6 @@ const handleResponse = async (response) => {
     );
   }
 
-  // Preserve pagination because it is outside result.data
   return {
     data: result.data ?? [],
     pagination: result.pagination ?? null,
@@ -27,15 +26,14 @@ const handleResponse = async (response) => {
 
 /**
  * GET /api/student-preferences/all
- * Retrieves student preference records with filters and pagination.
+ * Retrieves student preferences with filters and pagination.
  */
-
 export const getAllStudentPreferences = async (filters = {}) => {
   const params = new URLSearchParams();
 
   const allowedFilters = [
     "selectionPeriodId",
-    "universityStudentId",
+    "studentUniversityId",
     "departmentId",
     "page",
     "limit",
@@ -45,20 +43,28 @@ export const getAllStudentPreferences = async (filters = {}) => {
     const value = filters[key];
 
     if (value !== undefined && value !== null && value !== "") {
-      params.set(key, String(value));
+      params.set(key, String(value).trim());
     }
   });
 
-  const response = await fetch(
-    `${BASE_URL}/all?${params.toString()}`,
-    {
-      method: "GET",
-      credentials: "include",
-      headers: {
-        Accept: "application/json",
-      },
-    }
-  );
+  const queryString = params.toString();
+  const requestUrl = `${BASE_URL}/all${
+    queryString ? `?${queryString}` : ""
+  }`;
 
-  return handleResponse(response);
+  console.log("Student preferences API request:", requestUrl);
+
+  const response = await fetch(requestUrl, {
+    method: "GET",
+    credentials: "include",
+    headers: {
+      Accept: "application/json",
+    },
+  });
+
+  const result = await handleResponse(response);
+
+  console.log("Student preferences API response:", result);
+
+  return result;
 };

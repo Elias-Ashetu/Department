@@ -10,9 +10,7 @@ export default function BulkRegActions({
 }) {
   const [showConfirmation, setShowConfirmation] = useState(false);
 
-  if (!batch) return null;
-
-  const status = String(batch.status || "").toUpperCase();
+  const status = String(batch?.status || "").toUpperCase();
 
   const unresolved = rows.filter(
     (row) => row.requiresDecision && !row.decision
@@ -26,14 +24,11 @@ export default function BulkRegActions({
   ].includes(status);
 
   const canProcess =
-    ready && rows.length > 0 && unresolved === 0 && !processing;
-
-  const handleConfirm = () => {
-    if (!canProcess) return;
-
-    setShowConfirmation(false);
-    onProcess();
-  };
+    Boolean(batch?.id) &&
+    ready &&
+    rows.length > 0 &&
+    unresolved === 0 &&
+    !processing;
 
   useEffect(() => {
     if (!showConfirmation || processing) return;
@@ -46,15 +41,35 @@ export default function BulkRegActions({
 
     window.addEventListener("keydown", handleEscape);
 
-    return () => window.removeEventListener("keydown", handleEscape);
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
   }, [showConfirmation, processing]);
+
+  // All hooks must be called before this conditional return.
+  if (!batch) return null;
+
+  const handleConfirm = () => {
+    if (!canProcess) return;
+
+    setShowConfirmation(false);
+    onProcess();
+  };
+
+  const closeConfirmation = () => {
+    if (!processing) {
+      setShowConfirmation(false);
+    }
+  };
 
   return (
     <>
       <section className={styles.bulkActionsSection}>
         <div className={styles.bulkActionsInformation}>
           <h2>
-            {completed ? "Registration completed" : "Process registration"}
+            {completed
+              ? "Registration completed"
+              : "Process registration"}
           </h2>
 
           {completed ? (
@@ -97,11 +112,8 @@ export default function BulkRegActions({
         <div
           className={styles.confirmationOverlay}
           onMouseDown={(event) => {
-            if (
-              event.target === event.currentTarget &&
-              !processing
-            ) {
-              setShowConfirmation(false);
+            if (event.target === event.currentTarget) {
+              closeConfirmation();
             }
           }}
         >
@@ -119,11 +131,21 @@ export default function BulkRegActions({
               Are you sure you want to process this student import?
             </p>
 
+            <p>
+              Total records: <strong>{rows.length}</strong>
+            </p>
+
+            {unresolved > 0 && (
+              <p className={styles.bulkWarningMessage}>
+                There are still {unresolved} unresolved decisions.
+              </p>
+            )}
+
             <div className={styles.confirmationActions}>
               <button
                 type="button"
                 className={styles.cancelButton}
-                onClick={() => setShowConfirmation(false)}
+                onClick={closeConfirmation}
                 disabled={processing}
               >
                 Cancel
@@ -133,9 +155,11 @@ export default function BulkRegActions({
                 type="button"
                 className={styles.confirmProcessButton}
                 onClick={handleConfirm}
-                disabled={processing}
+                disabled={!canProcess}
               >
-                {processing ? "Processing..." : "Confirm and process"}
+                {processing
+                  ? "Processing..."
+                  : "Confirm and process"}
               </button>
             </div>
           </section>

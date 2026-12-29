@@ -1,6 +1,8 @@
 
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import styles from "./BulkConflictReview.module.css";
+
+const PAGE_SIZE = 5;
 
 export default function BulkConflictReview({
   rows = [],
@@ -8,7 +10,35 @@ export default function BulkConflictReview({
   savingRowId,
   disabled = false,
 }) {
-  const conflicts = rows.filter((row) => row.requiresDecision);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const conflicts = useMemo(
+    () => rows.filter((row) => row.requiresDecision),
+    [rows]
+  );
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(conflicts.length / PAGE_SIZE)
+  );
+
+  useEffect(() => {
+    setCurrentPage((page) => Math.min(page, totalPages));
+  }, [totalPages]);
+
+  const startIndex = (currentPage - 1) * PAGE_SIZE;
+  const currentConflicts = conflicts.slice(
+    startIndex,
+    startIndex + PAGE_SIZE
+  );
+
+  const unresolvedCount = conflicts.filter(
+    (row) => !row.decision
+  ).length;
+
+  const goToPage = (page) => {
+    setCurrentPage(Math.max(1, Math.min(page, totalPages)));
+  };
 
   if (!conflicts.length) return null;
 
@@ -18,8 +48,8 @@ export default function BulkConflictReview({
         <div>
           <h2>Existing student conflicts</h2>
           <p>
-            These records match existing students. Choose what to do with each
-            record before processing.
+            These records match existing students. Choose what to do
+            with each record before processing.
           </p>
         </div>
 
@@ -28,8 +58,24 @@ export default function BulkConflictReview({
         </span>
       </div>
 
+      <div className={styles.bulkConflictProgress}>
+        <span>
+          {conflicts.length - unresolvedCount} of {conflicts.length} decisions completed
+        </span>
+
+        {unresolvedCount > 0 ? (
+          <span className={styles.bulkUnresolved}>
+            {unresolvedCount} remaining
+          </span>
+        ) : (
+          <span className={styles.bulkResolved}>
+            All decisions completed
+          </span>
+        )}
+      </div>
+
       <div className={styles.bulkConflictList}>
-        {conflicts.map((row) => {
+        {currentConflicts.map((row) => {
           const data = row.rowData || {};
           const existing = row.existingData || {};
           const isSaving = savingRowId === row.id;
@@ -48,7 +94,7 @@ export default function BulkConflictReview({
                   </strong>
 
                   <span>
-                    Spreadsheet row: {row.rowNumber}
+                    Spreadsheet row: {row.rowNumber ?? "—"}
                   </span>
                 </div>
 
@@ -58,6 +104,13 @@ export default function BulkConflictReview({
                     existing.name ||
                     existing.universityStudentId ||
                     "Matching student record"}
+                </p>
+
+                <p>
+                  Imported record:{" "}
+                  {data.fullName ||
+                    data.name ||
+                    "Student information"}
                 </p>
 
                 {row.errorMessage && (
@@ -76,7 +129,9 @@ export default function BulkConflictReview({
                   onClick={() => onDecision(row.id, "UPDATE")}
                   disabled={disabled || isSaving}
                 >
-                  {isSaving ? "Saving..." : "Update existing"}
+                  {isSaving && row.decision !== "UPDATE"
+                    ? "Saving..."
+                    : "Update existing"}
                 </button>
 
                 <button
@@ -87,7 +142,9 @@ export default function BulkConflictReview({
                   onClick={() => onDecision(row.id, "SKIP")}
                   disabled={disabled || isSaving}
                 >
-                  {isSaving ? "Saving..." : "Skip row"}
+                  {isSaving && row.decision !== "SKIP"
+                    ? "Saving..."
+                    : "Skip row"}
                 </button>
               </div>
 
@@ -98,6 +155,36 @@ export default function BulkConflictReview({
             </article>
           );
         })}
+      </div>
+
+      <div className={styles.bulkConflictPagination}>
+        <span>
+          Showing {startIndex + 1}–
+          {Math.min(startIndex + PAGE_SIZE, conflicts.length)} of{" "}
+          {conflicts.length} conflicts
+        </span>
+
+        <div>
+          <button
+            type="button"
+            onClick={() => goToPage(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </button>
+
+          <span>
+            Page {currentPage} of {totalPages}
+          </span>
+
+          <button
+            type="button"
+            onClick={() => goToPage(currentPage + 1)}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </button>
+        </div>
       </div>
     </section>
   );

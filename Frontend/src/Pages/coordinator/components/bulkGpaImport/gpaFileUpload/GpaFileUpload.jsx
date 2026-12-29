@@ -40,8 +40,11 @@ export default function GpaFileUpload({
     setFile(selectedFile);
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+
+    if (uploading) return;
+
     setError("");
 
     if (!academicYearId) {
@@ -59,7 +62,23 @@ export default function GpaFileUpload({
       return;
     }
 
-    onUpload(file, academicYearId, semester);
+    if (typeof onUpload !== "function") {
+      setError("Upload handler is not configured.");
+      return;
+    }
+
+    try {
+      await onUpload(file, academicYearId, semester);
+
+      setFile(null);
+      setAcademicYearId("");
+      setSemester("");
+
+      const fileInput = document.getElementById("gpaFile");
+      if (fileInput) fileInput.value = "";
+    } catch (err) {
+      setError(err.message || "Failed to upload GPA file.");
+    }
   };
 
   return (
@@ -129,12 +148,18 @@ export default function GpaFileUpload({
             <div className={styles.selectedFile}>
               <div>
                 <strong>{file.name}</strong>
-                <span>{(file.size / 1024).toFixed(1)} KB</span>
+                <span>
+                  {(file.size / 1024).toFixed(1)} KB
+                </span>
               </div>
 
               <button
                 type="button"
-                onClick={() => setFile(null)}
+                onClick={() => {
+                  setFile(null);
+                  const input = document.getElementById("gpaFile");
+                  if (input) input.value = "";
+                }}
                 disabled={uploading}
                 className={styles.removeButton}
               >
@@ -144,7 +169,11 @@ export default function GpaFileUpload({
           )}
         </div>
 
-        {error && <p className={styles.errorMessage}>{error}</p>}
+        {error && (
+          <p className={styles.errorMessage} role="alert">
+            {error}
+          </p>
+        )}
 
         <div className={styles.uploadFooter}>
           <button

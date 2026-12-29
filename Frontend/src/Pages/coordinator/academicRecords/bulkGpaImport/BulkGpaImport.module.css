@@ -22,15 +22,29 @@
   line-height: 1.6;
 }
 
-.errorMessage {
+/* Feedback messages */
+.errorMessage,
+.successMessage {
   padding: 13px 16px;
+  border-radius: 7px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.errorMessage {
   color: #991b1b;
   background: #fef2f2;
   border: 1px solid #fecaca;
-  border-radius: 7px;
-  font-size: 14px;
 }
 
+.successMessage {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+/* Sections */
+.uploadSection,
 .historySection {
   width: 100%;
   padding: 22px;
@@ -38,6 +52,7 @@
   border: 1px solid #e5e7eb;
   border-radius: 10px;
   box-sizing: border-box;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .sectionHeader {
@@ -61,6 +76,7 @@
   font-size: 13px;
 }
 
+/* Buttons */
 .refreshButton,
 .viewButton {
   padding: 9px 14px;
@@ -71,25 +87,39 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .refreshButton:hover,
 .viewButton:hover {
   background: #f3f4f6;
+  border-color: #9ca3af;
 }
 
-.refreshButton:disabled {
-  opacity: 0.6;
+.refreshButton:disabled,
+.viewButton:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
+.viewButton:focus-visible,
+.refreshButton:focus-visible {
+  outline: 3px solid #bfdbfe;
+  outline-offset: 2px;
+}
+
+/* Table */
 .tableWrapper {
   width: 100%;
   overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
 }
 
 .historyTable {
   width: 100%;
+  min-width: 850px;
   border-collapse: collapse;
   text-align: left;
   white-space: nowrap;
@@ -112,8 +142,16 @@
   font-size: 13px;
 }
 
+.historyTable tbody tr {
+  transition: background 0.15s ease;
+}
+
 .historyTable tbody tr:hover {
   background: #fafafa;
+}
+
+.historyTable tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .fileName {
@@ -121,6 +159,7 @@
   font-weight: 600;
 }
 
+/* Status badges */
 .statusBadge {
   display: inline-block;
   padding: 5px 9px;
@@ -132,6 +171,11 @@
 .ready {
   color: #1d4ed8;
   background: #dbeafe;
+}
+
+.processing {
+  color: #92400e;
+  background: #fef3c7;
 }
 
 .completed {
@@ -154,6 +198,7 @@
   background: #f3f4f6;
 }
 
+/* Loading and empty states */
 .message,
 .emptyMessage {
   padding: 28px 12px;
@@ -162,6 +207,12 @@
   font-size: 14px;
 }
 
+.message {
+  background: #f9fafb;
+  border-radius: 7px;
+}
+
+/* Responsive layout */
 @media (max-width: 768px) {
   .page {
     padding: 16px;
@@ -172,6 +223,7 @@
     font-size: 22px;
   }
 
+  .uploadSection,
   .historySection {
     padding: 16px;
   }
@@ -182,7 +234,21 @@
 }
 
 @media (max-width: 480px) {
+  .page {
+    padding: 12px;
+  }
+
   .sectionHeader {
     flex-direction: column;
+    align-items: stretch;
+  }
+
+  .refreshButton {
+    width: 100%;
+  }
+
+  .historyTable th,
+  .historyTable td {
+    padding: 11px 10px;
   }
 }

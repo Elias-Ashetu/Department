@@ -27,6 +27,7 @@
   margin: 0;
   color: #64748b;
   font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
 .statusBadge {
@@ -49,6 +50,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
   padding: 16px;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
@@ -81,6 +83,30 @@
   color: #b45309;
 }
 
+/* Additional batch information */
+
+.summaryMetadata {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.summaryMetadata p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.summaryMetadata strong {
+  color: #334155;
+}
+
+/* Responsive layout */
+
 @media (max-width: 900px) {
   .summaryGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -97,6 +123,10 @@
   }
 
   .summaryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .summaryMetadata {
     grid-template-columns: 1fr;
   }
 }

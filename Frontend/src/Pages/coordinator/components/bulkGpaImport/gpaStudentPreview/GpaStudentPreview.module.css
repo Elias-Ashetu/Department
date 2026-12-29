@@ -111,6 +111,73 @@
   color: #475569;
 }
 
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+  margin-top: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.paginationInfo {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.paginationControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pageButton {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.pageButton:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.pageButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.activePage {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.activePage:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+  .pagination {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .paginationControls {
+    width: 100%;
+  }
+}
+
 @media (max-width: 600px) {
   .previewSection {
     padding: 16px;

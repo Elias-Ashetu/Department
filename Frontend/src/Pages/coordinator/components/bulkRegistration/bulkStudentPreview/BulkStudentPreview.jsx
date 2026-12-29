@@ -1,6 +1,8 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./BulkStudentPreview.module.css";
+
+const PAGE_SIZE = 10;
 
 function getStatusClass(status) {
   switch (String(status || "").toUpperCase()) {
@@ -25,7 +27,24 @@ function getStatusClass(status) {
 }
 
 export default function BulkStudentPreview({ rows = [] }) {
-  if (!rows.length) {
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const safeRows = Array.isArray(rows) ? rows : [];
+  const totalPages = Math.max(1, Math.ceil(safeRows.length / PAGE_SIZE));
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [rows]);
+
+  const startIndex = (currentPage - 1) * PAGE_SIZE;
+  const endIndex = Math.min(startIndex + PAGE_SIZE, safeRows.length);
+  const currentRows = safeRows.slice(startIndex, endIndex);
+
+  const goToPage = (page) => {
+    setCurrentPage(Math.min(Math.max(page, 1), totalPages));
+  };
+
+  if (!safeRows.length) {
     return (
       <section className={styles.bulkPreviewSection}>
         <h2>Student preview</h2>
@@ -41,12 +60,10 @@ export default function BulkStudentPreview({ rows = [] }) {
       <div className={styles.bulkSectionHeading}>
         <div>
           <h2>Student preview</h2>
-          <p>
-            Review the records detected in your uploaded file.
-          </p>
+          <p>Review the records detected in your uploaded file.</p>
         </div>
 
-        <span>{rows.length} records</span>
+        <span>{safeRows.length} total records</span>
       </div>
 
       <div className={styles.bulkTableWrapper}>
@@ -64,7 +81,7 @@ export default function BulkStudentPreview({ rows = [] }) {
           </thead>
 
           <tbody>
-            {rows.map((row) => {
+            {currentRows.map((row, index) => {
               const data = row.rowData || {};
 
               const studentName =
@@ -80,7 +97,7 @@ export default function BulkStudentPreview({ rows = [] }) {
                 "—";
 
               return (
-                <tr key={row.id}>
+                <tr key={row.id || `${row.rowNumber}-${index}`}>
                   <td>{row.rowNumber ?? "—"}</td>
 
                   <td>
@@ -90,10 +107,8 @@ export default function BulkStudentPreview({ rows = [] }) {
                   </td>
 
                   <td>{studentName}</td>
-
                   <td>{data.gender || "—"}</td>
-
-                  <td>{data.enrollmentYear || "—"}</td>
+                  <td>{data.enrollmentYear ?? "—"}</td>
 
                   <td>
                     <span
@@ -116,6 +131,34 @@ export default function BulkStudentPreview({ rows = [] }) {
             })}
           </tbody>
         </table>
+      </div>
+
+      <div className={styles.pagination}>
+        <span className={styles.paginationInfo}>
+          Showing {startIndex + 1}–{endIndex} of {safeRows.length} records
+        </span>
+
+        <div className={styles.paginationControls}>
+          <button
+            type="button"
+            onClick={() => goToPage(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </button>
+
+          <span className={styles.pageIndicator}>
+            Page {currentPage} of {totalPages}
+          </span>
+
+          <button
+            type="button"
+            onClick={() => goToPage(currentPage + 1)}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </button>
+        </div>
       </div>
     </section>
   );

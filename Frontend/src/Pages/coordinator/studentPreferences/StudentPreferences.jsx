@@ -24,6 +24,10 @@ import {
   getSelectionPeriods,
 } from "../../../services/coordinator/allocationRunService";
 
+import {
+  getDepartments,
+} from "../../../services/admin/departmentService";
+
 import styles from "./StudentPreferences.module.css";
 
 const PAGE_SIZE = 10;
@@ -39,47 +43,33 @@ const getStudentName = (preference) => {
     [
       student?.firstName ?? user?.firstName,
       student?.lastName ?? user?.lastName,
-    ]
-      .filter(Boolean)
-      .join(" ");
+    ].filter(Boolean).join(" ");
 
   return fullName || "Student information unavailable";
 };
 
-const getStudentIdentifier = (preference) => {
-  return (
-    preference?.student?.universityStudentId ??
-    preference?.student?.studentNumber ??
-    preference?.universityStudentId ??
-    "—"
-  );
-};
+const getStudentIdentifier = (preference) =>
+  preference?.student?.universityStudentId ??
+  preference?.student?.studentNumber ??
+  preference?.universityStudentId ??
+  "—";
 
-const getDepartmentCode = (preference) => {
-  return (
-    preference?.department?.code ??
-    preference?.departmentCode ??
-    "—"
-  );
-};
+const getDepartmentCode = (preference) =>
+  preference?.department?.code ??
+  preference?.departmentCode ??
+  "—";
 
-const getDepartmentName = (preference) => {
-  return (
-    preference?.department?.name ??
-    preference?.department?.departmentName ??
-    preference?.departmentName ??
-    "Department information unavailable"
-  );
-};
+const getDepartmentName = (preference) =>
+  preference?.department?.name ??
+  preference?.department?.departmentName ??
+  preference?.departmentName ??
+  "Department information unavailable";
 
-const getSelectionPeriodName = (preference) => {
-  return (
-    preference?.selectionPeriod?.name ??
-    preference?.selectionPeriod?.title ??
-    preference?.selectionPeriodName ??
-    "—"
-  );
-};
+const getSelectionPeriodName = (preference) =>
+  preference?.selectionPeriod?.name ??
+  preference?.selectionPeriod?.title ??
+  preference?.selectionPeriodName ??
+  "—";
 
 const formatDate = (value) => {
   if (!value) return "—";
@@ -105,38 +95,22 @@ const getStatusClass = (status) => {
     case "COMPLETED":
     case "APPROVED":
       return styles.statusSuccess;
-
     case "OPEN":
       return styles.statusOpen;
-
     case "CLOSED":
       return styles.statusClosed;
-
     case "CANCELLED":
     case "REJECTED":
       return styles.statusDanger;
-
-    case "DRAFT":
-    case "UPCOMING":
-      return styles.statusNeutral;
-
     default:
       return styles.statusNeutral;
   }
 };
 
 const normalizePreferences = (result) => {
-  if (Array.isArray(result?.data)) {
-    return result.data;
-  }
-
-  if (Array.isArray(result?.data?.data)) {
-    return result.data.data;
-  }
-
-  if (Array.isArray(result)) {
-    return result;
-  }
+  if (Array.isArray(result?.data)) return result.data;
+  if (Array.isArray(result?.data?.data)) return result.data.data;
+  if (Array.isArray(result)) return result;
 
   return [];
 };
@@ -158,16 +132,17 @@ const normalizePagination = (result, page) => {
 const StudentPreferences = () => {
   const [preferences, setPreferences] = useState([]);
   const [selectionPeriods, setSelectionPeriods] = useState([]);
+  const [departments, setDepartments] = useState([]);
 
   const [filters, setFilters] = useState({
     selectionPeriodId: "",
-    studentId: "",
+    studentUniversityId: "",
     departmentId: "",
   });
 
   const [appliedFilters, setAppliedFilters] = useState({
     selectionPeriodId: "",
-    studentId: "",
+    studentUniversityId: "",
     departmentId: "",
   });
 
@@ -180,6 +155,7 @@ const StudentPreferences = () => {
 
   const [loading, setLoading] = useState(true);
   const [periodsLoading, setPeriodsLoading] = useState(true);
+  const [departmentsLoading, setDepartmentsLoading] = useState(true);
   const [error, setError] = useState("");
 
   const fetchSelectionPeriods = useCallback(async () => {
@@ -208,6 +184,22 @@ const StudentPreferences = () => {
     }
   }, []);
 
+  const fetchAllDepartments = useCallback(async () => {
+    setDepartmentsLoading(true);
+
+    try {
+      const result = await getDepartments();
+
+      setDepartments(Array.isArray(result) ? result : []);
+    } catch (err) {
+      console.error("Failed to load departments:", err);
+      setDepartments([]);
+      setError("Unable to load departments. Please refresh the page.");
+    } finally {
+      setDepartmentsLoading(false);
+    }
+  }, []);
+
   const fetchPreferences = useCallback(
     async (page = 1, currentFilters = appliedFilters) => {
       setLoading(true);
@@ -220,11 +212,8 @@ const StudentPreferences = () => {
           limit: PAGE_SIZE,
         });
 
-        const records = normalizePreferences(result);
-        const pageInfo = normalizePagination(result, page);
-
-        setPreferences(records);
-        setPagination(pageInfo);
+        setPreferences(normalizePreferences(result));
+        setPagination(normalizePagination(result, page));
       } catch (err) {
         console.error("Failed to load student preferences:", err);
 
@@ -249,15 +238,16 @@ const StudentPreferences = () => {
 
   useEffect(() => {
     fetchSelectionPeriods();
-  }, [fetchSelectionPeriods]);
+    fetchAllDepartments();
+  }, [fetchSelectionPeriods, fetchAllDepartments]);
 
   useEffect(() => {
     fetchPreferences(1, appliedFilters);
   }, [fetchPreferences, appliedFilters]);
 
-  // Automatically apply selection-period filter.
+  // Selection period applies automatically.
   const handleSelectionPeriodChange = (event) => {
-    const { value } = event.target;
+    const value = event.target.value;
 
     setFilters((previous) => ({
       ...previous,
@@ -275,31 +265,54 @@ const StudentPreferences = () => {
     }));
   };
 
-  // Handle Student ID and Department ID inputs.
-  const handleFilterChange = (event) => {
-    const { name, value } = event.target;
+  // Department dropdown applies automatically using department ID.
+  const handleDepartmentChange = (event) => {
+    const value = event.target.value;
 
     setFilters((previous) => ({
       ...previous,
-      [name]: value,
+      departmentId: value,
+    }));
+
+    setAppliedFilters((previous) => ({
+      ...previous,
+      departmentId: value,
+    }));
+
+    setPagination((previous) => ({
+      ...previous,
+      page: 1,
     }));
   };
 
-  // Apply text filters using Search.
+  const handleStudentIdChange = (event) => {
+    const { value } = event.target;
+
+    setFilters((previous) => ({
+      ...previous,
+      studentUniversityId: value,
+    }));
+  };
+
+  // Student ID filter applies through Search.
   const handleSearch = (event) => {
     event.preventDefault();
 
-    setAppliedFilters({
-      selectionPeriodId: filters.selectionPeriodId,
-      studentId: filters.studentId.trim(),
-      departmentId: filters.departmentId.trim(),
-    });
+    setAppliedFilters((previous) => ({
+      ...previous,
+      studentUniversityId: filters.studentUniversityId.trim(),
+    }));
+
+    setPagination((previous) => ({
+      ...previous,
+      page: 1,
+    }));
   };
 
   const handleReset = () => {
     const emptyFilters = {
       selectionPeriodId: "",
-      studentId: "",
+      studentUniversityId: "",
       departmentId: "",
     };
 
@@ -327,6 +340,7 @@ const StudentPreferences = () => {
   const handleRefresh = () => {
     fetchPreferences(pagination.page, appliedFilters);
     fetchSelectionPeriods();
+    fetchAllDepartments();
   };
 
   const startRecord =
@@ -389,8 +403,8 @@ const StudentPreferences = () => {
           <div>
             <h2>Filter preferences</h2>
             <p>
-              Select a period to filter automatically, or search by
-              student profile ID and department ID.
+              Select a period or department to filter automatically,
+              or search by university student ID.
             </p>
           </div>
         </div>
@@ -420,34 +434,50 @@ const StudentPreferences = () => {
           </div>
 
           <div className={styles.filterField}>
-            <label htmlFor="studentId">
-              <Users size={15} />
-              Student profile ID
+            <label htmlFor="departmentId">
+              <Building2 size={15} />
+              Department
             </label>
 
-            <input
-              id="studentId"
-              name="studentId"
-              type="text"
-              placeholder="Enter student profile ID"
-              value={filters.studentId}
-              onChange={handleFilterChange}
-            />
+            <select
+              id="departmentId"
+              name="departmentId"
+              value={filters.departmentId}
+              onChange={handleDepartmentChange}
+              disabled={departmentsLoading}
+            >
+              <option value="">
+                {departmentsLoading
+                  ? "Loading departments..."
+                  : "All Departments"}
+              </option>
+
+              {departments.map((department) => (
+                <option
+                  key={department.id}
+                  value={department.id}
+                >
+                  {department.code
+                    ? `${department.code} - ${department.name}`
+                    : department.name}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className={styles.filterField}>
-            <label htmlFor="departmentId">
-              <Building2 size={15} />
-              Department ID
+            <label htmlFor="studentUniversityId">
+              <Users size={15} />
+              University Student ID
             </label>
 
             <input
-              id="departmentId"
-              name="departmentId"
+              id="studentUniversityId"
+              name="studentUniversityId"
               type="text"
-              placeholder="Enter department ID"
-              value={filters.departmentId}
-              onChange={handleFilterChange}
+              placeholder="Enter university student ID"
+              value={filters.studentUniversityId}
+              onChange={handleStudentIdChange}
             />
           </div>
 
@@ -490,7 +520,6 @@ const StudentPreferences = () => {
         {error ? (
           <div className={styles.errorState}>
             <AlertCircle size={22} />
-
             <div>
               <strong>Unable to load student preferences</strong>
               <p>{error}</p>
@@ -544,7 +573,6 @@ const StudentPreferences = () => {
                             <div className={styles.avatar}>
                               {studentName.charAt(0).toUpperCase()}
                             </div>
-
                             <span>{studentName}</span>
                           </div>
                         </td>
@@ -612,7 +640,7 @@ const StudentPreferences = () => {
                             <span>
                               {formatDate(
                                 preference.submittedAt ??
-                                  preference.createdAt
+                                preference.createdAt
                               )}
                             </span>
                           </div>

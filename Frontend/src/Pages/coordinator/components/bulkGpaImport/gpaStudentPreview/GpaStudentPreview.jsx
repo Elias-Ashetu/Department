@@ -1,12 +1,15 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./GpaStudentPreview.module.css";
+
+const PAGE_SIZE = 10;
 
 function getStatusClass(status) {
   switch (String(status || "").toUpperCase()) {
     case "SUCCESS":
     case "SUCCESSFUL":
     case "COMPLETED":
+    case "IMPORTED":
       return styles.rowSuccess;
 
     case "FAILED":
@@ -37,6 +40,38 @@ function formatValue(value) {
 }
 
 export default function GpaStudentPreview({ rows = [] }) {
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(rows.length / PAGE_SIZE)
+  );
+
+  // Reset pagination when records change.
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [rows]);
+
+  const startIndex = (currentPage - 1) * PAGE_SIZE;
+
+  const paginatedRows = rows.slice(
+    startIndex,
+    startIndex + PAGE_SIZE
+  );
+
+  const startRecord = rows.length === 0 ? 0 : startIndex + 1;
+
+  const endRecord = Math.min(
+    startIndex + PAGE_SIZE,
+    rows.length
+  );
+
+  const goToPage = (page) => {
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page);
+    }
+  };
+
   if (!rows.length) {
     return (
       <section className={styles.previewSection}>
@@ -53,6 +88,7 @@ export default function GpaStudentPreview({ rows = [] }) {
     "studentId",
     "name",
     "studentName",
+    "semesterGPA",
     "semesterGpa",
     "gpa",
     "cumulativeGpa",
@@ -67,11 +103,15 @@ export default function GpaStudentPreview({ rows = [] }) {
         Object.keys(row.rowData || {})
       )
     ),
-  ];
+  ].filter((field) => field !== "regionId");
 
   const displayFields = [
-    ...preferredFields.filter((field) => allFields.includes(field)),
-    ...allFields.filter((field) => !preferredFields.includes(field)),
+    ...preferredFields.filter((field) =>
+      allFields.includes(field)
+    ),
+    ...allFields.filter(
+      (field) => !preferredFields.includes(field)
+    ),
   ];
 
   const columnLabels = {
@@ -79,6 +119,7 @@ export default function GpaStudentPreview({ rows = [] }) {
     studentId: "Student ID",
     name: "Student name",
     studentName: "Student name",
+    semesterGPA: "Semester GPA",
     semesterGpa: "Semester GPA",
     gpa: "GPA",
     cumulativeGpa: "Cumulative GPA",
@@ -92,7 +133,9 @@ export default function GpaStudentPreview({ rows = [] }) {
       <div className={styles.sectionHeading}>
         <div>
           <h2>GPA records preview</h2>
-          <p>Review the GPA records detected in your uploaded file.</p>
+          <p>
+            Review the GPA records detected in your uploaded file.
+          </p>
         </div>
 
         <span className={styles.recordCount}>
@@ -118,11 +161,11 @@ export default function GpaStudentPreview({ rows = [] }) {
           </thead>
 
           <tbody>
-            {rows.map((row) => {
+            {paginatedRows.map((row, index) => {
               const data = row.rowData || {};
 
               return (
-                <tr key={row.id}>
+                <tr key={row.id || row.rowNumber || index}>
                   <td>{row.rowNumber ?? "—"}</td>
 
                   {displayFields.map((field) => (
@@ -152,6 +195,54 @@ export default function GpaStudentPreview({ rows = [] }) {
             })}
           </tbody>
         </table>
+      </div>
+
+      {/* Pagination */}
+      <div className={styles.pagination}>
+        <p className={styles.paginationInfo}>
+          Showing {startRecord}–{endRecord} of {rows.length} records
+        </p>
+
+        <div className={styles.paginationControls}>
+          <button
+            type="button"
+            className={styles.pageButton}
+            onClick={() => goToPage(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </button>
+
+          {Array.from(
+            { length: totalPages },
+            (_, index) => index + 1
+          ).map((page) => (
+            <button
+              key={page}
+              type="button"
+              className={`${styles.pageButton} ${
+                currentPage === page
+                  ? styles.activePage
+                  : ""
+              }`}
+              onClick={() => goToPage(page)}
+              aria-current={
+                currentPage === page ? "page" : undefined
+              }
+            >
+              {page}
+            </button>
+          ))}
+
+          <button
+            type="button"
+            className={styles.pageButton}
+            onClick={() => goToPage(currentPage + 1)}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </button>
+        </div>
       </div>
     </section>
   );

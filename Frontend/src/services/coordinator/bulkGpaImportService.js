@@ -17,6 +17,22 @@ async function handleResponse(response, fallbackMessage) {
   return result;
 }
 
+// Validate batch ID before making API requests.
+function validateBatchId(batchId) {
+  if (
+    typeof batchId !== "string" ||
+    !batchId.trim() ||
+    batchId === "undefined" ||
+    batchId === "null"
+  ) {
+    throw new Error(
+      "Invalid import batch ID. Please check the import history."
+    );
+  }
+
+  return encodeURIComponent(batchId.trim());
+}
+
 // Upload semester GPA file
 export async function uploadGpaImport(file, academicYearId, semester) {
   if (!file) throw new Error("Please select a file.");
@@ -34,15 +50,19 @@ export async function uploadGpaImport(file, academicYearId, semester) {
   }
 
   const formData = new FormData();
+
   formData.append("file", file);
   formData.append("academicYearId", academicYearId);
   formData.append("semester", semester);
 
-  const response = await fetch(`${API_URL}/api/imports/semester-gpa`, {
-    method: "POST",
-    credentials: "include",
-    body: formData,
-  });
+  const response = await fetch(
+    `${API_URL}/api/imports/semester-gpa`,
+    {
+      method: "POST",
+      credentials: "include",
+      body: formData,
+    }
+  );
 
   const result = await handleResponse(
     response,
@@ -52,7 +72,7 @@ export async function uploadGpaImport(file, academicYearId, semester) {
   return result.data;
 }
 
-// Get all import batches and keep GPA imports only
+// Get all import batches
 export async function getGpaImportBatches() {
   const response = await fetch(`${API_URL}/api/imports`, {
     credentials: "include",
@@ -72,10 +92,11 @@ export async function getGpaImportBatches() {
 
 // Get one GPA import batch
 export async function getGpaImportBatch(batchId) {
-  const response = await fetch(
-    `${API_URL}/api/imports/${encodeURIComponent(batchId)}`,
-    { credentials: "include" }
-  );
+  const id = validateBatchId(batchId);
+
+  const response = await fetch(`${API_URL}/api/imports/${id}`, {
+    credentials: "include",
+  });
 
   const result = await handleResponse(
     response,
@@ -85,29 +106,63 @@ export async function getGpaImportBatch(batchId) {
   return result.data;
 }
 
-// Get rows belonging to a GPA import batch
+// Get ALL rows belonging to a GPA import batch
 export async function getGpaImportRows(batchId) {
-  const response = await fetch(
-    `${API_URL}/api/imports/${encodeURIComponent(batchId)}/rows`,
-    { credentials: "include" }
+  const id = validateBatchId(batchId);
+
+  const allRows = [];
+  let currentPage = 1;
+  let totalPages = 1;
+
+  do {
+    const url = new URL(
+      `${API_URL}/api/imports/${id}/rows`
+    );
+
+    url.searchParams.set("page", currentPage);
+    url.searchParams.set("pageSize", 10);
+
+    const response = await fetch(url.toString(), {
+      credentials: "include",
+    });
+
+    const result = await handleResponse(
+      response,
+      `Failed to retrieve GPA import rows on page ${currentPage}.`
+    );
+
+    const pageRows = Array.isArray(result.data)
+      ? result.data
+      : [];
+
+    allRows.push(...pageRows);
+
+    totalPages = Number(result.pagination?.totalPages) || 1;
+
+    currentPage += 1;
+  } while (currentPage <= totalPages);
+
+  console.log(
+    `GPA import rows loaded: ${allRows.length} records`
   );
 
-  const result = await handleResponse(
-    response,
-    "Failed to retrieve GPA import rows."
-  );
-
-  return Array.isArray(result.data) ? result.data : [];
+  return allRows;
 }
 
 // Set UPDATE or SKIP decision
 export async function setGpaImportDecision(batchId, rowId, decision) {
+  const id = validateBatchId(batchId);
+
+  if (!rowId || rowId === "undefined" || rowId === "null") {
+    throw new Error("Invalid import row ID.");
+  }
+
   if (!["UPDATE", "SKIP"].includes(decision)) {
     throw new Error("Invalid GPA import decision.");
   }
 
   const response = await fetch(
-    `${API_URL}/api/imports/${encodeURIComponent(batchId)}/rows/${encodeURIComponent(rowId)}/decision`,
+    `${API_URL}/api/imports/${id}/rows/${encodeURIComponent(rowId)}/decision`,
     {
       method: "PATCH",
       credentials: "include",
@@ -128,8 +183,10 @@ export async function setGpaImportDecision(batchId, rowId, decision) {
 
 // Process GPA import
 export async function processGpaImport(batchId) {
+  const id = validateBatchId(batchId);
+
   const response = await fetch(
-    `${API_URL}/api/imports/${encodeURIComponent(batchId)}/process`,
+    `${API_URL}/api/imports/${id}/process`,
     {
       method: "POST",
       credentials: "include",

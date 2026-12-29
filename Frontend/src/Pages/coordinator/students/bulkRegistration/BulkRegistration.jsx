@@ -15,7 +15,6 @@ export default function BulkRegistration() {
   const navigate = useNavigate();
 
   const [history, setHistory] = useState([]);
-
   const [loadingHistory, setLoadingHistory] = useState(true);
   const [uploading, setUploading] = useState(false);
 
@@ -24,7 +23,6 @@ export default function BulkRegistration() {
 
   const loadHistory = useCallback(async () => {
     setLoadingHistory(true);
-    setError("");
 
     try {
       const batches = await getStudentImportBatches();
@@ -49,16 +47,19 @@ export default function BulkRegistration() {
       const uploadedBatch = await uploadStudentImport(file);
 
       if (!uploadedBatch?.id) {
-        throw new Error("Upload succeeded, but no import batch ID was returned.");
+        throw new Error("No import batch ID was returned by the server.");
       }
 
-      setSuccess("Student file uploaded successfully.");
+      setSuccess(
+        `File uploaded successfully. Import Batch ID: ${uploadedBatch.id}`
+      );
 
       await loadHistory();
 
-      // Open the uploaded import on its own page.
       navigate(
-        `/coordinator/students/bulk-register/${encodeURIComponent(uploadedBatch.id)}`
+        `/coordinator/students/bulk-register/${encodeURIComponent(
+          uploadedBatch.id
+        )}`
       );
     } catch (err) {
       setError(err.message || "Student file upload failed.");
@@ -143,6 +144,10 @@ export default function BulkRegistration() {
                     {item.uploadedAt
                       ? new Date(item.uploadedAt).toLocaleString()
                       : "Date unavailable"}
+                  </small>
+
+                  <small>
+                    Batch ID: {item.id}
                   </small>
                 </span>
 

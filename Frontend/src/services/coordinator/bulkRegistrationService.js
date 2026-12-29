@@ -1,3 +1,4 @@
+
 const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 
 async function handleResponse(response, errorMessage) {
@@ -45,7 +46,21 @@ export async function uploadStudentImport(file) {
     "Failed to upload student registration file."
   );
 
-  return result.data;
+  // Support either a direct batch object or a nested batch object.
+  const batch =
+    result.data?.batch ??
+    result.data?.importBatch ??
+    result.data;
+
+  if (!batch?.id) {
+    console.error("Student import upload response:", result);
+
+    throw new Error(
+      "The upload request succeeded, but the server response did not contain an import batch ID."
+    );
+  }
+
+  return batch;
 }
 
 export async function getStudentImportBatches() {
@@ -82,20 +97,46 @@ export async function getStudentImportBatch(batchId) {
 }
 
 export async function getStudentImportRows(batchId) {
-  const response = await fetch(
-    `${API_URL}/api/imports/${encodeURIComponent(batchId)}/rows`,
-    {
-      method: "GET",
-      credentials: "include",
+  const allRows = [];
+  const seenIds = new Set();
+
+  let currentPage = 1;
+  let totalPages = 1;
+
+  do {
+    const response = await fetch(
+      `${API_URL}/api/imports/${encodeURIComponent(batchId)}/rows?page=${currentPage}&pageSize=10`,
+      {
+        method: "GET",
+        credentials: "include",
+      }
+    );
+
+    const result = await handleResponse(
+      response,
+      "Failed to retrieve import rows."
+    );
+
+    const pageRows = Array.isArray(result.data) ? result.data : [];
+
+    const newRows = pageRows.filter((row) => {
+      if (!row.id || seenIds.has(row.id)) return false;
+
+      seenIds.add(row.id);
+      return true;
+    });
+
+    allRows.push(...newRows);
+
+    if (pageRows.length === 0 || newRows.length === 0) {
+      break;
     }
-  );
 
-  const result = await handleResponse(
-    response,
-    "Failed to retrieve import rows."
-  );
+    totalPages = result.pagination?.totalPages || 1;
+    currentPage += 1;
+  } while (currentPage <= totalPages);
 
-  return Array.isArray(result.data) ? result.data : [];
+  return allRows;
 }
 
 export async function setStudentImportDecision(batchId, rowId, decision) {

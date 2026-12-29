@@ -1,9 +1,15 @@
+
 .detailsPage {
   width: 100%;
   max-width: 1500px;
   margin: 0 auto;
   padding: 24px;
   color: #1f2937;
+  box-sizing: border-box;
+}
+
+.detailsPage * {
+  box-sizing: border-box;
 }
 
 .pageHeader {
@@ -41,10 +47,16 @@
   color: #334155;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s ease;
 }
 
 .backButton:hover {
   background: #f8fafc;
+}
+
+.backButton:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
 }
 
 .errorAlert,
@@ -98,9 +110,11 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
   padding: 16px;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
+  background: #fff;
 }
 
 .resultGrid span {
@@ -111,7 +125,10 @@
 .resultGrid strong {
   color: #172554;
   font-size: 24px;
+  overflow-wrap: anywhere;
 }
+
+/* Responsive layout */
 
 @media (max-width: 900px) {
   .resultGrid {
@@ -133,7 +150,30 @@
     font-size: 23px;
   }
 
+  .backButton {
+    width: fit-content;
+  }
+
+  .resultSection {
+    padding: 16px;
+  }
+
   .resultGrid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .resultGrid > div {
+    padding: 12px;
+  }
+
+  .resultGrid strong {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 360px) {
+  .resultGrid {
+    grid-template-columns: 1fr;
   }
 }

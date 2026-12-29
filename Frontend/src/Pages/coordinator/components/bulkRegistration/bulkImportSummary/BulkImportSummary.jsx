@@ -3,7 +3,14 @@ import React from "react";
 import styles from "./BulkImportSummary.module.css";
 
 export default function BulkImportSummary({ batch }) {
-  if (!batch) return null;
+  if (!batch) {
+    return (
+      <section className={styles.summarySection}>
+        <h2>Import summary</h2>
+        <p>Import batch information is unavailable.</p>
+      </section>
+    );
+  }
 
   const statistics = [
     {
@@ -28,6 +35,10 @@ export default function BulkImportSummary({ batch }) {
     },
   ];
 
+  const uploadedAt = batch.uploadedAt
+    ? new Date(batch.uploadedAt).toLocaleString()
+    : "—";
+
   return (
     <section className={styles.summarySection}>
       <div className={styles.sectionHeading}>
@@ -37,7 +48,7 @@ export default function BulkImportSummary({ batch }) {
         </div>
 
         <span className={styles.statusBadge}>
-          {batch.status || "READY"}
+          {String(batch.status || "UNKNOWN").replaceAll("_", " ")}
         </span>
       </div>
 
@@ -50,6 +61,21 @@ export default function BulkImportSummary({ batch }) {
             </strong>
           </div>
         ))}
+      </div>
+
+      <div className={styles.summaryMetadata}>
+        <p>
+          <strong>Uploaded by:</strong>{" "}
+          {batch.uploader?.name || "—"}
+        </p>
+
+        <p>
+          <strong>Uploaded at:</strong> {uploadedAt}
+        </p>
+
+        <p>
+          <strong>Format:</strong> {batch.fileFormat || "—"}
+        </p>
       </div>
     </section>
   );
